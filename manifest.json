@@ -24,6 +24,12 @@
       "number": "04",
       "title": "Классификация нейронов по количеству отростков",
       "data": "illustrations/04_neuron_types/data.json"
+    },
+    {
+      "id": "05_neuron_shapes",
+      "number": "05",
+      "title": "Классификация нейронов по форме тела",
+      "data": "illustrations/05_neuron_shapes/data.json"
     }
   ]
 }

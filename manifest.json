@@ -14,6 +14,12 @@
       "data": "illustrations/02_neural_tube/data.json"
     },
     {
+      "id": "03_neuron",
+      "number": "03",
+      "title": "Строение нейрона",
+      "data": "illustrations/03_neuron/data.json"
+    },
+    {
       "id": "04_neuron_types",
       "number": "04",
       "title": "Классификация нейронов по количеству отростков",

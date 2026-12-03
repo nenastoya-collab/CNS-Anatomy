@@ -1,0 +1,23 @@
+{
+  "formatVersion": 1,
+  "illustrations": [
+    {
+      "id": "01_neural_development",
+      "number": "01",
+      "title": "Развитие нервной ткани",
+      "data": "illustrations/01_neural_development/data.json"
+    },
+    {
+      "id": "02_neural_tube",
+      "number": "02",
+      "title": "Строение нервной трубки",
+      "data": "illustrations/02_neural_tube/data.json"
+    },
+    {
+      "id": "04_neuron_types",
+      "number": "04",
+      "title": "Классификация нейронов по количеству отростков",
+      "data": "illustrations/04_neuron_types/data.json"
+    }
+  ]
+}

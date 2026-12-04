@@ -1,0 +1,344 @@
+{
+  "formatVersion": 1,
+  "id": "15_neural_crest",
+  "title": "Формирование нервного гребня",
+  "image": {
+    "file": "image.webp",
+    "width": 1119,
+    "height": 1435,
+    "viewBox": [
+      0,
+      0,
+      1119,
+      1435
+    ],
+    "alt": "Три стадии формирования нервного гребня"
+  },
+  "concepts": {
+    "neural_plate": {
+      "ru": "Нервная пластинка",
+      "la": "lamina neuralis",
+      "description": "Формируется из эктодермы."
+    },
+    "surface_ectoderm": {
+      "ru": "Эктодерма",
+      "la": "ectodermis",
+      "description": "Из эктодермы образуется нервная трубка."
+    },
+    "neural_crest": {
+      "ru": "Нервный гребень (ганглиозная пластинка)",
+      "la": "crista neuralis",
+      "description": "Формируется при замыкании нервной трубки."
+    },
+    "neural_fold": {
+      "ru": "Нервные валики",
+      "la": "Plicae neurales",
+      "description": ""
+    },
+    "neural_groove": {
+      "ru": "Нервный желобок",
+      "la": "Sulcus neuralis",
+      "description": ""
+    },
+    "neural_tube": {
+      "ru": "Нервная трубка",
+      "la": "Tubus neuralis",
+      "description": ""
+    },
+    "neural_lumen": {
+      "ru": "Просвет нервной трубки",
+      "la": "Lumen tubi neuralis",
+      "description": ""
+    },
+    "chorda": {
+      "ru": "Хорда",
+      "la": "chorda",
+      "description": "Осевая эмбриональная структура мезодермального происхождения, расположенная под нервной трубкой. Участвует в индукции формирования нервной пластинки и дифференцировке нервной трубки."
+    }
+  },
+  "areas": [
+    {
+      "id": "z1",
+      "concept": "neural_plate",
+      "path": "M359 159 Q490 142 617 178 Q746 134 877 162 L844 229 L844 265 Q720 249 589 284 Q460 248 344 263 L340 225 Z",
+      "priority": 10
+    },
+    {
+      "id": "z2",
+      "concept": "surface_ectoderm",
+      "path": "M264 177 L336 160 L318 228 L320 265 L230 284 L225 246 Z",
+      "priority": 10
+    },
+    {
+      "id": "z3",
+      "concept": "surface_ectoderm",
+      "path": "M895 165 Q945 173 976 184 L981 226 L945 284 L866 269 L865 230 Z",
+      "priority": 10
+    },
+    {
+      "id": "z4",
+      "concept": "neural_crest",
+      "path": "M336 161 L359 159 L340 225 L344 263 L320 265 L318 228 Z",
+      "priority": 10
+    },
+    {
+      "id": "z5",
+      "concept": "neural_crest",
+      "path": "M877 162 L895 165 L865 230 L866 269 L844 265 L844 229 Z",
+      "priority": 10
+    },
+    {
+      "id": "z6",
+      "concept": "surface_ectoderm",
+      "path": "M475 458 Q514 435 556 420 L503 526 L484 553 Q453 565 431 584 L430 554 Z",
+      "priority": 10
+    },
+    {
+      "id": "z7",
+      "concept": "surface_ectoderm",
+      "path": "M704 421 Q742 432 751 447 L752 469 L692 574 L648 563 L642 527 Z",
+      "priority": 10
+    },
+    {
+      "id": "z8",
+      "concept": "neural_crest",
+      "path": "M556 420 Q592 409 603 441 Q602 469 548 557 Q514 576 499 575 L484 553 Q484 534 503 526 Z",
+      "priority": 10
+    },
+    {
+      "id": "z9",
+      "concept": "neural_crest",
+      "path": "M651 419 Q677 410 704 421 L642 527 L648 563 Q620 574 589 555 L594 532 Z",
+      "priority": 10
+    },
+    {
+      "id": "z10",
+      "concept": "neural_fold",
+      "path": "M499 575 Q525 568 548 557 L535 598 Q535 652 574 708 Q591 699 609 614 L589 555 L648 563 L655 595 Q647 702 590 754 Q560 776 534 735 Q491 668 491 610 Z",
+      "priority": 5
+    },
+    {
+      "id": "z11",
+      "concept": "neural_groove",
+      "path": "M603 444 Q586 479 600 515 L589 555 Q603 585 609 614 Q591 699 574 708 Q535 652 535 598 L548 557 Z",
+      "priority": 15
+    },
+    {
+      "id": "z12",
+      "concept": "surface_ectoderm",
+      "path": "M415 907 Q478 904 560 870 Q618 850 655 869 Q789 941 901 926 L906 946 L841 1095 Q781 1110 674 1063 Q580 1020 511 1051 Q398 1087 310 1081 L309 1051 Z",
+      "priority": 10
+    },
+    {
+      "id": "z13",
+      "concept": "neural_tube",
+      "path": "M513 1067 Q560 1124 615 1066 Q650 1106 649 1172 Q650 1262 594 1303 Q561 1329 526 1298 Q477 1254 480 1165 Q479 1111 513 1067 Z",
+      "priority": 5
+    },
+    {
+      "id": "z14",
+      "concept": "neural_lumen",
+      "path": "M562 1080 Q577 1110 575 1186 Q574 1255 562 1280 Q550 1255 550 1186 Q550 1110 562 1080 Z",
+      "priority": 20
+    },
+    {
+      "id": "z15",
+      "concept": "neural_crest",
+      "path": "M523 1048 Q569 1025 624 1044 L615 1067 Q591 1092 562 1102 Q535 1089 513 1067 Z",
+      "priority": 20
+    },
+    {
+      "id": "z16",
+      "concept": "neural_crest",
+      "path": "M337 1092 a18 9 0 1 0 36 0 a18 9 0 1 0 -36 0 Z",
+      "priority": 25
+    },
+    {
+      "id": "z17",
+      "concept": "neural_crest",
+      "path": "M379 1101 a18 9 0 1 0 36 0 a18 9 0 1 0 -36 0 Z",
+      "priority": 25
+    },
+    {
+      "id": "z18",
+      "concept": "neural_crest",
+      "path": "M406 1118 a18 9 0 1 0 36 0 a18 9 0 1 0 -36 0 Z",
+      "priority": 25
+    },
+    {
+      "id": "z19",
+      "concept": "neural_crest",
+      "path": "M436 1102 a18 9 0 1 0 36 0 a18 9 0 1 0 -36 0 Z",
+      "priority": 25
+    },
+    {
+      "id": "z20",
+      "concept": "neural_crest",
+      "path": "M419 1082 a18 9 0 1 0 36 0 a18 9 0 1 0 -36 0 Z",
+      "priority": 25
+    },
+    {
+      "id": "z21",
+      "concept": "neural_crest",
+      "path": "M451 1082 a18 9 0 1 0 36 0 a18 9 0 1 0 -36 0 Z",
+      "priority": 25
+    },
+    {
+      "id": "z22",
+      "concept": "neural_crest",
+      "path": "M475 1064 a18 9 0 1 0 36 0 a18 9 0 1 0 -36 0 Z",
+      "priority": 25
+    },
+    {
+      "id": "z23",
+      "concept": "neural_crest",
+      "path": "M620 1067 a18 9 0 1 0 36 0 a18 9 0 1 0 -36 0 Z",
+      "priority": 25
+    },
+    {
+      "id": "z24",
+      "concept": "neural_crest",
+      "path": "M633 1084 a18 9 0 1 0 36 0 a18 9 0 1 0 -36 0 Z",
+      "priority": 25
+    },
+    {
+      "id": "z25",
+      "concept": "neural_crest",
+      "path": "M638 1100 a18 9 0 1 0 36 0 a18 9 0 1 0 -36 0 Z",
+      "priority": 25
+    },
+    {
+      "id": "z26",
+      "concept": "neural_crest",
+      "path": "M667 1084 a18 9 0 1 0 36 0 a18 9 0 1 0 -36 0 Z",
+      "priority": 25
+    },
+    {
+      "id": "z27",
+      "concept": "neural_crest",
+      "path": "M680 1111 a18 9 0 1 0 36 0 a18 9 0 1 0 -36 0 Z",
+      "priority": 25
+    },
+    {
+      "id": "z28",
+      "concept": "neural_crest",
+      "path": "M713 1126 a18 9 0 1 0 36 0 a18 9 0 1 0 -36 0 Z",
+      "priority": 25
+    },
+    {
+      "id": "z29",
+      "concept": "neural_crest",
+      "path": "M723 1103 a18 9 0 1 0 36 0 a18 9 0 1 0 -36 0 Z",
+      "priority": 25
+    },
+    {
+      "id": "z30",
+      "concept": "neural_crest",
+      "path": "M757 1117 a18 9 0 1 0 36 0 a18 9 0 1 0 -36 0 Z",
+      "priority": 25
+    },
+    {
+      "id": "ch0",
+      "concept": "chorda",
+      "path": "M581 284 H599 A15 15 0 0 1 599 314 H581 A15 15 0 0 1 581 284 Z",
+      "priority": 20
+    },
+    {
+      "id": "ch1",
+      "concept": "chorda",
+      "path": "M564 761 H582 A15 15 0 0 1 582 791 H564 A15 15 0 0 1 564 761 Z",
+      "priority": 20
+    },
+    {
+      "id": "ch2",
+      "concept": "chorda",
+      "path": "M553 1315 H571 A15 15 0 0 1 571 1345 H553 A15 15 0 0 1 553 1315 Z",
+      "priority": 20
+    }
+  ],
+  "menu": [
+    {
+      "ru": "Эктодерма",
+      "concepts": [
+        "surface_ectoderm"
+      ]
+    },
+    {
+      "ru": "Нервная пластинка",
+      "concepts": [
+        "neural_plate"
+      ]
+    },
+    {
+      "ru": "Нервный гребень (ганглиозная пластинка)",
+      "concepts": [
+        "neural_crest"
+      ]
+    },
+    {
+      "ru": "Хорда",
+      "concepts": [
+        "chorda"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "neural_plate",
+      "prompt": "Найдите: Нервная пластинка",
+      "accept": [
+        "neural_plate"
+      ]
+    },
+    {
+      "id": "surface_ectoderm",
+      "prompt": "Найдите: Кожная эктодерма",
+      "accept": [
+        "surface_ectoderm"
+      ]
+    },
+    {
+      "id": "neural_crest",
+      "prompt": "Найдите: Нервный гребень (ганглиозная пластинка)",
+      "accept": [
+        "neural_crest"
+      ]
+    },
+    {
+      "id": "neural_fold",
+      "prompt": "Найдите: Нервные валики",
+      "accept": [
+        "neural_fold"
+      ]
+    },
+    {
+      "id": "neural_groove",
+      "prompt": "Найдите: Нервный желобок",
+      "accept": [
+        "neural_groove"
+      ]
+    },
+    {
+      "id": "neural_tube",
+      "prompt": "Найдите: Нервная трубка",
+      "accept": [
+        "neural_tube"
+      ]
+    },
+    {
+      "id": "neural_lumen",
+      "prompt": "Найдите: Просвет нервной трубки",
+      "accept": [
+        "neural_lumen"
+      ]
+    },
+    {
+      "id": "chorda",
+      "prompt": "Найдите: Хорда",
+      "accept": [
+        "chorda"
+      ]
+    }
+  ],
+  "annotations": []
+}

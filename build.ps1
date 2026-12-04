@@ -42,6 +42,7 @@ $entries = [System.Collections.Generic.List[string]]::new()
 $ids = @{}
 $demoEntry = $null
 foreach ($item in $manifest.illustrations) {
+    if ($item.page) { continue }
     if (!$item.id -or !$item.title -or $ids.ContainsKey($item.id)) {
         throw 'Each manifest entry must have a unique id and a title.'
     }

@@ -1,0 +1,377 @@
+{
+  "formatVersion": 1,
+  "id": "17_spinal_nerve",
+  "title": "Функциональные зоны спинного мозга и спинномозговой нерв",
+  "image": {
+    "file": "image.webp",
+    "width": 2476,
+    "height": 1113,
+    "viewBox": [
+      -790,
+      -180,
+      2476,
+      1113
+    ],
+    "alt": "Функциональные зоны и четыре пути нейронов"
+  },
+  "concepts": {
+    "somatic_sensory": {
+      "ru": "Соматически-сенсорная зона",
+      "la": "",
+      "description": "Чувствительная информация от кожи и опорно-двигательного аппарата."
+    },
+    "visceral_sensory": {
+      "ru": "Висцерально-сенсорная зона",
+      "la": "",
+      "description": "Чувствительная информация от внутренних органов."
+    },
+    "visceral_motor": {
+      "ru": "Висцерально-двигательная зона",
+      "la": "",
+      "description": "Регуляция гладкой мускулатуры внутренних органов."
+    },
+    "somatic_motor": {
+      "ru": "Соматически-двигательная зона",
+      "la": "",
+      "description": "Двигательные сигналы к скелетным мышцам."
+    },
+    "spinal_ganglion": {
+      "ru": "Спинномозговой ганглий",
+      "la": "ganglion spinale",
+      "description": "Сюда вынесены тела чувствительных нейронов. У человека 31 пара. Относится к ПНС."
+    },
+    "posterior_root": {
+      "ru": "Задний корешок",
+      "la": "radix posterior",
+      "description": "Чувствительный корешок: болевая, кожная и другие виды чувствительности."
+    },
+    "anterior_root": {
+      "ru": "Передний корешок",
+      "la": "radix anterior",
+      "description": "Двигательный корешок."
+    },
+    "posterior_branch": {
+      "ru": "Задняя ветвь",
+      "la": "ramus posterior",
+      "description": "Ветвь смешанного спинномозгового нерва."
+    },
+    "anterior_branch": {
+      "ru": "Передняя ветвь",
+      "la": "ramus anterior",
+      "description": "Ветвь смешанного спинномозгового нерва."
+    },
+    "communicating_branch": {
+      "ru": "Соединительная ветвь",
+      "la": "ramus communicans",
+      "description": "Ведёт в вегетативную (автономную) нервную систему. Связывает спинномозговой нерв с симпатическим стволом."
+    },
+    "foramen": {
+      "ru": "Межпозвоночное отверстие",
+      "la": "foramen intervertebrale",
+      "description": "Анатомическая граница ЦНС и ПНС находится в зоне перехода корешков спинного мозга."
+    }
+  },
+  "areas": [
+    {
+      "id": "somatic_sensory",
+      "concept": "somatic_sensory",
+      "path": "M330 278 Q345 263 381 298 Q431 330 455 373 Q480 429 512 432 Q491 449 460 433 Q418 414 373 410 Q326 398 327 357Z",
+      "priority": 10
+    },
+    {
+      "id": "visceral_sensory",
+      "concept": "visceral_sensory",
+      "path": "M329 387 Q345 409 398 418 Q463 431 488 466 Q510 503 464 505 Q421 501 382 489 Q350 490 329 387Z",
+      "priority": 10
+    },
+    {
+      "id": "visceral_motor",
+      "concept": "visceral_motor",
+      "path": "M357 487 Q372 480 413 495 Q461 514 487 500 Q511 515 493 541 Q475 563 424 570 Q367 578 335 612 Q332 584 359 550 Q378 529 357 510 Q344 497 357 487Z",
+      "priority": 10
+    },
+    {
+      "id": "somatic_motor",
+      "concept": "somatic_motor",
+      "path": "M335 612 Q353 583 410 573 Q471 565 501 544 Q482 584 479 628 Q472 675 429 692 Q390 704 361 721 Q337 713 334 685 Q345 652 335 612Z",
+      "priority": 10
+    },
+    {
+      "id": "spinal_ganglion",
+      "concept": "spinal_ganglion",
+      "path": "M956 260 Q994 257 1022 242 Q1095 223 1120 294 Q1133 355 1120 396 Q1044 413 994 370Z",
+      "priority": 10
+    },
+    {
+      "id": "posterior_root",
+      "concept": "posterior_root",
+      "path": "M730 281 Q791 193 880 223 Q938 233 978 264 L983 329 Q912 284 852 284 Q791 279 760 325Z",
+      "priority": 10
+    },
+    {
+      "id": "anterior_root",
+      "concept": "anterior_root",
+      "path": "M730 700 Q872 766 1004 608 Q1085 507 1141 467 L1186 497 Q1105 527 1044 629 Q892 801 740 740Z",
+      "priority": 10
+    },
+    {
+      "id": "posterior_branch",
+      "concept": "posterior_branch",
+      "path": "M1288 429 Q1369 385 1430 319 Q1490 259 1511 183 L1556 188 Q1531 284 1475 335 Q1551 325 1602 294 L1617 325 Q1551 360 1470 365 Q1389 406 1359 456Z",
+      "priority": 10
+    },
+    {
+      "id": "anterior_branch",
+      "concept": "anterior_branch",
+      "path": "M1338 467 Q1419 537 1470 563 Q1531 593 1602 593 L1602 644 Q1511 659 1440 614 Q1379 578 1328 517Z",
+      "priority": 10
+    },
+    {
+      "id": "communicating_branch",
+      "concept": "communicating_branch",
+      "path": "M1288 487 Q1348 497 1369 568 Q1389 629 1359 700 L1379 745 Q1348 771 1318 756 Q1298 720 1318 659 Q1338 588 1288 517Z",
+      "priority": 10
+    },
+    {
+      "id": "somatic_sensory_right",
+      "concept": "somatic_sensory",
+      "path": "M750 278 Q735 263 699 298 Q649 330 625 373 Q600 429 568 432 Q589 449 620 433 Q662 414 707 410 Q754 398 753 357Z",
+      "priority": 10
+    },
+    {
+      "id": "visceral_sensory_right",
+      "concept": "visceral_sensory",
+      "path": "M751 387 Q735 409 682 418 Q617 431 592 466 Q570 503 616 505 Q659 501 698 489 Q730 490 751 387Z",
+      "priority": 10
+    },
+    {
+      "id": "visceral_motor_right",
+      "concept": "visceral_motor",
+      "path": "M723 487 Q708 480 667 495 Q619 514 593 500 Q569 515 587 541 Q605 563 656 570 Q713 578 745 612 Q748 584 721 550 Q702 529 723 510 Q736 497 723 487Z",
+      "priority": 10
+    },
+    {
+      "id": "somatic_motor_right",
+      "concept": "somatic_motor",
+      "path": "M745 612 Q727 583 670 573 Q609 565 579 544 Q598 584 601 628 Q608 675 651 692 Q690 704 719 721 Q743 713 746 685 Q735 652 745 612Z",
+      "priority": 10
+    },
+    {
+      "id": "foramen",
+      "concept": "foramen",
+      "path": "M 970 241 Q 1050 205 1120 258 L 1140 395 Q 1050 430 970 355 Z",
+      "line": false,
+      "hitStroke": 18,
+      "priority": 1,
+      "highlightColor": "#334155"
+    }
+  ],
+  "menu": [
+    {
+      "ru": "Задний корешок",
+      "concepts": [
+        "posterior_root"
+      ]
+    },
+    {
+      "ru": "Спинномозговой ганглий",
+      "concepts": [
+        "spinal_ganglion"
+      ]
+    },
+    {
+      "ru": "Задняя ветвь",
+      "concepts": [
+        "posterior_branch"
+      ]
+    },
+    {
+      "ru": "Передняя ветвь",
+      "concepts": [
+        "anterior_branch"
+      ]
+    },
+    {
+      "ru": "Соединительная ветвь",
+      "concepts": [
+        "communicating_branch"
+      ]
+    },
+    {
+      "ru": "Передний корешок",
+      "concepts": [
+        "anterior_root"
+      ]
+    }
+  ],
+  "annotations": [
+    {
+      "id": "label0",
+      "target": "somatic_sensory",
+      "x": -760,
+      "y": 320,
+      "text": "Соматически-сенсорная зона",
+      "answer": true,
+      "fontSize": 43,
+      "anchor": "start",
+      "color": "#075ba8",
+      "leader": [
+        365,
+        350
+      ],
+      "leaderStart": 700
+    },
+    {
+      "id": "label1",
+      "target": "visceral_sensory",
+      "x": -760,
+      "y": 445,
+      "text": "Висцерально-сенсорная зона",
+      "answer": true,
+      "fontSize": 43,
+      "anchor": "start",
+      "color": "#856000",
+      "leader": [
+        370,
+        460
+      ],
+      "leaderStart": 700
+    },
+    {
+      "id": "label2",
+      "target": "visceral_motor",
+      "x": -760,
+      "y": 570,
+      "text": "Висцерально-двигательная зона",
+      "answer": true,
+      "fontSize": 43,
+      "anchor": "start",
+      "color": "#23752c",
+      "leader": [
+        390,
+        535
+      ],
+      "leaderStart": 700
+    },
+    {
+      "id": "label3",
+      "target": "somatic_motor",
+      "x": -760,
+      "y": 695,
+      "text": "Соматически-двигательная зона",
+      "answer": true,
+      "fontSize": 43,
+      "anchor": "start",
+      "color": "#b51e27",
+      "leader": [
+        390,
+        630
+      ],
+      "leaderStart": 700
+    },
+    {
+      "id": "foramen_label",
+      "target": "foramen",
+      "x": 1050,
+      "y": -90,
+      "text": "foramen intervertebrale",
+      "fontSize": 49,
+      "color": "#334155",
+      "answer": true,
+      "leaderVertical": true
+    }
+  ],
+  "questions": [
+    {
+      "id": "somatic_sensory",
+      "prompt": "Найдите: Соматически-сенсорная зона",
+      "accept": [
+        "somatic_sensory"
+      ]
+    },
+    {
+      "id": "visceral_sensory",
+      "prompt": "Найдите: Висцерально-сенсорная зона",
+      "accept": [
+        "visceral_sensory"
+      ]
+    },
+    {
+      "id": "visceral_motor",
+      "prompt": "Найдите: Висцерально-двигательная зона",
+      "accept": [
+        "visceral_motor"
+      ]
+    },
+    {
+      "id": "somatic_motor",
+      "prompt": "Найдите: Соматически-двигательная зона",
+      "accept": [
+        "somatic_motor"
+      ]
+    },
+    {
+      "id": "spinal_ganglion",
+      "prompt": "Найдите: Спинномозговой ганглий",
+      "accept": [
+        "spinal_ganglion"
+      ]
+    },
+    {
+      "id": "posterior_root",
+      "prompt": "Найдите: Задний корешок",
+      "accept": [
+        "posterior_root"
+      ]
+    },
+    {
+      "id": "anterior_root",
+      "prompt": "Найдите: Передний корешок",
+      "accept": [
+        "anterior_root"
+      ]
+    },
+    {
+      "id": "posterior_branch",
+      "prompt": "Найдите: Задняя ветвь",
+      "accept": [
+        "posterior_branch"
+      ]
+    },
+    {
+      "id": "anterior_branch",
+      "prompt": "Найдите: Передняя ветвь",
+      "accept": [
+        "anterior_branch"
+      ]
+    },
+    {
+      "id": "communicating_branch",
+      "prompt": "Найдите: Соединительная ветвь",
+      "accept": [
+        "communicating_branch"
+      ]
+    }
+  ],
+  "focusPaths": {
+    "somatic_sensory": "M330 278 Q345 263 381 298 Q431 330 455 373 Q480 429 512 432 Q491 449 460 433 Q418 414 373 410 Q326 398 327 357Z M750 278 Q735 263 699 298 Q649 330 625 373 Q600 429 568 432 Q589 449 620 433 Q662 414 707 410 Q754 398 753 357Z",
+    "visceral_sensory": "M329 387 Q345 409 398 418 Q463 431 488 466 Q510 503 464 505 Q421 501 382 489 Q350 490 329 387Z M751 387 Q735 409 682 418 Q617 431 592 466 Q570 503 616 505 Q659 501 698 489 Q730 490 751 387Z",
+    "visceral_motor": "M357 487 Q372 480 413 495 Q461 514 487 500 Q511 515 493 541 Q475 563 424 570 Q367 578 335 612 Q332 584 359 550 Q378 529 357 510 Q344 497 357 487Z M723 487 Q708 480 667 495 Q619 514 593 500 Q569 515 587 541 Q605 563 656 570 Q713 578 745 612 Q748 584 721 550 Q702 529 723 510 Q736 497 723 487Z",
+    "somatic_motor": "M335 612 Q353 583 410 573 Q471 565 501 544 Q482 584 479 628 Q472 675 429 692 Q390 704 361 721 Q337 713 334 685 Q345 652 335 612Z M745 612 Q727 583 670 573 Q609 565 579 544 Q598 584 601 628 Q608 675 651 692 Q690 704 719 721 Q743 713 746 685 Q735 652 745 612Z",
+    "spinal_ganglion": "M956 260 Q994 257 1022 242 Q1095 223 1120 294 Q1133 355 1120 396 Q1044 413 994 370Z",
+    "posterior_root": "M730 281 Q791 193 880 223 Q938 233 978 264 L983 329 Q912 284 852 284 Q791 279 760 325Z",
+    "anterior_root": "M730 700 Q872 766 1004 608 Q1085 507 1141 467 L1186 497 Q1105 527 1044 629 Q892 801 740 740Z",
+    "posterior_branch": "M1288 429 Q1369 385 1430 319 Q1490 259 1511 183 L1556 188 Q1531 284 1475 335 Q1551 325 1602 294 L1617 325 Q1551 360 1470 365 Q1389 406 1359 456Z",
+    "anterior_branch": "M1338 467 Q1419 537 1470 563 Q1531 593 1602 593 L1602 644 Q1511 659 1440 614 Q1379 578 1328 517Z",
+    "communicating_branch": "M1288 487 Q1348 497 1369 568 Q1389 629 1359 700 L1379 745 Q1348 771 1318 756 Q1298 720 1318 659 Q1338 588 1288 517Z"
+  },
+  "landmarkLines": [
+    {
+      "path": "M 714 267 L 762 314 M 707 678 L 749 724",
+      "x": 840,
+      "y": 815,
+      "text": "",
+      "sub": ""
+    }
+  ]
+}

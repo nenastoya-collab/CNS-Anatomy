@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Анатомия центральной нервной системы</title>
+<style>:root{color-scheme:light;--text:#17283f;--muted:#435870;--line:#cbd9e7;--accent:#075ab1;--page:#f4f8fc}
+*{box-sizing:border-box}
+body{margin:0;font:1rem/1.5 system-ui,sans-serif;color:var(--text);background:var(--page)}
+main{height:100dvh;max-width:1800px;margin:auto;padding:clamp(10px,2vw,26px);display:grid;grid-template-rows:auto minmax(0,1fr);gap:.65rem}
+h1{font-size:clamp(1.2rem,2.6vw,1.9rem);line-height:1.15;margin:0 0 .65rem}
+h2{font-size:1.2rem;margin:0}
+button,select{font:inherit;color:var(--accent);background:#fff;border:1px solid #9db5ce;border-radius:.45rem;padding:.4rem .65rem;min-height:40px}
+button{cursor:pointer}
+button:disabled{opacity:.55;cursor:default}
+button:hover:enabled,button[aria-pressed=true]{background:#e8f3ff}
+:focus-visible{outline:2px solid #075ab1;outline-offset:3px}
+input{accent-color:var(--accent);width:1.1rem;height:1.1rem}
+.toolbar,.assessment,.actions{display:flex;align-items:center;gap:.55rem .85rem;flex-wrap:wrap}
+.toolbar{background:#fff;border:1px solid var(--line);border-radius:.65rem;padding:.75rem}
+label{display:inline-flex;gap:.45rem;align-items:center}
+.zoom{display:inline-flex;gap:.35rem;align-items:center}
+.zoom output{min-width:3.2rem;text-align:center}
+.assessment{padding-bottom:.9rem;margin-bottom:.9rem;border-bottom:1px solid var(--line);align-items:flex-start}
+.assessment p{flex:1 1 270px;margin:0}
+.score{white-space:nowrap;color:var(--muted)}
+.viewport{overflow:auto;min-height:0;min-width:0;scrollbar-gutter:stable;border:1px solid var(--line);border-radius:.65rem;background:white;overscroll-behavior:contain}
+.viewport.zoomed{touch-action:none;cursor:grab}
+.viewport.dragging{cursor:grabbing;user-select:none}
+.stage{position:relative;min-width:100%}
+.figure{position:relative;aspect-ratio:var(--art-ratio,1)}
+.figure img,.figure svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.figure img{user-select:none;pointer-events:none}
+.shape,.outer{fill:transparent;stroke:transparent;vector-effect:non-scaling-stroke;fill-rule:evenodd;pointer-events:none}
+.hot{cursor:pointer}
+.hit{fill:transparent;stroke:transparent;fill-rule:evenodd;vector-effect:non-scaling-stroke;pointer-events:all}
+.neuron-hit .hit{pointer-events:none}
+.type-question .neuron-hit .hit{pointer-events:all}
+.contours .shape{stroke:#1263c4;stroke-width:.7px;stroke-dasharray:3 2;fill:#0a66d206}
+.contours:not(.type-question) .hot:hover .shape,.hot:focus-visible .shape,.hot:focus-visible .outer{
+ stroke:#075ab1;stroke-width:1.5px;fill:#1688ff2b;stroke-dasharray:none
+}
+.contours .highlight,.highlight{stroke-dasharray:none;stroke:var(--mark,#075ab1);fill:var(--tint,#1b9aff39);stroke-width:1.6px}
+.good{--mark:#087a45;--tint:#21bd5d45}
+.bad{--mark:#b41e38;--tint:#df2d4445}
+.type-button{position:absolute;bottom:8px;transform:translateX(-50%);width:min(22%,170px);font-size:clamp(.65rem,1.35vw,.9rem);line-height:1.1;padding:.35rem .2rem;min-height:44px}
+.card{overflow-wrap:anywhere}
+.card p{margin:.35rem 0;color:var(--muted)}
+.card .actions{margin-top:.65rem}
+#latin{font-style:italic}
+.status{margin:.55rem 0 0;min-height:1.5em;color:var(--muted)}
+[hidden]{display:none!important}
+
+header{min-width:0}
+#module-select{min-width:0;max-width:min(100%,34rem)}
+.workspace{--panel:30%;display:grid;min-height:0;grid-template-columns:minmax(0,1fr) 12px minmax(0,var(--panel))}
+.workspace.collapsed{grid-template-columns:minmax(0,1fr) 12px max-content}
+.separator{position:relative;cursor:col-resize;touch-action:none}
+.separator::before{content:"";position:absolute;inset:calc(50% - 18px) 4px;border-radius:4px;background:#8faac5}
+.separator:hover::before,.separator:focus-visible::before{background:var(--accent)}
+.collapsed .separator{visibility:hidden}
+.panel{display:grid;grid-template-rows:auto minmax(0,1fr);min-width:0;min-height:0;border:1px solid var(--line);border-radius:.65rem;background:#fff}
+.panel-header{display:flex;align-items:center;justify-content:space-between;gap:.45rem;padding:.65rem;border-bottom:1px solid var(--line)}
+.panel-header strong{font-size:.92rem}
+.collapsed .panel-header{border:0;align-items:flex-start}
+.collapsed .panel-header strong{display:none}
+.panel-content{overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;padding:.75rem}
+.panel-content:focus-visible{outline-offset:-3px}
+#assessment button{max-width:100%}
+#assessment p{flex-basis:100%}
+#status:empty{display:none}
+.stage.has-controls{padding-bottom:var(--group-row-height,58px)}
+.type-button{width:var(--group-button-width,min(22%,170px))}
+.type-button.flow{position:static;width:auto;transform:none}
+.group-controls{display:flex;gap:.35rem;flex-wrap:wrap;padding:.35rem .7rem}
+@media (max-width:680px){
+  main{gap:.5rem}
+  .workspace,.workspace.collapsed{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:.5rem}
+  .separator{display:none}
+  .panel{max-height:42dvh}
+  .panel-header,.panel-content,.toolbar{padding:.5rem}
+  .toolbar{gap:.35rem .55rem}
+  .toolbar button,.toolbar select{font-size:.88rem;min-height:36px}
+}
+
+/* Fit the complete illustration in the available workspace. */
+.viewport{position:relative;display:flex;flex-direction:column;align-items:flex-start;scrollbar-gutter:auto;padding:12px;overflow:hidden}
+.viewport.zoomed{overflow:auto}
+.stage{flex:none;min-width:0;margin:auto}
+.panel-content{min-height:0;scrollbar-gutter:auto}
+main{padding:clamp(8px,1.3vw,20px)}
+
+#theory-text,#description{white-space:pre-line}
+#theory-controls{margin-bottom:.75rem}
+
+.annotation{cursor:pointer;pointer-events:all}.annotation text{fill:#174d80;stroke:white;stroke-width:5px;paint-order:stroke;stroke-linejoin:round;font-weight:600;pointer-events:all}.annotation:hover text,.annotation:focus-visible text{fill:#087a45;text-decoration:underline}
+
+.hot:focus:not(:focus-visible){outline:none}
+.hot:focus-visible{outline:none}
+
+#topic-menu{display:grid;gap:5px;margin-bottom:12px}#topic-menu[hidden]{display:none}#topic-menu button{text-align:left;white-space:normal;width:100%;font-size:.9rem}#topic-menu button[aria-pressed=true]{background:#dceeff;border-color:#1769aa}.topic-sub{display:grid;gap:4px;padding-left:12px}
+
+/* High contrast selection, independent of source colors. */
+.contours .highlight,.highlight{stroke:var(--mark,#a30072);fill:var(--tint,#ffcf3860);stroke-width:2.8px;stroke-dasharray:none;paint-order:stroke fill;filter:drop-shadow(0 0 1px white)}
+.figure:has(#marks path) #original{opacity:.68}
+.figure:has(#marks path) #anatomy .shape{stroke-opacity:.18}
+.annotation text{font-weight:700}
+
+.panel{grid-template-rows:auto auto minmax(0,1fr)}
+.panel-reset{display:block;justify-self:start;align-self:start;margin:.4rem .65rem;width:max-content;max-width:calc(100% - 1.3rem);min-height:30px;padding:.2rem .55rem;font-size:.82rem;line-height:1.3;color:#205b36;background:#e1f4e4;border:1px solid #a9d6b1;}
+.panel-reset:hover:enabled{background:#ccebd3;color:#17482a}
+.collapsed .panel-reset{display:none}
+
+#description{white-space:pre-line;overflow-wrap:anywhere}
+
+.figure:has(#marks path) #original{opacity:1}
+.figure:has(#marks path) #anatomy .shape{stroke-opacity:0;fill:transparent}
+#marks .focus-veil{fill:white;opacity:.42;stroke:none;pointer-events:none}
+#marks .highlight{fill:transparent;filter:none;stroke-width:2.5px!important}
+
+#glossary{max-width:min(620px,85vw);max-height:80vh;border:1px solid #aabccc;border-radius:12px;padding:20px;color:#17283f}#glossary::backdrop{background:#0005}#glossary h3{margin-bottom:4px}#glossary p{margin-top:0}.term-link{display:inline!important;padding:0!important;border:0!important;background:none!important;text-decoration:none;color:#175b85;font:inherit!important}#topic-menu h3{font-size:14px;margin:12px 0 4px}
+/* Consistent inline glossary typography */
+.term-link{min-height:0!important;min-width:0!important;margin:0!important;vertical-align:baseline;line-height:inherit!important;letter-spacing:inherit;white-space:normal;box-shadow:none!important}
+#description,#theory-text{line-height:1.5}
+.card p{margin:.35rem 0;line-height:1.5}
+
+#map.contours #anatomy .shape{stroke:#263c52;stroke-width:2px;stroke-dasharray:none;stroke-opacity:1;fill:transparent}
+#map:not(.contours) #anatomy .shape{stroke:transparent;fill:transparent}
+#map.contours #anatomy .hot:hover .shape{stroke:#075ab1;stroke-width:3px}
+#map #marks .highlight{stroke:#a30072;stroke-width:3px;fill:#ffcf3830}
+
+#map.study-colors #anatomy .hot .shape{fill:var(--region);fill-opacity:.48;stroke:transparent;stroke-opacity:1} #map.study-colors.contours #anatomy .hot .shape{stroke:#263c52;stroke-width:1.7px;stroke-opacity:1} #map.study-colors #anatomy .line-region .shape{fill:none!important;stroke:var(--region);stroke-width:3px;stroke-opacity:1} #map.study-colors.contours #anatomy .line-region .shape{stroke:#154b66;stroke-width:5px} #map #anatomy .hit{fill:transparent;stroke:transparent} #map #marks{pointer-events:none} #map #marks .highlight{stroke:#a30072;stroke-width:3px!important}
+#map #color-layer{display:none} #map.study-colors #color-layer{display:block;mix-blend-mode:normal!important}
+#map.study-colors #anatomy .hot .shape{fill:none!important;stroke:none!important}
+#map.study-colors.contours #anatomy .hot .shape{stroke:#334155!important;stroke-width:1.8px!important;stroke-opacity:1!important;stroke-dasharray:none!important}
+#map #marks .highlight{fill:#ffb000!important;fill-opacity:.58!important;stroke:#9b005a!important;stroke-width:4px!important;stroke-opacity:1!important;fill-rule:evenodd;filter:none!important}
+#map #marks .highlight[style*="fill:none"]{fill:none!important;stroke-width:6px!important}
+#map #marks .focus-veil{opacity:.52!important}
+</style></head>
+<body>
+<main>
+<header>
+<h1 id="title">Анатомия центральной нервной системы</h1>
+<div aria-label="Настройки иллюстрации" class="toolbar">
+<label hidden="" id="module-picker">Иллюстрация <select id="module-select"></select></label>
+<label>Режим <select id="mode"><option value="study">Изучение</option><option value="recall">Самопроверка</option><option value="test">Тестирование</option></select></label>
+<label><input checked="" id="contours" type="checkbox"/>Показать контуры</label>
+<label><input checked="" id="annotation-toggle" type="checkbox"/>Показать обозначения</label>
+<div aria-label="Масштаб" class="zoom">
+<button aria-label="Уменьшить" id="minus" type="button">−</button>
+<output id="scale">100%</output>
+<button aria-label="Увеличить" id="plus" type="button">+</button>
+<button aria-label="Вернуть исходный масштаб" id="fit" type="button">По размеру</button>
+</div>
+</div>
+<a id="spinal-theory-link" href="../theory/spinal.html#m29" style="display:inline-block;margin:6px 12px;color:#17659b;font-weight:600">Теория: спинной мозг</a></header>
+<div class="workspace" id="workspace">
+<div aria-label="Рисунок. Для перемещения увеличенного изображения используйте перетаскивание или клавиши со стрелками." class="viewport" id="viewport" role="region" tabindex="0">
+<div class="stage" id="stage">
+<div class="figure">
+<img alt="" id="original"/>
+<svg aria-label="Интерактивные анатомические области" id="map" xmlns="http://www.w3.org/2000/svg"><g id="color-layer" pointer-events="none" style="mix-blend-mode:multiply"></g><g id="anatomy"></g><g id="typeAreas"></g><g id="marks" pointer-events="none"></g><g id="annotations"></g></svg>
+</div>
+</div>
+</div>
+<div aria-controls="panel" aria-label="Ширина панели ответов" aria-orientation="vertical" aria-valuemax="45" aria-valuemin="22" aria-valuenow="30" class="separator" id="separator" role="separator" tabindex="0"></div>
+<aside aria-labelledby="panel-title" class="panel" id="panel">
+<div class="panel-header"><strong id="panel-title">Ответы и пояснения</strong><button aria-controls="panel-content" aria-expanded="true" id="panel-toggle" type="button">Свернуть</button></div>
+<button class="panel-reset" id="reset" type="button">Сбросить выделение</button>
+<div class="panel-content" id="panel-content" tabindex="0">
+<section aria-label="Задание теста" class="assessment" hidden="" id="assessment">
+<p aria-live="polite" id="prompt"></p><output class="score" id="score"></output>
+<button hidden="" id="next" type="button">Следующее задание</button>
+<button disabled="" id="retry" type="button">Повторить ошибки</button>
+<button hidden="" id="restart" type="button">Начать заново</button>
+</section>
+<div class="actions" id="theory-controls"><button aria-pressed="false" id="theory-toggle" type="button">Теория по иллюстрации</button></div><section hidden="" id="theory"><h2>Теория по иллюстрации</h2><p id="theory-text"></p></section><section aria-label="Информация о выбранной области" class="card" id="structure-card">
+<h2 aria-live="polite" id="heading">Выберите область рисунка</h2>
+<p hidden="" id="latin"></p><p hidden="" id="description"></p><p hidden="" id="note"></p>
+<div class="actions" hidden="" id="actions">
+<button hidden="" id="reveal" type="button">Проверить название</button>
+<div class="actions" id="related"></div>
+<button aria-pressed="false" hidden="" id="analog" type="button">Найти все аналогичные структуры</button>
+</div>
+</section><nav aria-label="Понятия темы" hidden="" id="topic-menu"></nav>
+<p class="status" id="status" role="status"></p>
+</div>
+</aside>
+</div>
+</main>
+<script id="catalog" type="application/json">[{"id": "29_gray_matter", "number": "29", "title": "Поперечный срез спинного мозга", "image": "data:image/webp;base64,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", "data": {"formatVersion": 1, "id": "29_gray_matter", "title": "Поперечный срез спинного мозга", "image": {"file": "image.webp", "width": 1280, "height": 898, "viewBox": [0, 0, 1280, 898], "alt": "Поперечный срез спинного мозга"}, "concepts": {"white": {"ru": "Белое вещество", "la": "Substantia alba", "description": "Располагается вокруг серого вещества."}, "gray": {"ru": "Серое вещество", "la": "Substantia grisea", "description": "Располагается в центре поперечного среза."}, "post": {"ru": "Задний канатик", "la": "Funiculus posterior", "description": "Между задней срединной и задней боковой бороздами."}, "lat": {"ru": "Боковой канатик", "la": "Funiculus lateralis", "description": "Между задней и передней боковыми бороздами."}, "ant": {"ru": "Передний канатик", "la": "Funiculus anterior", "description": "Между передней срединной щелью и передней боковой бороздой."}, "dorsal": {"ru": "Задний рог", "la": "Cornu posterius", "description": "Содержит тела вставочных нейронов."}, "ventral": {"ru": "Передний рог", "la": "Cornu anterius", "description": "Содержит тела двигательных нейронов."}, "lateral": {"ru": "Боковой рог", "la": "Cornu laterale", "description": "Выражен в тораколюмбальных сегментах (грудных и поясничных). Содержит тела вставочных нейронов вегетативной нервной системы."}, "canal": {"ru": "Центральный канал", "la": "Canalis centralis", "description": "В центре серого вещества."}, "median": {"ru": "Задняя срединная борозда", "la": "Sulcus medianus posterior", "description": ""}, "inter": {"ru": "Задняя промежуточная борозда", "la": "Sulcus intermedius posterior", "description": ""}, "postlat": {"ru": "Задняя боковая борозда", "la": "Sulcus lateralis posterior", "description": ""}, "antlat": {"ru": "Передняя боковая борозда", "la": "Sulcus lateralis anterior", "description": ""}, "fissure": {"ru": "Передняя срединная щель", "la": "Fissura mediana anterior", "description": ""}}, "areas": [{"id": "white", "concept": "white", "path": "M649 119 C620 104 570 99 560 112 C550 101 490 115 426 146 Q416 154 414 174 Q411 189 391 178 Q345 174 320 198 C220 275 172 365 173 462 C171 560 232 625 324 712 Q349 738 378 725 Q398 714 419 739 Q439 764 465 767 C530 782 612 766 634 739 C653 714 643 624 638 570 Q632 525 651 526 Q670 525 666 570 C661 624 650 714 671 739 C695 766 778 782 843 767 Q870 764 890 739 Q911 714 931 725 Q950 738 979 712 C1071 625 1126 560 1125 462 C1125 365 1077 275 977 198 Q952 174 908 181 Q887 192 881 174 Q879 154 870 146 C806 115 750 104 738 119 Q727 98 649 119 Z M495 378 C465 345 416 294 410 253 C401 211 421 197 450 215 C477 233 543 315 592 349 Q620 369 650 367 Q686 370 716 349 C765 315 831 233 858 215 C887 197 907 211 899 253 C891 294 843 345 813 378 Q869 414 855 432 Q844 449 855 468 Q892 497 911 518 Q918 535 896 566 Q863 610 812 614 Q742 620 734 568 Q725 500 690 470 Q677 455 650 458 Q623 455 610 470 Q575 500 574 568 Q570 601 538 611 Q496 625 445 596 Q412 578 397 535 Q390 518 416 497 L452 468 Q464 449 452 432 Q438 414 495 378 Z", "priority": 0, "color": "#f1e8d1"}, {"id": "gray", "concept": "gray", "path": "M495 378 C465 345 416 294 410 253 C401 211 421 197 450 215 C477 233 543 315 592 349 Q620 369 650 367 Q686 370 716 349 C765 315 831 233 858 215 C887 197 907 211 899 253 C891 294 843 345 813 378 Q869 414 855 432 Q844 449 855 468 Q892 497 911 518 Q918 535 896 566 Q863 610 812 614 Q742 620 734 568 Q725 500 690 470 Q677 455 650 458 Q623 455 610 470 Q575 500 574 568 Q570 601 538 611 Q496 625 445 596 Q412 578 397 535 Q390 518 416 497 L452 468 Q464 449 452 432 Q438 414 495 378 Z M630 417 A20 10 0 1 0 670 417 A20 10 0 1 0 630 417 Z", "priority": 1, "color": "#c7c8ce"}, {"id": "post", "concept": "post", "path": "M649 119 C620 104 570 99 560 112 C550 101 490 115 426 146 Q416 154 414 174 Q411 189 391 178 L430 208 C465 200 543 315 592 349 Q620 369 650 367 Q686 370 716 349 C765 315 831 233 858 215 Q875 203 887 187 L881 174 Q879 154 870 146 C806 115 750 104 738 119 Q727 98 649 119 Z", "priority": 2, "color": "#b8dce9", "related": ["white"]}, {"id": "lat", "concept": "lat", "path": "M391 178 Q345 174 320 198 C220 275 172 365 173 462 C171 560 232 625 324 712 Q349 738 378 725 L397 535 Q390 518 416 497 L452 468 Q464 449 452 432 Q438 414 495 378 C465 345 416 294 410 253 Q401 211 430 208 Z M887 187 Q925 174 977 198 C1077 275 1126 365 1125 462 C1126 560 1071 625 979 712 Q950 738 931 725 L911 535 Q918 518 892 497 L855 468 Q844 449 855 432 Q869 414 813 378 C843 345 891 294 899 253 Q907 211 875 208 Z", "priority": 3, "color": "#c6dfbd", "related": ["white"]}, {"id": "ant", "concept": "ant", "path": "M378 725 Q398 714 419 739 Q439 764 465 767 C530 782 612 766 634 739 C653 714 643 624 638 570 Q632 525 651 526 Q670 525 666 570 C661 624 650 714 671 739 C695 766 778 782 843 767 Q870 764 890 739 Q911 714 931 725 L911 535 Q896 578 863 596 Q812 625 770 611 Q738 601 734 568 Q725 500 690 470 Q677 455 650 458 Q623 455 610 470 Q575 500 574 568 Q570 601 538 611 Q496 625 445 596 Q412 578 397 535 Z", "priority": 4, "color": "#f2d6a4", "related": ["white"]}, {"id": "dorsal", "concept": "dorsal", "path": "M495 378 C465 345 416 294 410 253 C401 211 421 197 450 215 C477 233 543 315 592 349 L550 400 Z M813 378 C843 345 891 294 899 253 C907 211 887 197 858 215 C831 233 765 315 716 349 L758 400 Z", "priority": 5, "color": "#77a9df", "related": ["gray"]}, {"id": "ventral", "concept": "ventral", "path": "M452 468 L549 470 L590 499 Q579 522 574 568 Q570 601 538 611 Q496 625 445 596 Q412 578 397 535 Q390 518 416 497 Z M855 468 L759 470 L718 499 Q729 522 734 568 Q738 601 770 611 Q812 625 863 596 Q896 578 911 535 Q918 518 892 497 Z", "priority": 6, "color": "#e8a078", "related": ["gray"]}, {"id": "lateral", "concept": "lateral", "path": "M495 378 L550 400 L549 470 L452 468 Q464 449 452 432 Q438 414 495 378 Z M813 378 L758 400 L759 470 L855 468 Q844 449 855 432 Q869 414 813 378 Z", "priority": 7, "color": "#ba9bd9", "related": ["gray"]}, {"id": "canal", "concept": "canal", "path": "M630 417 A20 10 0 1 0 670 417 A20 10 0 1 0 630 417 Z", "priority": 8, "color": "#fff"}, {"id": "median", "concept": "median", "path": "M649 119 L649 279", "priority": 9, "color": "#276c83", "line": true, "hitStroke": 20}, {"id": "inter", "concept": "inter", "path": "M560 112 L568 171 M738 119 L729 174", "priority": 10, "color": "#276c83", "line": true, "hitStroke": 20}, {"id": "postlat", "concept": "postlat", "path": "M391 178 Q411 189 414 174 L419 157 M881 157 L881 174 Q887 192 908 181", "priority": 11, "color": "#276c83", "line": true, "hitStroke": 20}, {"id": "antlat", "concept": "antlat", "path": "M357 729 Q368 730 378 725 Q398 714 419 739 M890 739 Q911 714 931 725 Q945 733 956 725", "priority": 12, "color": "#276c83", "line": true, "hitStroke": 20}, {"id": "fissure", "concept": "fissure", "path": "M634 739 C653 714 643 624 638 570 Q632 525 651 526 Q670 525 666 570 C661 624 650 714 671 739", "priority": 13, "color": "#276c83", "line": true, "hitStroke": 20}], "menu": [{"ru": "Белое вещество", "concepts": ["white"]}, {"ru": "Серое вещество", "concepts": ["gray"]}, {"ru": "Задний канатик", "concepts": ["post"]}, {"ru": "Боковой канатик", "concepts": ["lat"]}, {"ru": "Передний канатик", "concepts": ["ant"]}, {"ru": "Задний рог", "concepts": ["dorsal"]}, {"ru": "Передний рог", "concepts": ["ventral"]}, {"ru": "Боковой рог", "concepts": ["lateral"]}, {"ru": "Центральный канал", "concepts": ["canal"]}, {"ru": "Задняя срединная борозда", "concepts": ["median"]}, {"ru": "Задняя промежуточная борозда", "concepts": ["inter"]}, {"ru": "Задняя боковая борозда", "concepts": ["postlat"]}, {"ru": "Передняя боковая борозда", "concepts": ["antlat"]}, {"ru": "Передняя срединная щель", "concepts": ["fissure"]}], "questions": [{"id": "white", "prompt": "Найдите: Белое вещество", "accept": ["white"]}, {"id": "gray", "prompt": "Найдите: Серое вещество", "accept": ["gray"]}, {"id": "post", "prompt": "Найдите: Задний канатик", "accept": ["post"]}, {"id": "lat", "prompt": "Найдите: Боковой канатик", "accept": ["lat"]}, {"id": "ant", "prompt": "Найдите: Передний канатик", "accept": ["ant"]}, {"id": "dorsal", "prompt": "Найдите: Задний рог", "accept": ["dorsal"]}, {"id": "ventral", "prompt": "Найдите: Передний рог", "accept": ["ventral"]}, {"id": "lateral", "prompt": "Найдите: Боковой рог", "accept": ["lateral"]}, {"id": "canal", "prompt": "Найдите: Центральный канал", "accept": ["canal"]}, {"id": "median", "prompt": "Найдите: Задняя срединная борозда", "accept": ["median"]}, {"id": "inter", "prompt": "Найдите: Задняя промежуточная борозда", "accept": ["inter"]}, {"id": "postlat", "prompt": "Найдите: Задняя боковая борозда", "accept": ["postlat"]}, {"id": "antlat", "prompt": "Найдите: Передняя боковая борозда", "accept": ["antlat"]}, {"id": "fissure", "prompt": "Найдите: Передняя срединная щель", "accept": ["fissure"]}], "annotations": [], "focusPaths": {"white": "M649 119 C620 104 570 99 560 112 C550 101 490 115 426 146 Q416 154 414 174 Q411 189 391 178 Q345 174 320 198 C220 275 172 365 173 462 C171 560 232 625 324 712 Q349 738 378 725 Q398 714 419 739 Q439 764 465 767 C530 782 612 766 634 739 C653 714 643 624 638 570 Q632 525 651 526 Q670 525 666 570 C661 624 650 714 671 739 C695 766 778 782 843 767 Q870 764 890 739 Q911 714 931 725 Q950 738 979 712 C1071 625 1126 560 1125 462 C1125 365 1077 275 977 198 Q952 174 908 181 Q887 192 881 174 Q879 154 870 146 C806 115 750 104 738 119 Q727 98 649 119 Z M495 378 C465 345 416 294 410 253 C401 211 421 197 450 215 C477 233 543 315 592 349 Q620 369 650 367 Q686 370 716 349 C765 315 831 233 858 215 C887 197 907 211 899 253 C891 294 843 345 813 378 Q869 414 855 432 Q844 449 855 468 Q892 497 911 518 Q918 535 896 566 Q863 610 812 614 Q742 620 734 568 Q725 500 690 470 Q677 455 650 458 Q623 455 610 470 Q575 500 574 568 Q570 601 538 611 Q496 625 445 596 Q412 578 397 535 Q390 518 416 497 L452 468 Q464 449 452 432 Q438 414 495 378 Z", "gray": "M495 378 C465 345 416 294 410 253 C401 211 421 197 450 215 C477 233 543 315 592 349 Q620 369 650 367 Q686 370 716 349 C765 315 831 233 858 215 C887 197 907 211 899 253 C891 294 843 345 813 378 Q869 414 855 432 Q844 449 855 468 Q892 497 911 518 Q918 535 896 566 Q863 610 812 614 Q742 620 734 568 Q725 500 690 470 Q677 455 650 458 Q623 455 610 470 Q575 500 574 568 Q570 601 538 611 Q496 625 445 596 Q412 578 397 535 Q390 518 416 497 L452 468 Q464 449 452 432 Q438 414 495 378 Z M630 417 A20 10 0 1 0 670 417 A20 10 0 1 0 630 417 Z"}}}]</script><script>'use strict';
+const catalog = JSON.parse(document.getElementById('catalog').textContent);
+const byId = id => document.getElementById(id);
+const svg = (tag, attributes) => {
+  const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const [name, value] of Object.entries(attributes)) node.setAttribute(name, value);
+  return node;
+};
+const button = (text, click) => {
+  const element = document.createElement('button');
+  element.type = 'button';
+  element.textContent = text;
+  element.addEventListener('click', click);
+  return element;
+};
+const viewport = byId('viewport'), stage = byId('stage'), map = byId('map');
+const annotations = byId('annotations'), annotationToggle = byId('annotation-toggle');
+const marks = byId('marks'), modeControl = byId('mode'), contours = byId('contours');
+let data, concepts, groups, questionTargets;
+let menuSelection = null;
+const areaElements = [], neuronElements = [];
+let mode = 'study', selection = null, revealed = false, all = false;
+let queue = [], errors = [], cursor = 0, correct = 0, answered = false;
+let fitWidth = 0;
+let zoom = 1, drag = null, suppressClick = false;
+const currentQuestion = () => queue[cursor];
+const groupIsAccepted = question => question?.accept.some(key => groups.some(group => group.id === key));
+const areaIsAccepted = question => question?.accept.some(key => questionTargets.has(key));
+const areaConcepts = area => [area.concept, ...(area.related || [])];
+const hint = text => { byId('status').textContent = text; };
+
+function makeHot(area, parent, type = false) {
+  const hot = svg('g', {'data-area-id': area.id, class: type ? 'hot neuron-hit' : 'hot', role:'button', tabindex:0});
+  hot.style.setProperty('--region',area.color||'transparent');
+  hot.classList.toggle('line-region',!!area.line);
+  hot.append(svg('path', {d:area.path, class:type ? 'outer' : 'shape', ...(area.line ? {'style':'fill:none;stroke-linecap:round'} : {})}));
+  hot.append(svg('path', {d:area.path, class:'hit', 'stroke-width':area.hitStroke || 0, ...(area.line ? {'style':'fill:none;pointer-events:stroke;stroke-linecap:round'} : {})}));
+  hot.addEventListener('click', () => { if (!suppressClick) choose(area, type); });
+  hot.addEventListener('keydown', event => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      choose(area, type);
+    }
+  });
+  parent.append(hot);
+  return hot;
+}
+function showTheory(open) {
+  byId("theory").hidden = !open;
+  byId("structure-card").hidden = open;
+  byId("theory-toggle").textContent = open ? "Выбранная структура" : "Теория по иллюстрации";
+  byId("theory-toggle").setAttribute("aria-pressed", String(open));
+}
+byId("theory-toggle").addEventListener("click", () => showTheory(byId("theory").hidden));
+function mount(entry) {
+  data = entry.data;
+  menuSelection = null;
+  byId("theory-text").textContent = data.theory || "";
+  showTheory(false);
+  concepts = data.concepts;
+  groups = data.groups || data.neurons || [];
+  questionTargets = new Set(data.areas.flatMap(areaConcepts));
+  areaElements.length = neuronElements.length = 0;
+  byId('anatomy').replaceChildren(); const layer=byId('color-layer'); layer.replaceChildren(); for(const a of data.areas){layer.append(svg('path',{d:a.path,fill:a.line?'none':a.color,'fill-rule':'evenodd','fill-opacity':'.65',stroke:a.line?a.color:'none','stroke-width':a.line?5:0}));}
+  byId('typeAreas').replaceChildren();
+  stage.querySelectorAll('.type-button, .group-controls').forEach(element => element.remove());
+  stage.classList.remove('has-controls');
+
+  const image = byId('original');
+  image.alt = data.image.alt || data.title;
+  image.width = data.image.width;
+  image.height = data.image.height;
+  image.src = entry.image;
+  image.parentElement.style.setProperty('--art-ratio', data.image.width + ' / ' + data.image.height);
+  map.setAttribute('viewBox', (data.image.viewBox || [0,0,data.image.width,data.image.height]).join(' '));
+  byId('title').textContent = entry.number ? entry.number + ' · ' + entry.title : entry.title;
+  document.title = entry.title;
+
+  for (const raw of [...data.areas].sort((a,b) => (a.priority ?? 10) - (b.priority ?? 10))) {
+    const area = {...raw, related: raw.related || []};
+    areaElements.push([area, makeHot(area, byId('anatomy'))]);
+  }
+
+  const positions = groups.map(group => group.x).sort((a,b) => a-b);
+  const positionButtons = groups.length > 0 && groups.length <= 4 && positions.every((x,i) =>
+    Number.isFinite(x) && x >= data.image.width * .1 && x <= data.image.width * .9 &&
+    (!i || x - positions[i-1] >= data.image.width * .19));
+  const controls = document.createElement('div');
+  controls.className = 'group-controls';
+  if (!positionButtons && groups.length && data.groupControls !== 'annotations') stage.append(controls);
+  if (positionButtons) {
+    stage.classList.add('has-controls');
+    const gap = Math.min(data.image.width * .22, ...positions.slice(1).map((x,i) => x-positions[i]));
+    stage.style.setProperty('--group-button-width', 'min(' + (gap * 96 / data.image.width) + '%,170px)');
+  }
+  groups.forEach((group, index) => {
+    const area = {...group, concept:group.id, related:[], id:'group-' + group.id};
+    const hot = makeHot(area, byId('typeAreas'), true);
+    const label = group.buttonLabel || data.groupButtonLabel || 'Определить группу';
+    const control = button(label, () => choose(area, true));
+    control.className = positionButtons ? 'type-button' : 'type-button flow';
+    if (positionButtons) control.style.left = (100 * group.x / data.image.width) + '%';
+    control.setAttribute('aria-label', label + ' ' + (index + 1));
+    if (data.groupControls !== 'annotations') (positionButtons ? stage : controls).append(control);
+    neuronElements.push([area, hot, control]);
+  });
+
+  renderAnnotations();
+  renderMenu();
+  mode = modeControl.value = 'study';
+  modeControl.querySelector('[value="test"]').disabled = !data.questions?.length;
+  contours.checked = true;
+  queue = errors = [];
+  cursor = correct = 0;
+  answered = false;
+  setZoom(1);
+  resetSelection();
+  viewport.scrollTo(0,0);
+}
+
+function renderAnnotations() {
+  annotations.replaceChildren();
+  for(const l of data.landmarkLines || []) { const g=svg('g',{'pointer-events':'none'}); g.append(svg('path',{d:l.path,fill:'none',stroke:'#334155','stroke-width':4,'stroke-dasharray':'12 9'})); for(const [i,t] of [l.text,l.sub].entries()){if(!t)continue;const e=svg('text',{x:l.x,y:l.y+i*28,'text-anchor':'middle','font-size':i?21:28,fill:'#334155',stroke:'white','stroke-width':4,'paint-order':'stroke'});e.textContent=t;g.append(e);} annotations.append(g); }
+  const targets = [...areaElements, ...neuronElements];
+  for (const a of data.annotations || []) {
+    const target = targets.find(([area]) => area.id === a.target);
+    if (!target) continue;
+    const [area] = target, type = a.target.startsWith('group-');
+    const g = svg('g', {class:'annotation', transform:`translate(${a.x} ${a.y})`, role:'button', tabindex:0, 'aria-label':a.text, 'data-answer':String(a.answer === true)});
+    const t = svg('text', {'text-anchor':a.anchor || 'middle', 'dominant-baseline':'central', 'font-size':a.fontSize || data.image.width * .023});
+    t.textContent = a.text;
+    if(a.color) t.style.fill=a.color;
+    if(a.leaderVertical)g.append(svg('path',{d:'M0 30 V270',fill:'none',stroke:'#334155','stroke-width':3,'stroke-dasharray':'12 9','pointer-events':'none'})); if(a.leader){const [lx,ly]=a.leader;g.append(svg('path',{d:`M${a.leaderStart || 420} 15 H${lx-a.x-35} L${lx-a.x} ${ly-a.y}`,fill:'none',stroke:a.color,'stroke-width':3,'pointer-events':'none'}));}
+    if (a.numbered) { const circle = svg('circle',{r:23,fill:'#fff',stroke:'#174d80','stroke-width':3}); g.append(circle); }
+    g.append(t); annotations.append(g);
+    const activate = () => {if (!suppressClick) choose(area,type);};
+    g.addEventListener('click',activate);
+    g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();activate();}});
+  }
+}
+annotationToggle.addEventListener('change', updateControls);
+function updateControls() {
+  annotationToggle.disabled = !(data.annotations || []).length;
+  for (const g of annotations.children) {
+    const visible = annotationToggle.checked && (mode === 'study' || g.dataset.answer !== 'true');
+    g.style.display = visible ? '' : 'none';
+    g.setAttribute('tabindex', visible ? '0' : '-1');
+  }
+
+  byId("theory-controls").hidden = true;
+  byId("topic-menu").hidden = mode !== "study" || !data.menu?.length;
+  if (mode !== "study") showTheory(false);
+  const question = currentQuestion();
+  const typeQuestion = mode === 'test' && groupIsAccepted(question) && !areaIsAccepted(question);
+  map.classList.toggle('contours', mode === 'study' && contours.checked); map.classList.toggle('study-colors',mode==='study');
+  map.classList.toggle('type-question', typeQuestion);
+  byId('anatomy').style.pointerEvents = typeQuestion ? 'none' : '';
+  byId('anatomy').setAttribute('aria-hidden', String(typeQuestion));
+  contours.disabled = mode !== 'study';
+  for (const [area, element] of areaElements) {
+    element.setAttribute('tabindex', typeQuestion ? '-1' : '0');
+    element.setAttribute('aria-label', mode === 'study'
+      ? (area.label?.ru || concepts[area.concept].ru) + (area.number ? ' ' + area.number : '') + ((area.group || area.neuron) ? ' · ' + (area.group || area.neuron) : '')
+      : 'Область рисунка · ' + (areaElements.findIndex(([item]) => item === area) + 1));
+  }
+  for (const [area, element, control] of neuronElements) {
+    element.setAttribute('tabindex', '-1');
+    element.setAttribute('aria-hidden', 'true');
+    control.disabled = mode === 'test' && (!groupIsAccepted(question) || answered);
+    control.setAttribute('aria-pressed', String(selection?.type && selection.area.id === area.id || false));
+  }
+  byId('assessment').hidden = mode !== 'test';
+  byId('prompt').textContent = question ? (cursor + 1) + ' / ' + queue.length + ' · ' + question.prompt : 'Тест завершён';
+  byId('score').textContent = 'Верно ' + correct + ' из ' + (cursor + Number(answered));
+  byId('next').hidden = !(question && answered);
+  byId('next').textContent = cursor + 1 === queue.length ? 'Показать результат' : 'Следующее задание';
+  byId('retry').disabled = !!question || !errors.length;
+  byId('restart').hidden = !!question;
+}
+
+function dimOthers(){
+ if(!marks.querySelector('.highlight'))return;
+ const ns='http://www.w3.org/2000/svg';
+ const defs=svg('defs',{}), mask=svg('mask',{id:'selection-mask',maskUnits:'userSpaceOnUse',maskContentUnits:'userSpaceOnUse'});
+ const [x,y,w,h]=data.image.viewBox;
+ for(const [k,v] of Object.entries({x,y,width:w,height:h}))mask.setAttribute(k,v);
+ mask.append(svg('rect',{x,y,width:w,height:h,fill:'white'}));
+ for(const p of marks.querySelectorAll('.highlight')){const line=p.style.fill==='none';mask.append(svg('path',{d:p.getAttribute('d'),fill:line?'none':'black',stroke:'black','stroke-width':line?16:2,'stroke-linecap':'round','stroke-linejoin':'round'}));}
+ defs.append(mask);marks.prepend(svg('rect',{x,y,width:w,height:h,class:'focus-veil',mask:'url(#selection-mask)'}));marks.prepend(defs);
+}
+function renderSelection() {
+  marks.replaceChildren();
+  const actions = byId('actions'), related = byId('related'), analog = byId('analog');
+  const latin = byId('latin'), description = byId('description'), note = byId('note');
+  actions.hidden = !selection;
+  related.replaceChildren();
+  latin.hidden = description.hidden = note.hidden = true;
+  analog.hidden = byId('reveal').hidden = true;
+  if (!selection) {
+    byId('heading').textContent = mode === 'test' ? (currentQuestion() ? 'Выберите ответ на рисунке' : 'Тест завершён') : 'Выберите область рисунка';
+    return;
+  }
+  const {area,key,type,result} = selection;
+  if (false && data.focusPaths?.[key]) {
+    const path = data.focusPaths[key];
+    const [x,y,w,h] = data.image.viewBox;
+    marks.append(svg('path',{d:`M${x} ${y}h${w}v${h}h-${w}Z ${path}`, 'fill-rule':'evenodd',fill:'#ffffff',opacity:'.60','pointer-events':'none'}));
+    marks.append(svg('path',{d:path,fill:'none',stroke:'#18232d','stroke-width':'4','stroke-linejoin':'round','pointer-events':'none'}));
+  } else
+  for (const item of all ? areaElements.map(([item]) => item).filter(item => item.concept===key) : [area]) {
+    const path = item.relatedPaths?.[key] || item.path;
+    marks.append(svg('path', {d:path, class:'shape highlight' + (result ? ' ' + result : ''), ...(item.highlightColor && !result ? {style:`--mark:${item.highlightColor};--tint:transparent;${item.line?'fill:none;stroke-width:12px;stroke-linecap:round;filter:drop-shadow(0 0 5px '+item.highlightColor+')':'stroke-width:5px'}`} : item.line ? {'style':'fill:none;stroke-linecap:round;stroke-width:3px'} : {})}));
+  }
+  dimOthers();
+  if (!revealed) {
+    byId('heading').textContent = 'Область выбрана';
+    byId('reveal').hidden = false;
+    return;
+  }
+  const entry = key === area.concept ? {...concepts[key], ...area.label} : concepts[key];
+  byId('heading').textContent = entry.ru;
+  latin.textContent = entry.la;
+  description.textContent = entry.description;
+  latin.hidden = !entry.la;
+  description.hidden = !entry.description;
+  const noteText = area.note ? data.notes?.[area.note] : '';
+  if (noteText) {
+    note.textContent = noteText;
+    note.hidden = false;
+  }
+  if (mode === 'test') return;
+  const choices = areaConcepts(area);
+  if (choices.length > 1) for (const alternative of choices) {
+    const tab = button(concepts[alternative].ru, () => {
+      selection.key = alternative;
+      all = false;
+      renderSelection();
+      [...related.children].find(el => el.getAttribute('aria-pressed') === 'true')?.focus({preventScroll:true});
+    });
+    tab.setAttribute('aria-pressed', String(alternative === key));
+    related.append(tab);
+  }
+  analog.hidden = type || !areaElements.some(([item]) => item !== area && areaConcepts(item).includes(key));
+  analog.setAttribute('aria-pressed', String(all));
+  analog.textContent = all ? 'Показать только выбранную область' : 'Найти все аналогичные структуры';
+}
+
+function choose(area, type) {
+  menuSelection = null;
+  document.querySelectorAll("#topic-menu button").forEach(b=>b.setAttribute("aria-pressed","false"));
+  showTheory(false);
+  const question = currentQuestion();
+  if (mode === 'test' && (!question || answered || (type ? !groupIsAccepted(question) : !areaIsAccepted(question)))) return;
+  if (mobileLayout.matches) setPanel(true);
+  byId('panel-content').scrollTop = 0;
+  all = false;
+  revealed = mode !== 'recall';
+  const accepted = mode === 'test' && areaConcepts(area).find(key => question.accept.includes(key));
+  const result = mode !== 'test' ? null : accepted ? 'good' : 'bad';
+  selection = {area,type,key:accepted || area.concept,result};
+  if (mode === 'test') {
+    answered = true;
+    if (accepted) correct++;
+    else errors.push(question);
+    hint(accepted ? 'Верно.' : 'Неверно. На карточке указана выбранная структура.');
+  } else {
+    hint('');
+  }
+  updateControls();
+  renderSelection();
+}
+
+function shuffle(items) {
+  const result = [...items];
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [result[i], result[j]] = [result[j], result[i]];
+  }
+  return result;
+}
+function resetSelection() {
+  menuSelection = null;
+  document.querySelectorAll("#topic-menu button").forEach(b=>b.setAttribute("aria-pressed","false"));
+  selection = null;
+  all = revealed = false;
+  hint('');
+  updateControls();
+  renderSelection();
+}
+function startTest(items) {
+  queue = shuffle(items);
+  errors = [];
+  cursor = correct = 0;
+  answered = false;
+  resetSelection();
+}
+modeControl.addEventListener('change', () => {
+  mode = modeControl.value;
+  contours.checked = mode === 'study';
+  if (mode === 'test') { setPanel(true); startTest(data.questions); }
+  else resetSelection();
+});
+contours.addEventListener('change', updateControls);
+byId('reset').addEventListener('click', resetSelection);
+byId('reveal').addEventListener('click', () => { revealed = true; renderSelection(); byId('heading').setAttribute('tabindex','-1'); byId('heading').focus({preventScroll:true}); });
+byId('analog').addEventListener('click', () => { all = !all; renderSelection(); });
+byId('next').addEventListener('click', () => {
+  if (!answered) return;
+  cursor++;
+  answered = false;
+  resetSelection();
+  if (!currentQuestion()) hint('Тест завершён. Правильных ответов ' + correct + ' из ' + queue.length + '.');
+});
+byId('retry').addEventListener('click', () => startTest(errors));
+byId('restart').addEventListener('click', () => startTest(data.questions));
+
+function layoutFigure() {
+  if (!data) return;
+  const pad = 24;
+  const availableWidth = Math.max(1, viewport.clientWidth - pad);
+  const availableHeight = Math.max(1, viewport.clientHeight - pad);
+  const controls = stage.querySelector('.group-controls');
+  const reserved = stage.classList.contains('has-controls') ? 58 : 0;
+  let width = Math.min(availableWidth, Math.max(1, availableHeight - reserved) * data.image.width / data.image.height);
+  if (controls) {
+    // Account for wrapping group buttons at the fitted width.
+    for (let i = 0; i < 5; i++) {
+      stage.style.width = width + 'px';
+      const next = Math.min(width, Math.max(1, availableHeight - controls.offsetHeight) * data.image.width / data.image.height);
+      if (Math.abs(next - width) < 1) break;
+      width = next;
+    }
+  }
+  fitWidth = width;
+  stage.style.width = Math.floor(fitWidth * zoom) + 'px';
+  viewport.classList.toggle('zoomed', zoom > 1);
+}
+function setZoom(next) {
+  const oldWidth = stage.offsetWidth || 1;
+  const oldHeight = stage.offsetHeight || 1;
+  const centerX = (viewport.scrollLeft + viewport.clientWidth / 2 - stage.offsetLeft) / oldWidth;
+  const centerY = (viewport.scrollTop + viewport.clientHeight / 2 - stage.offsetTop) / oldHeight;
+  zoom = Math.max(1, Math.min(4, next));
+  layoutFigure();
+  viewport.scrollLeft = zoom === 1 ? 0 : stage.offsetLeft + centerX * stage.offsetWidth - viewport.clientWidth / 2;
+  viewport.scrollTop = zoom === 1 ? 0 : stage.offsetTop + centerY * stage.offsetHeight - viewport.clientHeight / 2;
+  byId('scale').textContent = Math.round(zoom * 100) + '%';
+  byId('minus').disabled = zoom === 1;
+  byId('fit').disabled = zoom === 1;
+  byId('plus').disabled = zoom === 4;
+}
+new ResizeObserver(() => layoutFigure()).observe(viewport);
+byId('minus').addEventListener('click', () => setZoom(zoom - .5));
+byId('plus').addEventListener('click', () => setZoom(zoom + .5));
+byId('fit').addEventListener('click', () => setZoom(1));
+viewport.addEventListener('pointerdown', event => {
+  suppressClick = false;
+  if (zoom === 1 || !event.isPrimary || event.button !== 0 || event.target.closest('button')) return;
+  drag = {id:event.pointerId,x:event.clientX,y:event.clientY,left:viewport.scrollLeft,top:viewport.scrollTop,moved:false};
+});
+viewport.addEventListener('pointermove', event => {
+  if (!drag || drag.id !== event.pointerId) return;
+  const dx = event.clientX - drag.x, dy = event.clientY - drag.y;
+  if (!drag.moved && Math.hypot(dx,dy) < 6) return;
+  if (!drag.moved) viewport.setPointerCapture(event.pointerId);
+  drag.moved = true;
+  viewport.classList.add('dragging');
+  viewport.scrollLeft = drag.left - dx;
+  viewport.scrollTop = drag.top - dy;
+});
+function stopDrag(event) {
+  if (!drag || drag.id !== event.pointerId) return;
+  suppressClick = drag.moved;
+  if (suppressClick) setTimeout(() => { suppressClick = false; }, 0);
+  drag = null;
+  viewport.classList.remove('dragging');
+}
+viewport.addEventListener('pointerup', stopDrag);
+viewport.addEventListener('pointercancel', stopDrag);
+viewport.addEventListener('lostpointercapture', stopDrag);
+viewport.addEventListener('keydown', event => {
+  if (event.target !== viewport || zoom === 1) return;
+  const offset = {ArrowLeft:[-55,0],ArrowRight:[55,0],ArrowUp:[0,-55],ArrowDown:[0,55]}[event.key];
+  if (!offset) return;
+  event.preventDefault();
+  viewport.scrollBy(...offset);
+});
+const workspace = byId('workspace');
+const panelToggle = byId('panel-toggle');
+const separator = byId('separator');
+const mobileLayout = matchMedia('(max-width:680px)');
+let expanded = true, panelWidth = 30;
+
+function setPanel(open) {
+  if (open === expanded && panelToggle.getAttribute('aria-expanded') === String(open)) return;
+  expanded = open;
+  workspace.classList.toggle('collapsed', !open);
+  byId('panel-content').hidden = !open;
+  separator.tabIndex = open ? 0 : -1;
+  panelToggle.setAttribute('aria-expanded', String(open));
+  panelToggle.textContent = open ? 'Свернуть' : 'Развернуть';
+  panelToggle.setAttribute('aria-label', open ? 'Свернуть панель ответов' : 'Развернуть панель ответов');
+}
+panelToggle.addEventListener('click', () => setPanel(!expanded));
+if (mobileLayout.matches) setPanel(false);
+function resizePanel(value) {
+  panelWidth = Math.min(45, Math.max(22, value));
+  workspace.style.setProperty('--panel', panelWidth + '%');
+  separator.setAttribute('aria-valuenow', String(Math.round(panelWidth)));
+}
+separator.addEventListener('pointerdown', event => {
+  if (event.button !== 0) return;
+  separator.setPointerCapture(event.pointerId);
+});
+separator.addEventListener('pointermove', event => {
+  if (!separator.hasPointerCapture(event.pointerId)) return;
+  const box = workspace.getBoundingClientRect();
+  resizePanel(100 * (box.right - event.clientX) / box.width);
+});
+separator.addEventListener('keydown', event => {
+  if (!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
+  event.preventDefault();
+  resizePanel({ArrowLeft:panelWidth+2,ArrowRight:panelWidth-2,Home:22,End:45}[event.key]);
+});
+
+const picker = byId('module-select');
+for (const [index,entry] of catalog.entries()) {
+  const option = document.createElement('option');
+  option.value = index;
+  option.textContent = [entry.number,entry.title].filter(Boolean).join(' · ');
+  picker.append(option);
+}
+picker.addEventListener('change', () => mount(catalog[picker.value]));
+byId('module-picker').hidden = catalog.length < 2;
+if (catalog.length) { mount(catalog[catalog.length-1]); picker.value=String(catalog.length-1); }
+else byId('heading').textContent = 'Список иллюстраций пуст. Обновите index.html командой сборки.';
+
+
+
+
+function renderMenu(){
+ const host=byId('topic-menu'); host.replaceChildren();
+ function add(items,parent){for(const item of items){if(!item.concepts.length && item.children){const h=document.createElement("h3");h.textContent=item.ru;parent.append(h);add(item.children,parent);continue;}const b=button(item.ru,()=>{
+ resetSelection(); menuSelection=item; b.setAttribute('aria-pressed','true');
+ byId('heading').textContent=item.ru;
+ if(item.concepts.length===1){const entry=concepts[item.concepts[0]];if(entry){const latin=byId('latin'),description=byId('description');latin.textContent=entry.la||'';latin.hidden=!entry.la;description.textContent=entry.description||'';description.hidden=!entry.description;}}
+ if(false && item.concepts.length===1 && data.focusPaths?.[item.concepts[0]]){const target=areaElements.find(([a])=>a.concept===item.concepts[0]);if(target){choose(target[0],false);return;}}
+ if(item.highlightLabel){byId('description').textContent=item.highlightLabel;byId('description').hidden=false;}
+ const note=byId('note'); note.textContent=item.note||''; note.hidden=!item.note;
+ for(const [a] of areaElements){const key=item.concepts.includes(a.concept)?a.concept:null;if(!key)continue;marks.append(svg('path',{d:a.relatedPaths?.[key]||a.path,class:'shape highlight',...(a.highlightColor?{style:`--mark:${a.highlightColor};--tint:transparent;${a.line?'fill:none;stroke-width:12px;stroke-linecap:round':'stroke-width:5px'}`} : a.line?{style:'fill:none;stroke-width:3px;stroke-linecap:round'}:{})}));}
+ dimOthers();
+ }); b.setAttribute('aria-pressed','false');parent.append(b);if(item.children){const sub=document.createElement('div');sub.className='topic-sub';parent.append(sub);add(item.children,sub);}}}
+ add(data.menu||[],host);
+}
+
+const terms=[["Вегетативная / автономная нервная система", "Регулирует работу внутренних органов. Вегетативная и автономная — синонимы.", "вегетатив[а-яё]*|автоном[а-яё]*"], ["Соматическая нервная система", "Чувствительность тела и управление скелетными мышцами.", "соматическ[а-яё]*"], ["Симпатическая нервная система", "Отдел ВНС, мобилизующий ресурсы организма.", "симпатическ[а-яё]*"], ["Парасимпатическая нервная система", "Отдел ВНС, способствующий восстановлению ресурсов и пищеварению.", "парасимпатическ[а-яё]*"], ["Сома", "Тело; применительно к нейрону — тело клетки.", "сома|сомы"], ["Висцеральный", "Относящийся к внутренним органам.", "висцераль[а-яё]*(?![- ])|висцеральн[а-яё]*(?![-а-яё])"], ["Иннервация", "Обеспечение органов и тканей нервными связями.", "иннерв[а-яё]*"], ["Афферентный", "Проводящий информацию к ЦНС.", "афферент[а-яё]*"], ["Эфферентный", "Проводящий информацию от ЦНС.", "эфферент[а-яё]*"], ["Сенсорный", "Чувствительный.", "сенсор[а-яё]*"], ["Моторный", "Двигательный.", "мотор[а-яё]*"], ["Ганглий", "Скопление тел нейронов вне ЦНС.", "гангли[а-яё]*"], ["Ядро", "В нейроанатомии — скопление тел нейронов внутри ЦНС.", "ядро|ядра|ядер"], ["Паравертебральный", "Околопозвоночный.", "паравертебраль[а-яё]*|околопозвоноч[а-яё]*"], ["Dorsalis — задний", "Спинной, обращённый к спине. Dorsum — спина. Ramus dorsalis — задняя ветвь; radix dorsalis — задний корешок.", "dorsalis|дорсальн[а-яё]*"], ["Ventralis — передний", "Брюшной, обращённый к животу. Venter — живот. Ramus ventralis — передняя ветвь; radix ventralis — передний корешок.", "ventralis|вентральн[а-яё]*"], ["Ramus — ветвь", "Ветвь нерва. Ramus dorsalis — задняя ветвь; ramus ventralis — передняя ветвь.", "ramus|rami"], ["Radix — корешок", "Корешок нерва. Radix dorsalis — задний корешок; radix ventralis — передний корешок.", "radix|radices"], ["Дерматом", "Участок кожи, соответствующий определённому сегменту спинного мозга.", "дерматом[а-яё]*"], ["Спинальный уровень", "Уровень спинного мозга, на котором осуществляется рефлекторная реакция без обязательного участия головного мозга. Например, отдёргивание руки от горячего предмета.", "спинальн[а-яё]*"], ["Spinalis", "Спинномозговой, относящийся к спинному мозгу.", "spinalis|spinales"], ["Cornu", "Рог.", "cornu"], ["Lateralis", "Боковой.", "lateralis"], ["Тораколюмбальный", "Грудопоясничный.", "тораколюмбальн[а-яё]*"], ["Контралатеральный", "Относящийся к противоположной стороне тела; волокна переходят на другую сторону.", "контралатераль[а-яё]*|контра-"], ["Ипсилатеральный", "Относящийся к той же стороне тела; волокна идут по своей стороне.", "ипсилатераль[а-яё]*"], ["Путь Флексига", "Tractus spinocerebellaris posterior — задний спинно-мозжечковый путь; проводит бессознательную проприоцептивную чувствительность ипсилатерально к мозжечку.", "путь Флексига|пути Флексига|tractus spinocerebellaris posterior"], ["Висцеральная сенсорная зона", "Обработка чувствительных сигналов от внутренних органов.", "висцеральн[а-яё]*[ -]сенсорн[а-яё]*(?: зон[а-яё]*)?"], ["Висцеральная двигательная зона", "Регуляция деятельности внутренних органов через вегетативную нервную систему.", "висцеральн[а-яё]*[ -]двигательн[а-яё]*(?: зон[а-яё]*)?"], ["Тактильная чувствительность", "Восприятие прикосновения к коже.", "тактильн[а-яё]*"], ["Проприоцепция", "Восприятие положения и движения частей тела, состояния мышц и суставов.", "проприоцеп[а-яё]*(?: чувствительност[а-яё]*)?"], ["Путь Говерса", "Tractus spinocerebellaris anterior — передний спинно-мозжечковый путь. Проводит бессознательную проприоцептивную чувствительность к мозжечку. Большинство волокон перекрещиваются дважды.", "путь Говерса|пути Говерса|tractus spinocerebellaris anterior"], ["Бессознательная чувствительность", "Сенсорная информация, которая обрабатывается без осознанного восприятия.", "бессознательн[а-яё]*"], ["Сознательная чувствительность", "Сенсорная информация, доступная осознанному восприятию.", "сознательн[а-яё]*"], ["Кожная чувствительность", "Восприятие раздражений кожи.", "кожн[а-яё]* чувствительност[а-яё]*"], ["Мозжечок", "Отдел головного мозга, участвующий в координации движений, равновесии и регуляции мышечного тонуса.", "мозжеч[а-яё]*"], ["Проекционные нейроны", "Нейроны, аксоны которых передают информацию в другие отделы нервной системы.", "проекционн[а-яё]* нейрон[а-яё]*"], ["Пирамидный путь", "Двигательный путь от коры головного мозга, участвующий в произвольных движениях.", "пирамидн[а-яё]*"], ["Экстрапирамидный путь", "Двигательный путь вне пирамидной системы, участвующий в регуляции позы, тонуса и автоматических движений.", "экстрапирамидн[а-яё]*"], ["Ретикулярная формация", "Сеть нейронов ствола мозга, участвующая в регуляции бодрствования, мышечного тонуса и движений.", "ретикулярн[а-яё]* формаци[а-яё]*|ретикулум[а-яё]*"], ["Старт-рефлекс", "Быстрая непроизвольная реакция на внезапный сильный раздражитель.", "старт[-‑– ]рефлекс[а-яё]*"], ["Дистальный", "Расположенный дальше от туловища или места начала конечности.", "дистальн[а-яё]*"]];
+const dlg=document.createElement('dialog');dlg.id='glossary';document.body.append(dlg);const close=button('Закрыть',()=>dlg.close());const content=document.createElement('div');dlg.append(close,content);function topicTerms(){
+ const keys=new Set(); const menuText=[];
+ function walk(items){for(const item of items||[]){for(const k of item.concepts||[])keys.add(k);menuText.push(item.ru||'',item.note||'',item.highlightLabel||'');walk(item.children);}}
+ walk(data?.menu);
+ const entries=keys.size?[...keys].map(k=>data.concepts[k]).filter(Boolean):Object.values(data?.concepts||{});
+ const source=[data?.title||'',...menuText,...entries.flatMap(e=>[e.ru,e.la,e.description,e.note].filter(Boolean))].join(' ');
+ const aliases=['ВНС|АНС','', '', '', '', '', '', '', '', '', '', 'гангли[а-яё]*|ganglion|(?:симпатическ[а-яё]*|спинномозгов[а-яё]*)\\s+уз[ел][а-яё]*', '', 'paravertebralis'];
+ const found=terms.map((t,i)=>i).filter(i=>new RegExp('(?<![а-яёa-z])(?:'+terms[i][2]+(aliases[i]?'|'+aliases[i]:'')+')(?![а-яёa-z])','iu').test(source));
+ if(found.includes(2)||found.includes(3)){if(!found.includes(0))found.unshift(0);}
+ if(found.includes(terms.findIndex(t=>t[0]==='Спинальный уровень'))){const j=terms.findIndex(t=>t[0]==='Spinalis');if(!found.includes(j))found.push(j);}
+ return found;
+}
+function glossary(index){
+ content.replaceChildren();const h=document.createElement('h2');h.textContent='Словарь терминов';content.append(h);
+ const relevant=topicTerms();const sorted=terms.map((_,i)=>i).sort((a,b)=>terms[a][0].localeCompare(terms[b][0],'ru'));
+ function section(title,ids){const heading=document.createElement('h3');heading.textContent=title;heading.style.cssText='border-bottom:1px solid #aabccc;padding-bottom:7px;margin-top:22px';content.append(heading);if(!ids.length){const p=document.createElement('p');p.textContent='Для этой темы отдельных терминов в словаре пока нет.';content.append(p);}for(const i of ids){const t=terms[i];const a=document.createElement('h4');a.textContent=t[0];a.style.marginBottom='4px';const p=document.createElement('p');linkText(p,t[1],i);content.append(a,p);}}
+ if(index!==undefined){section('Выбранный термин',[index]);}
+ section('Термины текущей темы',sorted.filter(i=>relevant.includes(i)&&i!==index));
+ const rest=sorted.filter(i=>!relevant.includes(i)&&i!==index);if(rest.length)section('Остальные термины',rest);
+ if(!dlg.open)dlg.showModal();dlg.scrollTop=0;
+}document.querySelector('.toolbar').append(button('Термины',()=>glossary()));
+function linkText(el, str, skip=-1){
+ const order=terms.map((_,i)=>i).filter(i=>i!==skip).reverse();
+ const rx=new RegExp('(?<![а-яёa-z])(?:'+order.map(i=>'('+terms[i][2]+')').join('|')+')(?![а-яёa-z])','giu');
+ const frag=document.createDocumentFragment();let last=0;
+ for(const m of str.matchAll(rx)){frag.append(str.slice(last,m.index));const i=order.find(i=>new RegExp('^(?:'+terms[i][2]+')$','iu').test(m[0]));if(i===undefined){frag.append(m[0]);}else{const a=document.createElement('a');a.href='#glossary';a.className='term-link';a.textContent=m[0];a.addEventListener('click',e=>{e.preventDefault();glossary(i);});frag.append(a);}last=m.index+m[0].length;}
+ frag.append(str.slice(last));el.replaceChildren(frag);
+}
+function linkTerms(){for(const id of ['latin','description','note','theory-text']){const el=byId(id);if(!el||el.querySelector('.term-link')||!el.textContent)continue;const str=el.textContent;linkText(el,str);}}
+const obs=new MutationObserver(refreshTermLinks);function refreshTermLinks(){obs.disconnect();try{linkTerms();}finally{for(const id of ['latin','description','note','theory-text']){const el=byId(id);if(el)obs.observe(el,{childList:true,characterData:true,subtree:true});}}}refreshTermLinks();
+</script><script>(()=>{const items=[["01", "Развитие нервной ткани"], ["02", "Строение нервной трубки"], ["03", "Строение нейрона"], ["04", "Классификация нейронов по количеству отростков"], ["05", "Классификация нейронов по форме тела"], ["06", "Нейроглия ЦНС"], ["07", "Нейроглия и нервная ткань"], ["08", "Нейроглия ПНС"], ["09", "Оси и плоскости"], ["10", "Миелиновые и безмиелиновые нервные волокна"], ["11", "Проведение нервного импульса по нервным волокнам"], ["12", "Рефлекторная дуга спинного мозга"], ["13", "Виды рефлекторных дуг"], ["14", "Уровни замыкания рефлекторных дуг"], ["15", "Формирование нервного гребня"], ["16", "Развитие спинного мозга"], ["17", "Функциональные зоны спинного мозга и спинномозговой нерв"], ["18", "Стадия трёх мозговых пузырей"], ["19", "Стадия пяти мозговых пузырей"], ["20", "Производные мозговых пузырей"], ["21", "Общий план строения головного мозга"], ["22", "Желудочковая система головного мозга"], ["23", "Черепно-мозговые нервы"], ["24", "Спинной мозг"], ["25", "Оболочки спинного мозга"], ["26", "Строение сегмента спинного мозга"], ["27", "Симпатические стволы"], ["28", "Функции спинного мозга. Дерматомы"], ["29", "Поперечный срез спинного мозга"], ["30", "Ядра серого вещества спинного мозга"], ["31", "Белое вещество спинного мозга. Проводящие пути"]];const current=29;const sel=document.getElementById('module-select');const label=document.getElementById('module-picker');if(!sel||!label)return;const q=new URLSearchParams(location.search).get('module');if(current===0&&q&&Number(q)>=1&&Number(q)<=26){sel.value=String(Number(q)-1);sel.dispatchEvent(new Event('change'));}const chosen=current||Number(sel.value)+1;sel.replaceChildren();for(const [n,t] of items){const o=document.createElement('option');o.value=n;o.textContent=n+' · '+t;sel.append(o);}sel.value=String(chosen);label.hidden=false;sel.addEventListener('change',e=>{e.stopImmediatePropagation();const n=Number(sel.value);if(current===0&&n<=26){sel.value=String(n-1);mount(catalog[n-1]);sel.value=String(n);history.replaceState(null,'','?module='+n);return;}location.href=(current?'../':'')+(n<=26?'atlas.html?module='+n:'approved/'+n+'.html');},true);})();</script><style>
+/* Natural-height answer panel; the document owns vertical scrolling. */
+main{height:auto!important;min-height:0!important;grid-template-rows:auto auto!important}
+.workspace{align-items:start;grid-template-rows:auto!important}
+.panel{height:auto!important;max-height:none!important;grid-template-rows:auto auto!important;align-self:start}
+.panel-content{height:auto!important;max-height:none!important;overflow:visible!important;overscroll-behavior:auto;scrollbar-gutter:auto}
+.viewport{height:clamp(340px,65vw,680px);align-self:start}
+.separator{align-self:stretch}
+@media(max-width:680px){.workspace,.workspace.collapsed{grid-template-rows:auto auto!important}.viewport{height:clamp(260px,85vw,540px)}}
+</style><script>(function(){if(window.parent===window)return;let last=0;function report(){const h=Math.ceil(document.documentElement.getBoundingClientRect().height);if(h>0&&h!==last){last=h;parent.postMessage({cnsPracticeHeight:h},'*')}}new ResizeObserver(report).observe(document.documentElement);window.addEventListener('load',report);window.addEventListener('resize',report);report()})();</script></body>
+</html>

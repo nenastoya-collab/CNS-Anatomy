@@ -1,0 +1,530 @@
+{
+  "formatVersion": 1,
+  "id": "09_anatomical_planes",
+  "title": "Оси и плоскости",
+  "image": {
+    "file": "image.webp",
+    "width": 1225,
+    "height": 1284,
+    "viewBox": [
+      0,
+      0,
+      1216,
+      1274
+    ]
+  },
+  "concepts": {
+    "sagittal": {
+      "ru": "Срединная (сагиттальная) плоскость",
+      "la": "Planum medianum (sagittale)",
+      "description": ""
+    },
+    "frontal": {
+      "ru": "Фронтальная плоскость",
+      "la": "Planum frontale",
+      "description": ""
+    },
+    "horizontal": {
+      "ru": "Горизонтальная плоскость",
+      "la": "Planum horizontale",
+      "description": ""
+    },
+    "vertical": {
+      "ru": "Вертикальная ось",
+      "la": "Axis verticalis",
+      "description": ""
+    },
+    "superior": {
+      "ru": "Верхний",
+      "la": "Superior",
+      "description": ""
+    },
+    "inferior": {
+      "ru": "Нижний",
+      "la": "Inferior",
+      "description": ""
+    },
+    "anterior": {
+      "ru": "Передний",
+      "la": "Anterior / Ventralis",
+      "description": ""
+    },
+    "posterior": {
+      "ru": "Задний",
+      "la": "Posterior / Dorsalis",
+      "description": ""
+    },
+    "dexter": {
+      "ru": "Правый",
+      "la": "Dexter",
+      "description": ""
+    },
+    "sinister": {
+      "ru": "Левый",
+      "la": "Sinister",
+      "description": ""
+    },
+    "medialis": {
+      "ru": "Медиальный",
+      "la": "Medialis",
+      "description": ""
+    },
+    "lateralis": {
+      "ru": "Боковой",
+      "la": "Lateralis",
+      "description": ""
+    }
+  },
+  "areas": [
+    {
+      "id": "sagittal",
+      "concept": "sagittal",
+      "path": "M368 107 L792 220 L792 1192 L368 1078 Z",
+      "priority": 10,
+      "line": true,
+      "hitStroke": 12
+    },
+    {
+      "id": "frontal",
+      "concept": "frontal",
+      "path": "M298 240 L869 86 L869 1057 L298 1211 Z",
+      "priority": 11,
+      "line": true,
+      "hitStroke": 12
+    },
+    {
+      "id": "horizontal",
+      "concept": "horizontal",
+      "path": "M87 681 L653 530 L1071 640 L507 795 Z",
+      "priority": 12,
+      "line": true,
+      "hitStroke": 12
+    },
+    {
+      "id": "vertical",
+      "concept": "vertical",
+      "path": "M582 25 L582 1134",
+      "priority": 13,
+      "line": true,
+      "hitStroke": 12
+    },
+    {
+      "id": "superior",
+      "concept": "superior",
+      "path": "M582 198 L582 165",
+      "priority": 14,
+      "line": true,
+      "hitStroke": 12
+    },
+    {
+      "id": "inferior",
+      "concept": "inferior",
+      "path": "M582 1107 L582 1134",
+      "priority": 15,
+      "line": true,
+      "hitStroke": 12
+    },
+    {
+      "id": "anterior",
+      "concept": "anterior",
+      "path": "M792 718 L1000 775",
+      "priority": 16,
+      "line": true,
+      "hitStroke": 12
+    },
+    {
+      "id": "posterior",
+      "concept": "posterior",
+      "path": "M368 606 L240 572",
+      "priority": 17,
+      "line": true,
+      "hitStroke": 12
+    },
+    {
+      "id": "dexter",
+      "concept": "dexter",
+      "path": "M298 738 L110 790",
+      "priority": 18,
+      "line": true,
+      "hitStroke": 12
+    },
+    {
+      "id": "sinister",
+      "concept": "sinister",
+      "path": "M869 586 L1030 545",
+      "priority": 19,
+      "line": true,
+      "hitStroke": 12
+    },
+    {
+      "id": "medialis",
+      "concept": "medialis",
+      "path": "M510 800 L580 800",
+      "priority": 20,
+      "line": true,
+      "hitStroke": 12
+    },
+    {
+      "id": "lateralis",
+      "concept": "lateralis",
+      "path": "M510 800 L430 800",
+      "priority": 21,
+      "line": true,
+      "hitStroke": 12
+    }
+  ],
+  "annotations": [
+    {
+      "id": "sagittal0",
+      "target": "sagittal",
+      "x": 190,
+      "y": 100,
+      "kind": "text",
+      "text": "Сагиттальная плоскость",
+      "answer": true,
+      "fontSize": 23
+    },
+    {
+      "id": "sagittal1",
+      "target": "sagittal",
+      "x": 190,
+      "y": 125,
+      "kind": "text",
+      "text": "Planum medianum (sagittale)",
+      "answer": true,
+      "fontSize": 20
+    },
+    {
+      "id": "frontal0",
+      "target": "frontal",
+      "x": 1000,
+      "y": 85,
+      "kind": "text",
+      "text": "Фронтальная плоскость",
+      "answer": true,
+      "fontSize": 23
+    },
+    {
+      "id": "frontal1",
+      "target": "frontal",
+      "x": 1000,
+      "y": 110,
+      "kind": "text",
+      "text": "Planum frontale",
+      "answer": true,
+      "fontSize": 20
+    },
+    {
+      "id": "horizontal0",
+      "target": "horizontal",
+      "x": 1000,
+      "y": 570,
+      "kind": "text",
+      "text": "Горизонтальная плоскость",
+      "answer": true,
+      "fontSize": 23
+    },
+    {
+      "id": "horizontal1",
+      "target": "horizontal",
+      "x": 1000,
+      "y": 595,
+      "kind": "text",
+      "text": "Planum horizontale",
+      "answer": true,
+      "fontSize": 20
+    },
+    {
+      "id": "vertical0",
+      "target": "vertical",
+      "x": 780,
+      "y": 35,
+      "kind": "text",
+      "text": "Вертикальная ось",
+      "answer": true,
+      "fontSize": 23
+    },
+    {
+      "id": "vertical1",
+      "target": "vertical",
+      "x": 780,
+      "y": 60,
+      "kind": "text",
+      "text": "Axis verticalis",
+      "answer": true,
+      "fontSize": 20
+    },
+    {
+      "id": "superior0",
+      "target": "superior",
+      "x": 580,
+      "y": 75,
+      "kind": "text",
+      "text": "Верхний",
+      "answer": true,
+      "fontSize": 23
+    },
+    {
+      "id": "superior1",
+      "target": "superior",
+      "x": 580,
+      "y": 100,
+      "kind": "text",
+      "text": "Superior",
+      "answer": true,
+      "fontSize": 20
+    },
+    {
+      "id": "inferior0",
+      "target": "inferior",
+      "x": 580,
+      "y": 1225,
+      "kind": "text",
+      "text": "Нижний",
+      "answer": true,
+      "fontSize": 23
+    },
+    {
+      "id": "inferior1",
+      "target": "inferior",
+      "x": 580,
+      "y": 1250,
+      "kind": "text",
+      "text": "Inferior",
+      "answer": true,
+      "fontSize": 20
+    },
+    {
+      "id": "anterior0",
+      "target": "anterior",
+      "x": 1040,
+      "y": 850,
+      "kind": "text",
+      "text": "Передний",
+      "answer": true,
+      "fontSize": 23
+    },
+    {
+      "id": "anterior1",
+      "target": "anterior",
+      "x": 1040,
+      "y": 875,
+      "kind": "text",
+      "text": "Anterior / Ventralis",
+      "answer": true,
+      "fontSize": 20
+    },
+    {
+      "id": "posterior0",
+      "target": "posterior",
+      "x": 180,
+      "y": 530,
+      "kind": "text",
+      "text": "Задний",
+      "answer": true,
+      "fontSize": 23
+    },
+    {
+      "id": "posterior1",
+      "target": "posterior",
+      "x": 180,
+      "y": 555,
+      "kind": "text",
+      "text": "Posterior / Dorsalis",
+      "answer": true,
+      "fontSize": 20
+    },
+    {
+      "id": "dexter0",
+      "target": "dexter",
+      "x": 140,
+      "y": 870,
+      "kind": "text",
+      "text": "Правый",
+      "answer": true,
+      "fontSize": 23
+    },
+    {
+      "id": "dexter1",
+      "target": "dexter",
+      "x": 140,
+      "y": 895,
+      "kind": "text",
+      "text": "Dexter",
+      "answer": true,
+      "fontSize": 20
+    },
+    {
+      "id": "sinister0",
+      "target": "sinister",
+      "x": 1050,
+      "y": 480,
+      "kind": "text",
+      "text": "Левый",
+      "answer": true,
+      "fontSize": 23
+    },
+    {
+      "id": "sinister1",
+      "target": "sinister",
+      "x": 1050,
+      "y": 505,
+      "kind": "text",
+      "text": "Sinister",
+      "answer": true,
+      "fontSize": 20
+    },
+    {
+      "id": "medialis0",
+      "target": "medialis",
+      "x": 410,
+      "y": 850,
+      "kind": "text",
+      "text": "Медиальный",
+      "answer": true,
+      "fontSize": 23
+    },
+    {
+      "id": "medialis1",
+      "target": "medialis",
+      "x": 410,
+      "y": 875,
+      "kind": "text",
+      "text": "Medialis",
+      "answer": true,
+      "fontSize": 20
+    },
+    {
+      "id": "lateralis0",
+      "target": "lateralis",
+      "x": 170,
+      "y": 960,
+      "kind": "text",
+      "text": "Боковой",
+      "answer": true,
+      "fontSize": 23
+    },
+    {
+      "id": "lateralis1",
+      "target": "lateralis",
+      "x": 170,
+      "y": 985,
+      "kind": "text",
+      "text": "Lateralis",
+      "answer": true,
+      "fontSize": 20
+    }
+  ],
+  "menu": [
+    {
+      "ru": "Срединная (сагиттальная) плоскость",
+      "concepts": [
+        "sagittal"
+      ]
+    },
+    {
+      "ru": "Фронтальная плоскость",
+      "concepts": [
+        "frontal"
+      ]
+    },
+    {
+      "ru": "Горизонтальная плоскость",
+      "concepts": [
+        "horizontal"
+      ]
+    },
+    {
+      "ru": "Вертикальная ось",
+      "concepts": [
+        "vertical"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-sagittal",
+      "prompt": "Найдите: Срединная (сагиттальная) плоскость",
+      "accept": [
+        "sagittal"
+      ]
+    },
+    {
+      "id": "q-frontal",
+      "prompt": "Найдите: Фронтальная плоскость",
+      "accept": [
+        "frontal"
+      ]
+    },
+    {
+      "id": "q-horizontal",
+      "prompt": "Найдите: Горизонтальная плоскость",
+      "accept": [
+        "horizontal"
+      ]
+    },
+    {
+      "id": "q-vertical",
+      "prompt": "Найдите: Вертикальная ось",
+      "accept": [
+        "vertical"
+      ]
+    },
+    {
+      "id": "q-superior",
+      "prompt": "Найдите: Верхний",
+      "accept": [
+        "superior"
+      ]
+    },
+    {
+      "id": "q-inferior",
+      "prompt": "Найдите: Нижний",
+      "accept": [
+        "inferior"
+      ]
+    },
+    {
+      "id": "q-anterior",
+      "prompt": "Найдите: Передний",
+      "accept": [
+        "anterior"
+      ]
+    },
+    {
+      "id": "q-posterior",
+      "prompt": "Найдите: Задний",
+      "accept": [
+        "posterior"
+      ]
+    },
+    {
+      "id": "q-dexter",
+      "prompt": "Найдите: Правый",
+      "accept": [
+        "dexter"
+      ]
+    },
+    {
+      "id": "q-sinister",
+      "prompt": "Найдите: Левый",
+      "accept": [
+        "sinister"
+      ]
+    },
+    {
+      "id": "q-medialis",
+      "prompt": "Найдите: Медиальный",
+      "accept": [
+        "medialis"
+      ]
+    },
+    {
+      "id": "q-lateralis",
+      "prompt": "Найдите: Латеральный",
+      "accept": [
+        "lateralis"
+      ]
+    }
+  ]
+}

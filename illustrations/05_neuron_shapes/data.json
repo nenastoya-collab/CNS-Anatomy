@@ -50,12 +50,12 @@
       "description": ""
     },
     "shape_3": {
-      "ru": "Округлый нейрон",
-      "la": "Neuron rotundum",
+      "ru": "Шаровидный нейрон",
+      "la": "Neuron sphaericum",
       "description": ""
     },
     "shape_4": {
-      "ru": "Грушевидный нейрон",
+      "ru": "Грушевидный нейрон (клетка Пуркинье)",
       "la": "Neuron piriforme",
       "description": ""
     },
@@ -237,31 +237,31 @@
       "id": "shape_1",
       "path": "M193 253 Q215 300 251 257 Q273 342 311 348 Q270 390 301 440 Q242 421 222 485 L211 485 Q201 423 143 448 Q170 391 145 335 Q182 325 193 253 Z",
       "x": 220,
-      "buttonLabel": "Определить форму 1"
+      "buttonLabel": "Звёздчатый нейрон"
     },
     {
       "id": "shape_2",
       "path": "M484 435 Q500 650 551 706 Q575 740 604 735 Q529 737 493 779 Q479 801 469 780 Q443 752 353 734 Q411 716 442 622 Z",
       "x": 480,
-      "buttonLabel": "Определить форму 2"
+      "buttonLabel": "Пирамидный нейрон"
     },
     {
       "id": "shape_3",
       "path": "M746 216 C846 216 849 354 758 381 L737 381 C640 354 647 216 746 216 Z",
       "x": 750,
-      "buttonLabel": "Определить форму 3"
+      "buttonLabel": "Шаровидный нейрон"
     },
     {
       "id": "shape_4",
       "path": "M1037 514 Q1047 570 1090 620 C1145 704 1105 757 1055 779 Q1038 789 1030 803 Q1023 783 1000 775 C925 745 940 674 974 622 Q1020 566 1037 514 Z",
       "x": 1035,
-      "buttonLabel": "Определить форму 4"
+      "buttonLabel": "Грушевидный нейрон (клетка Пуркинье)"
     },
     {
       "id": "shape_5",
       "path": "M1190 472 Q1238 452 1280 432 Q1317 419 1350 439 L1412 469 Q1334 478 1308 516 L1300 535 Q1287 494 1250 483 Z",
       "x": 1310,
-      "buttonLabel": "Определить форму 5"
+      "buttonLabel": "Веретенообразный нейрон"
     }
   ],
   "questions": [
@@ -323,7 +323,7 @@
     },
     {
       "id": "q-shape_3",
-      "prompt": "Найдите: Округлый нейрон",
+      "prompt": "Найдите: Шаровидный нейрон",
       "accept": [
         "shape_3"
       ]
@@ -342,5 +342,58 @@
         "shape_5"
       ]
     }
-  ]
+  ],
+  "annotations": [
+    {
+      "id": "label-shape-1",
+      "target": "group-shape_1",
+      "x": 215,
+      "y": 750,
+      "kind": "text",
+      "text": "Звёздчатый",
+      "answer": true,
+      "fontSize": 30
+    },
+    {
+      "id": "label-shape-2",
+      "target": "group-shape_2",
+      "x": 480,
+      "y": 990,
+      "kind": "text",
+      "text": "Пирамидный",
+      "answer": true,
+      "fontSize": 30
+    },
+    {
+      "id": "label-shape-3",
+      "target": "group-shape_3",
+      "x": 750,
+      "y": 550,
+      "kind": "text",
+      "text": "Шаровидный",
+      "answer": true,
+      "fontSize": 30
+    },
+    {
+      "id": "label-shape-4",
+      "target": "group-shape_4",
+      "x": 1035,
+      "y": 960,
+      "kind": "text",
+      "text": "Грушевидный",
+      "answer": true,
+      "fontSize": 30
+    },
+    {
+      "id": "label-shape-5",
+      "target": "group-shape_5",
+      "x": 1310,
+      "y": 710,
+      "kind": "text",
+      "text": "Веретенообразный",
+      "answer": true,
+      "fontSize": 30
+    }
+  ],
+  "groupControls": "annotations"
 }

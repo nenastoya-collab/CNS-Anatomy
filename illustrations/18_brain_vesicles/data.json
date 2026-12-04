@@ -1,0 +1,131 @@
+{
+  "formatVersion": 1,
+  "id": "18_brain_vesicles",
+  "title": "Стадия трёх мозговых пузырей",
+  "image": {
+    "file": "image.webp",
+    "width": 1213,
+    "height": 1296,
+    "viewBox": [
+      0,
+      0,
+      1213,
+      1296
+    ],
+    "alt": "Стадия трёх мозговых пузырей"
+  },
+  "concepts": {
+    "prosencephalon": {
+      "ru": "Передний мозговой пузырь",
+      "la": "Prosencephalon",
+      "description": "Восприятие информации: от носа.\n\nРазделяется на два мозговых пузыря:\n\n1. Конечный мозг — Telencephalon.\nПолости: два боковых желудочка (ventriculus lateralis) — I левый, II правый.\nСостав: полушария мозга (hemisphaerium cerebri), мозолистое тело (corpus callosum), свод (fornix), прозрачная перегородка (septum pellucidum), передняя комиссура (commissura anterior).\n\n2. Промежуточный мозг — Diencephalon.\nПолость: III мозговой желудочек (ventriculus tertius).\nСостав: таламус (thalamus), гипоталамус, гипофиз (hypophysis), эпифиз (epiphysis, corpus pineale), серый бугор (tuber cinereum), воронка (infundibulum), перекрест зрительных нервов (chiasma opticum), концевая пластинка (lamina terminalis)."
+    },
+    "mesencephalon": {
+      "ru": "Средний мозговой пузырь",
+      "la": "Mesencephalon",
+      "description": "Восприятие информации: от глаза.\n\nОстаётся средним мозгом — Mesencephalon.\nПолость: Сильвиев водопровод (Aqueductus Sylvii).\nСостав: четверохолмие — крыша среднего мозга (lamina quadrigemina), ножки мозга, покрышка (tegmentum)."
+    },
+    "rhombencephalon": {
+      "ru": "Задний мозговой пузырь",
+      "la": "Rhombencephalon",
+      "description": "Восприятие информации: от уха.\n\nРазделяется на два мозговых пузыря:\n\n1. Metencephalon — задний мозг.\n• Cerebellum — мозжечок (координация движений).\n• Pons — мост.\n\n2. Myelencephalon — продолговатый мозг.\n• Medulla oblongata — продолговатый мозг.\n\nПолость: IV мозговой желудочек (ventriculus quartus)."
+    }
+  },
+  "areas": [
+    {
+      "id": "prosencephalon",
+      "concept": "prosencephalon",
+      "path": "M688.46 253.05 C542.98 170.07 343.21 146.5 247.93 273.54 C157.77 385.21 145.48 513.27 231.54 583.96 C328.86 671.04 527.61 609.57 681.29 490.73 Z M360.62 414.92 C310.42 414.92 310.42 513.27 360.62 513.27 C410.82 513.27 410.82 414.92 360.62 414.92 Z",
+      "priority": 10
+    },
+    {
+      "id": "mesencephalon",
+      "concept": "mesencephalon",
+      "path": "M688.46 253.05 C858.53 273.54 966.1 297.1 1001.95 506.1 L881.06 587.03 C793.98 572.69 728.41 544.01 681.29 490.73 Z",
+      "priority": 10
+    },
+    {
+      "id": "rhombencephalon",
+      "concept": "rhombencephalon",
+      "path": "M1001.95 506.1 C1099.28 593.18 1091.09 730.46 1057.28 903.6 L973.27 906.68 C910.77 796.03 869.79 695.63 881.06 587.03 Z",
+      "priority": 10
+    }
+  ],
+  "menu": [
+    {
+      "ru": "Передний мозговой пузырь",
+      "concepts": [
+        "prosencephalon"
+      ]
+    },
+    {
+      "ru": "Средний мозговой пузырь",
+      "concepts": [
+        "mesencephalon"
+      ]
+    },
+    {
+      "ru": "Задний мозговой пузырь",
+      "concepts": [
+        "rhombencephalon"
+      ]
+    }
+  ],
+  "annotations": [
+    {
+      "id": "prosencephalonlabel",
+      "target": "prosencephalon",
+      "x": 512,
+      "y": 389,
+      "text": "I",
+      "answer": false,
+      "fontSize": 102
+    },
+    {
+      "id": "mesencephalonlabel",
+      "target": "mesencephalon",
+      "x": 825,
+      "y": 420,
+      "text": "II",
+      "answer": false,
+      "fontSize": 102
+    },
+    {
+      "id": "rhombencephalonlabel",
+      "target": "rhombencephalon",
+      "x": 987,
+      "y": 681,
+      "text": "III",
+      "answer": false,
+      "fontSize": 102
+    }
+  ],
+  "questions": [
+    {
+      "id": "prosencephalon",
+      "prompt": "Найдите: передний мозговой пузырь",
+      "accept": [
+        "prosencephalon"
+      ]
+    },
+    {
+      "id": "mesencephalon",
+      "prompt": "Найдите: средний мозговой пузырь",
+      "accept": [
+        "mesencephalon"
+      ]
+    },
+    {
+      "id": "rhombencephalon",
+      "prompt": "Найдите: задний мозговой пузырь",
+      "accept": [
+        "rhombencephalon"
+      ]
+    }
+  ],
+  "focusPaths": {
+    "prosencephalon": "M688.46 253.05 C542.98 170.07 343.21 146.5 247.93 273.54 C157.77 385.21 145.48 513.27 231.54 583.96 C328.86 671.04 527.61 609.57 681.29 490.73 Z M360.62 414.92 C310.42 414.92 310.42 513.27 360.62 513.27 C410.82 513.27 410.82 414.92 360.62 414.92 Z",
+    "mesencephalon": "M688.46 253.05 C858.53 273.54 966.1 297.1 1001.95 506.1 L881.06 587.03 C793.98 572.69 728.41 544.01 681.29 490.73 Z",
+    "rhombencephalon": "M1001.95 506.1 C1099.28 593.18 1091.09 730.46 1057.28 903.6 L973.27 906.68 C910.77 796.03 869.79 695.63 881.06 587.03 Z"
+  }
+}

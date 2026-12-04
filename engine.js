@@ -14,8 +14,10 @@ const button = (text, click) => {
   return element;
 };
 const viewport = byId('viewport'), stage = byId('stage'), map = byId('map');
+const annotations = byId('annotations'), annotationToggle = byId('annotation-toggle');
 const marks = byId('marks'), modeControl = byId('mode'), contours = byId('contours');
 let data, concepts, groups, questionTargets;
+let menuSelection = null;
 const areaElements = [], neuronElements = [];
 let mode = 'study', selection = null, revealed = false, all = false;
 let queue = [], errors = [], cursor = 0, correct = 0, answered = false;
@@ -29,8 +31,8 @@ const hint = text => { byId('status').textContent = text; };
 
 function makeHot(area, parent, type = false) {
   const hot = svg('g', {'data-area-id': area.id, class: type ? 'hot neuron-hit' : 'hot', role:'button', tabindex:0});
-  hot.append(svg('path', {d:area.path, class:type ? 'outer' : 'shape'}));
-  hot.append(svg('path', {d:area.path, class:'hit', 'stroke-width':area.hitStroke || 0}));
+  hot.append(svg('path', {d:area.path, class:type ? 'outer' : 'shape', ...(area.line ? {'style':'fill:none;stroke-linecap:round'} : {})}));
+  hot.append(svg('path', {d:area.path, class:'hit', 'stroke-width':area.hitStroke || 0, ...(area.line ? {'style':'fill:none;pointer-events:stroke;stroke-linecap:round'} : {})}));
   hot.addEventListener('click', () => { if (!suppressClick) choose(area, type); });
   hot.addEventListener('keydown', event => {
     if (event.key === 'Enter' || event.key === ' ') {
@@ -41,13 +43,23 @@ function makeHot(area, parent, type = false) {
   parent.append(hot);
   return hot;
 }
+function showTheory(open) {
+  byId("theory").hidden = !open;
+  byId("structure-card").hidden = open;
+  byId("theory-toggle").textContent = open ? "Выбранная структура" : "Теория по иллюстрации";
+  byId("theory-toggle").setAttribute("aria-pressed", String(open));
+}
+byId("theory-toggle").addEventListener("click", () => showTheory(byId("theory").hidden));
 function mount(entry) {
   data = entry.data;
+  menuSelection = null;
+  byId("theory-text").textContent = data.theory || "";
+  showTheory(false);
   concepts = data.concepts;
   groups = data.groups || data.neurons || [];
   questionTargets = new Set(data.areas.flatMap(areaConcepts));
   areaElements.length = neuronElements.length = 0;
-  byId('anatomy').replaceChildren();
+  byId('anatomy').replaceChildren(); const layer=byId('color-layer'); layer.replaceChildren(); for(const a of data.areas){layer.append(svg('path',{d:a.path,fill:a.line?'none':a.color,'fill-opacity':'.12',stroke:a.line?'#fafafa':'none','stroke-width':a.line?5:0}));}
   byId('typeAreas').replaceChildren();
   stage.querySelectorAll('.type-button, .group-controls').forEach(element => element.remove());
   stage.classList.remove('has-controls');
@@ -73,7 +85,7 @@ function mount(entry) {
     (!i || x - positions[i-1] >= data.image.width * .19));
   const controls = document.createElement('div');
   controls.className = 'group-controls';
-  if (!positionButtons && groups.length) stage.append(controls);
+  if (!positionButtons && groups.length && data.groupControls !== 'annotations') stage.append(controls);
   if (positionButtons) {
     stage.classList.add('has-controls');
     const gap = Math.min(data.image.width * .22, ...positions.slice(1).map((x,i) => x-positions[i]));
@@ -87,13 +99,15 @@ function mount(entry) {
     control.className = positionButtons ? 'type-button' : 'type-button flow';
     if (positionButtons) control.style.left = (100 * group.x / data.image.width) + '%';
     control.setAttribute('aria-label', label + ' ' + (index + 1));
-    (positionButtons ? stage : controls).append(control);
+    if (data.groupControls !== 'annotations') (positionButtons ? stage : controls).append(control);
     neuronElements.push([area, hot, control]);
   });
 
+  renderAnnotations();
+  renderMenu();
   mode = modeControl.value = 'study';
   modeControl.querySelector('[value="test"]').disabled = !data.questions?.length;
-  contours.checked = true;
+  contours.checked = false;
   queue = errors = [];
   cursor = correct = 0;
   answered = false;
@@ -102,7 +116,38 @@ function mount(entry) {
   viewport.scrollTo(0,0);
 }
 
+function renderAnnotations() {
+  annotations.replaceChildren();
+  for(const l of data.landmarkLines || []) { const g=svg('g',{'pointer-events':'none'}); g.append(svg('path',{d:l.path,fill:'none',stroke:'#334155','stroke-width':4,'stroke-dasharray':'12 9'})); for(const [i,t] of [l.text,l.sub].entries()){if(!t)continue;const e=svg('text',{x:l.x,y:l.y+i*28,'text-anchor':'middle','font-size':i?21:28,fill:'#334155',stroke:'white','stroke-width':4,'paint-order':'stroke'});e.textContent=t;g.append(e);} annotations.append(g); }
+  const targets = [...areaElements, ...neuronElements];
+  for (const a of data.annotations || []) {
+    const target = targets.find(([area]) => area.id === a.target);
+    if (!target) continue;
+    const [area] = target, type = a.target.startsWith('group-');
+    const g = svg('g', {class:'annotation', transform:`translate(${a.x} ${a.y})`, role:'button', tabindex:0, 'aria-label':a.text, 'data-answer':String(a.answer === true)});
+    const t = svg('text', {'text-anchor':a.anchor || 'middle', 'dominant-baseline':'central', 'font-size':a.fontSize || data.image.width * .023});
+    t.textContent = a.text;
+    if(a.color) t.style.fill=a.color;
+    if(a.leaderVertical)g.append(svg('path',{d:'M0 30 V270',fill:'none',stroke:'#334155','stroke-width':3,'stroke-dasharray':'12 9','pointer-events':'none'})); if(a.leader){const [lx,ly]=a.leader;g.append(svg('path',{d:`M${a.leaderStart || 420} 15 H${lx-a.x-35} L${lx-a.x} ${ly-a.y}`,fill:'none',stroke:a.color,'stroke-width':3,'pointer-events':'none'}));}
+    if (a.numbered) { const circle = svg('circle',{r:23,fill:'#fff',stroke:'#174d80','stroke-width':3}); g.append(circle); }
+    g.append(t); annotations.append(g);
+    const activate = () => {if (!suppressClick) choose(area,type);};
+    g.addEventListener('click',activate);
+    g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();activate();}});
+  }
+}
+annotationToggle.addEventListener('change', updateControls);
 function updateControls() {
+  annotationToggle.disabled = !(data.annotations || []).length;
+  for (const g of annotations.children) {
+    const visible = annotationToggle.checked && (mode === 'study' || g.dataset.answer !== 'true');
+    g.style.display = visible ? '' : 'none';
+    g.setAttribute('tabindex', visible ? '0' : '-1');
+  }
+
+  byId("theory-controls").hidden = true;
+  byId("topic-menu").hidden = mode !== "study" || !data.menu?.length;
+  if (mode !== "study") showTheory(false);
   const question = currentQuestion();
   const typeQuestion = mode === 'test' && groupIsAccepted(question) && !areaIsAccepted(question);
   map.classList.toggle('contours', mode === 'study' && contours.checked);
@@ -131,7 +176,24 @@ function updateControls() {
   byId('restart').hidden = !!question;
 }
 
+function dimOthers(){
+ if(!marks.querySelector('.highlight'))return;
+ const ns='http://www.w3.org/2000/svg';
+ const defs=svg('defs',{}), mask=svg('mask',{id:'selection-mask',maskUnits:'userSpaceOnUse',maskContentUnits:'userSpaceOnUse'});
+ const [x,y,w,h]=data.image.viewBox;
+ for(const [k,v] of Object.entries({x,y,width:w,height:h}))mask.setAttribute(k,v);
+ mask.append(svg('rect',{x,y,width:w,height:h,fill:'white'}));
+ for(const p of marks.querySelectorAll('.highlight')){const line=p.style.fill==='none';mask.append(svg('path',{d:p.getAttribute('d'),fill:line?'none':'black',stroke:'black','stroke-width':line?16:2,'stroke-linecap':'round','stroke-linejoin':'round'}));}
+ defs.append(mask);marks.prepend(svg('rect',{x,y,width:w,height:h,class:'focus-veil',mask:'url(#selection-mask)'}));marks.prepend(defs);
+}
+function syncMenuSelection() {
+  document.querySelectorAll('#topic-menu button[data-concepts]').forEach(b => {
+    const keys = JSON.parse(b.dataset.concepts);
+    b.setAttribute('aria-pressed', String(mode === 'study' && !!selection && keys.includes(selection.key)));
+  });
+}
 function renderSelection() {
+  syncMenuSelection();
   marks.replaceChildren();
   const actions = byId('actions'), related = byId('related'), analog = byId('analog');
   const latin = byId('latin'), description = byId('description'), note = byId('note');
@@ -144,10 +206,17 @@ function renderSelection() {
     return;
   }
   const {area,key,type,result} = selection;
+  if (data.focusPaths?.[key]) {
+    const path = data.focusPaths[key];
+    const [x,y,w,h] = data.image.viewBox;
+    marks.append(svg('path',{d:`M${x} ${y}h${w}v${h}h-${w}Z ${path}`, 'fill-rule':'evenodd',fill:'#ffffff',opacity:'.60','pointer-events':'none'}));
+    marks.append(svg('path',{d:path,fill:'none',stroke:'#18232d','stroke-width':'4','stroke-linejoin':'round','pointer-events':'none'}));
+  } else
   for (const item of all ? areaElements.map(([item]) => item).filter(item => areaConcepts(item).includes(key)) : [area]) {
     const path = item.relatedPaths?.[key] || item.path;
-    marks.append(svg('path', {d:path, class:'shape highlight' + (result ? ' ' + result : '')}));
+    marks.append(svg('path', {d:path, class:'shape highlight' + (result ? ' ' + result : ''), ...(item.highlightColor && !result ? {style:`--mark:${item.highlightColor};--tint:transparent;${item.line?'fill:none;stroke-width:12px;stroke-linecap:round;filter:drop-shadow(0 0 5px '+item.highlightColor+')':'stroke-width:5px'}`} : item.line ? {'style':'fill:none;stroke-linecap:round;stroke-width:3px'} : {})}));
   }
+  dimOthers();
   if (!revealed) {
     byId('heading').textContent = 'Область выбрана';
     byId('reveal').hidden = false;
@@ -157,7 +226,8 @@ function renderSelection() {
   byId('heading').textContent = entry.ru;
   latin.textContent = entry.la;
   description.textContent = entry.description;
-  latin.hidden = description.hidden = false;
+  latin.hidden = !entry.la;
+  description.hidden = !entry.description;
   const noteText = area.note ? data.notes?.[area.note] : '';
   if (noteText) {
     note.textContent = noteText;
@@ -181,6 +251,9 @@ function renderSelection() {
 }
 
 function choose(area, type) {
+  menuSelection = null;
+  document.querySelectorAll("#topic-menu button").forEach(b=>b.setAttribute("aria-pressed","false"));
+  showTheory(false);
   const question = currentQuestion();
   if (mode === 'test' && (!question || answered || (type ? !groupIsAccepted(question) : !areaIsAccepted(question)))) return;
   if (mobileLayout.matches) setPanel(true);
@@ -211,6 +284,8 @@ function shuffle(items) {
   return result;
 }
 function resetSelection() {
+  menuSelection = null;
+  document.querySelectorAll("#topic-menu button").forEach(b=>b.setAttribute("aria-pressed","false"));
   selection = null;
   all = revealed = false;
   hint('');
@@ -362,8 +437,55 @@ for (const [index,entry] of catalog.entries()) {
 }
 picker.addEventListener('change', () => mount(catalog[picker.value]));
 byId('module-picker').hidden = catalog.length < 2;
-if (catalog.length) mount(catalog[0]);
+if (catalog.length) { mount(catalog[catalog.length-1]); picker.value=String(catalog.length-1); }
 else byId('heading').textContent = 'Список иллюстраций пуст. Обновите index.html командой сборки.';
 
 
 
+
+function renderMenu(){
+ const host=byId('topic-menu'); host.replaceChildren();
+ function add(items,parent){for(const item of items){if(!item.concepts.length && item.children){const h=document.createElement("h3");h.textContent=item.ru;parent.append(h);add(item.children,parent);continue;}const b=button(item.ru,()=>{
+ resetSelection(); menuSelection=item; b.setAttribute('aria-pressed','true');
+ byId('heading').textContent=item.ru;
+ if(item.concepts.length===1){const entry=concepts[item.concepts[0]];if(entry){const latin=byId('latin'),description=byId('description');latin.textContent=entry.la||'';latin.hidden=!entry.la;description.textContent=entry.description||'';description.hidden=!entry.description;}}
+ if(item.concepts.length===1 && data.focusPaths?.[item.concepts[0]]){const target=areaElements.find(([a])=>a.concept===item.concepts[0]);if(target){choose(target[0],false);return;}}
+ if(item.highlightLabel){byId('description').textContent=item.highlightLabel;byId('description').hidden=false;}
+ const note=byId('note'); note.textContent=item.note||''; note.hidden=!item.note;
+ for(const [a] of areaElements){const key=areaConcepts(a).find(k=>item.concepts.includes(k));if(!key)continue;marks.append(svg('path',{d:a.relatedPaths?.[key]||a.path,class:'shape highlight',...(a.highlightColor?{style:`--mark:${a.highlightColor};--tint:transparent;${a.line?'fill:none;stroke-width:12px;stroke-linecap:round':'stroke-width:5px'}`} : a.line?{style:'fill:none;stroke-width:3px;stroke-linecap:round'}:{})}));}
+ dimOthers();
+ }); b.dataset.concepts=JSON.stringify(item.concepts); b.setAttribute('aria-pressed','false');parent.append(b);if(item.children){const sub=document.createElement('div');sub.className='topic-sub';parent.append(sub);add(item.children,sub);}}}
+ add(data.menu||[],host);
+}
+
+const terms=[["Вегетативная / автономная нервная система", "Регулирует работу внутренних органов. Вегетативная и автономная — синонимы.", "вегетатив[а-яё]*|автоном[а-яё]*"], ["Соматическая нервная система", "Чувствительность тела и управление скелетными мышцами.", "соматическ[а-яё]*"], ["Симпатическая нервная система", "Отдел ВНС, мобилизующий ресурсы организма.", "симпатическ[а-яё]*"], ["Парасимпатическая нервная система", "Отдел ВНС, способствующий восстановлению ресурсов и пищеварению.", "парасимпатическ[а-яё]*"], ["Сома", "Тело; применительно к нейрону — тело клетки.", "сома|сомы"], ["Висцеральный", "Относящийся к внутренним органам.", "висцераль[а-яё]*(?![- ])|висцеральн[а-яё]*(?![-а-яё])"], ["Иннервация", "Обеспечение органов и тканей нервными связями.", "иннерв[а-яё]*"], ["Афферентный", "Проводящий информацию к ЦНС.", "афферент[а-яё]*"], ["Эфферентный", "Проводящий информацию от ЦНС.", "эфферент[а-яё]*"], ["Сенсорный", "Чувствительный.", "сенсор[а-яё]*"], ["Моторный", "Двигательный.", "мотор[а-яё]*"], ["Ганглий", "Скопление тел нейронов вне ЦНС.", "гангли[а-яё]*"], ["Ядро", "В нейроанатомии — скопление тел нейронов внутри ЦНС.", "ядро|ядра|ядер"], ["Паравертебральный", "Околопозвоночный.", "паравертебраль[а-яё]*|околопозвоноч[а-яё]*"], ["Dorsalis — задний", "Спинной, обращённый к спине. Dorsum — спина. Ramus dorsalis — задняя ветвь; radix dorsalis — задний корешок.", "dorsalis|дорсальн[а-яё]*"], ["Ventralis — передний", "Брюшной, обращённый к животу. Venter — живот. Ramus ventralis — передняя ветвь; radix ventralis — передний корешок.", "ventralis|вентральн[а-яё]*"], ["Ramus — ветвь", "Ветвь нерва. Ramus dorsalis — задняя ветвь; ramus ventralis — передняя ветвь.", "ramus|rami"], ["Radix — корешок", "Корешок нерва. Radix dorsalis — задний корешок; radix ventralis — передний корешок.", "radix|radices"], ["Дерматом", "Участок кожи, соответствующий определённому сегменту спинного мозга.", "дерматом[а-яё]*"], ["Спинальный уровень", "Уровень спинного мозга, на котором осуществляется рефлекторная реакция без обязательного участия головного мозга. Например, отдёргивание руки от горячего предмета.", "спинальн[а-яё]*"], ["Spinalis", "Спинномозговой, относящийся к спинному мозгу.", "spinalis|spinales"], ["Cornu", "Рог.", "cornu"], ["Lateralis", "Боковой.", "lateralis"], ["Тораколюмбальный", "Грудопоясничный.", "тораколюмбальн[а-яё]*"], ["Контралатеральный", "Относящийся к противоположной стороне тела; волокна переходят на другую сторону.", "контралатераль[а-яё]*|контра-"], ["Ипсилатеральный", "Относящийся к той же стороне тела; волокна идут по своей стороне.", "ипсилатераль[а-яё]*"], ["Путь Флексига", "Tractus spinocerebellaris posterior — задний спинно-мозжечковый путь; проводит бессознательную проприоцептивную чувствительность ипсилатерально к мозжечку.", "путь Флексига|пути Флексига|tractus spinocerebellaris posterior"], ["Висцеральная сенсорная зона", "Обработка чувствительных сигналов от внутренних органов.", "висцеральн[а-яё]*[ -]сенсорн[а-яё]*(?: зон[а-яё]*)?"], ["Висцеральная двигательная зона", "Регуляция деятельности внутренних органов через вегетативную нервную систему.", "висцеральн[а-яё]*[ -]двигательн[а-яё]*(?: зон[а-яё]*)?"], ["Тактильная чувствительность", "Восприятие прикосновения к коже.", "тактильн[а-яё]*"], ["Проприоцепция", "Восприятие положения и движения частей тела, состояния мышц и суставов.", "проприоцеп[а-яё]*(?: чувствительност[а-яё]*)?"], ["Путь Говерса", "Tractus spinocerebellaris anterior — передний спинно-мозжечковый путь. Проводит бессознательную проприоцептивную чувствительность к мозжечку. Большинство волокон перекрещиваются дважды.", "путь Говерса|пути Говерса|tractus spinocerebellaris anterior"], ["Бессознательная чувствительность", "Сенсорная информация, которая обрабатывается без осознанного восприятия.", "бессознательн[а-яё]*"], ["Сознательная чувствительность", "Сенсорная информация, доступная осознанному восприятию.", "сознательн[а-яё]*"], ["Кожная чувствительность", "Восприятие раздражений кожи.", "кожн[а-яё]* чувствительност[а-яё]*"], ["Мозжечок", "Отдел головного мозга, участвующий в координации движений, равновесии и регуляции мышечного тонуса.", "мозжеч[а-яё]*"], ["Проекционные нейроны", "Нейроны, аксоны которых передают информацию в другие отделы нервной системы.", "проекционн[а-яё]* нейрон[а-яё]*"], ["Пирамидный путь", "Двигательный путь от коры головного мозга, участвующий в произвольных движениях.", "пирамидн[а-яё]*"], ["Экстрапирамидный путь", "Двигательный путь вне пирамидной системы, участвующий в регуляции позы, тонуса и автоматических движений.", "экстрапирамидн[а-яё]*"], ["Ретикулярная формация", "Сеть нейронов ствола мозга, участвующая в регуляции бодрствования, мышечного тонуса и движений.", "ретикулярн[а-яё]* формаци[а-яё]*|ретикулум[а-яё]*"], ["Старт-рефлекс", "Быстрая непроизвольная реакция на внезапный сильный раздражитель.", "старт[-‑– ]рефлекс[а-яё]*"], ["Дистальный", "Расположенный дальше от туловища или места начала конечности.", "дистальн[а-яё]*"]];
+const dlg=document.createElement('dialog');dlg.id='glossary';document.body.append(dlg);const close=button('Закрыть',()=>dlg.close());const content=document.createElement('div');dlg.append(close,content);function topicTerms(){
+ const keys=new Set(); const menuText=[];
+ function walk(items){for(const item of items||[]){for(const k of item.concepts||[])keys.add(k);menuText.push(item.ru||'',item.note||'',item.highlightLabel||'');walk(item.children);}}
+ walk(data?.menu);
+ const entries=keys.size?[...keys].map(k=>data.concepts[k]).filter(Boolean):Object.values(data?.concepts||{});
+ const source=[data?.title||'',...menuText,...entries.flatMap(e=>[e.ru,e.la,e.description,e.note].filter(Boolean))].join(' ');
+ const aliases=['ВНС|АНС','', '', '', '', '', '', '', '', '', '', 'гангли[а-яё]*|ganglion|(?:симпатическ[а-яё]*|спинномозгов[а-яё]*)\\s+уз[ел][а-яё]*', '', 'paravertebralis'];
+ const found=terms.map((t,i)=>i).filter(i=>new RegExp('(?<![а-яёa-z])(?:'+terms[i][2]+(aliases[i]?'|'+aliases[i]:'')+')(?![а-яёa-z])','iu').test(source));
+ if(found.includes(2)||found.includes(3)){if(!found.includes(0))found.unshift(0);}
+ if(found.includes(terms.findIndex(t=>t[0]==='Спинальный уровень'))){const j=terms.findIndex(t=>t[0]==='Spinalis');if(!found.includes(j))found.push(j);}
+ return found;
+}
+function glossary(index){
+ content.replaceChildren();const h=document.createElement('h2');h.textContent='Словарь терминов';content.append(h);
+ const relevant=topicTerms();const sorted=terms.map((_,i)=>i).sort((a,b)=>terms[a][0].localeCompare(terms[b][0],'ru'));
+ function section(title,ids){const heading=document.createElement('h3');heading.textContent=title;heading.style.cssText='border-bottom:1px solid #aabccc;padding-bottom:7px;margin-top:22px';content.append(heading);if(!ids.length){const p=document.createElement('p');p.textContent='Для этой темы отдельных терминов в словаре пока нет.';content.append(p);}for(const i of ids){const t=terms[i];const a=document.createElement('h4');a.textContent=t[0];a.style.marginBottom='4px';const p=document.createElement('p');linkText(p,t[1],i);content.append(a,p);}}
+ if(index!==undefined){section('Выбранный термин',[index]);}
+ section('Термины текущей темы',sorted.filter(i=>relevant.includes(i)&&i!==index));
+ const rest=sorted.filter(i=>!relevant.includes(i)&&i!==index);if(rest.length)section('Остальные термины',rest);
+ if(!dlg.open)dlg.showModal();dlg.scrollTop=0;
+}document.querySelector('.toolbar').append(button('Термины',()=>glossary()));
+function linkText(el, str, skip=-1){
+ const order=terms.map((_,i)=>i).filter(i=>i!==skip).reverse();
+ const rx=new RegExp('(?<![а-яёa-z])(?:'+order.map(i=>'('+terms[i][2]+')').join('|')+')(?![а-яёa-z])','giu');
+ const frag=document.createDocumentFragment();let last=0;
+ for(const m of str.matchAll(rx)){frag.append(str.slice(last,m.index));const i=order.find(i=>new RegExp('^(?:'+terms[i][2]+')$','iu').test(m[0]));if(i===undefined){frag.append(m[0]);}else{const a=document.createElement('a');a.href='#glossary';a.className='term-link';a.textContent=m[0];a.addEventListener('click',e=>{e.preventDefault();glossary(i);});frag.append(a);}last=m.index+m[0].length;}
+ frag.append(str.slice(last));el.replaceChildren(frag);
+}
+function linkTerms(){for(const id of ['latin','description','note','theory-text']){const el=byId(id);if(!el||el.querySelector('.term-link')||!el.textContent)continue;const str=el.textContent;linkText(el,str);}}
+const obs=new MutationObserver(refreshTermLinks);function refreshTermLinks(){obs.disconnect();try{linkTerms();}finally{for(const id of ['latin','description','note','theory-text']){const el=byId(id);if(el)obs.observe(el,{childList:true,characterData:true,subtree:true});}}}refreshTermLinks();

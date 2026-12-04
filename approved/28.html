@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Анатомия центральной нервной системы</title>
+<style>:root{color-scheme:light;--text:#17283f;--muted:#435870;--line:#cbd9e7;--accent:#075ab1;--page:#f4f8fc}
+*{box-sizing:border-box}
+body{margin:0;font:1rem/1.5 system-ui,sans-serif;color:var(--text);background:var(--page)}
+main{height:100dvh;max-width:1800px;margin:auto;padding:clamp(10px,2vw,26px);display:grid;grid-template-rows:auto minmax(0,1fr);gap:.65rem}
+h1{font-size:clamp(1.2rem,2.6vw,1.9rem);line-height:1.15;margin:0 0 .65rem}
+h2{font-size:1.2rem;margin:0}
+button,select{font:inherit;color:var(--accent);background:#fff;border:1px solid #9db5ce;border-radius:.45rem;padding:.4rem .65rem;min-height:40px}
+button{cursor:pointer}
+button:disabled{opacity:.55;cursor:default}
+button:hover:enabled,button[aria-pressed=true]{background:#e8f3ff}
+:focus-visible{outline:2px solid #075ab1;outline-offset:3px}
+input{accent-color:var(--accent);width:1.1rem;height:1.1rem}
+.toolbar,.assessment,.actions{display:flex;align-items:center;gap:.55rem .85rem;flex-wrap:wrap}
+.toolbar{background:#fff;border:1px solid var(--line);border-radius:.65rem;padding:.75rem}
+label{display:inline-flex;gap:.45rem;align-items:center}
+.zoom{display:inline-flex;gap:.35rem;align-items:center}
+.zoom output{min-width:3.2rem;text-align:center}
+.assessment{padding-bottom:.9rem;margin-bottom:.9rem;border-bottom:1px solid var(--line);align-items:flex-start}
+.assessment p{flex:1 1 270px;margin:0}
+.score{white-space:nowrap;color:var(--muted)}
+.viewport{overflow:auto;min-height:0;min-width:0;scrollbar-gutter:stable;border:1px solid var(--line);border-radius:.65rem;background:white;overscroll-behavior:contain}
+.viewport.zoomed{touch-action:none;cursor:grab}
+.viewport.dragging{cursor:grabbing;user-select:none}
+.stage{position:relative;min-width:100%}
+.figure{position:relative;aspect-ratio:var(--art-ratio,1)}
+.figure img,.figure svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.figure img{user-select:none;pointer-events:none}
+.shape,.outer{fill:transparent;stroke:transparent;vector-effect:non-scaling-stroke;fill-rule:evenodd;pointer-events:none}
+.hot{cursor:pointer}
+.hit{fill:transparent;stroke:transparent;fill-rule:evenodd;vector-effect:non-scaling-stroke;pointer-events:all}
+.neuron-hit .hit{pointer-events:none}
+.type-question .neuron-hit .hit{pointer-events:all}
+.contours .shape{stroke:#1263c4;stroke-width:.7px;stroke-dasharray:3 2;fill:#0a66d206}
+.contours:not(.type-question) .hot:hover .shape,.hot:focus-visible .shape,.hot:focus-visible .outer{
+ stroke:#075ab1;stroke-width:1.5px;fill:#1688ff2b;stroke-dasharray:none
+}
+.contours .highlight,.highlight{stroke-dasharray:none;stroke:var(--mark,#075ab1);fill:var(--tint,#1b9aff39);stroke-width:1.6px}
+.good{--mark:#087a45;--tint:#21bd5d45}
+.bad{--mark:#b41e38;--tint:#df2d4445}
+.type-button{position:absolute;bottom:8px;transform:translateX(-50%);width:min(22%,170px);font-size:clamp(.65rem,1.35vw,.9rem);line-height:1.1;padding:.35rem .2rem;min-height:44px}
+.card{overflow-wrap:anywhere}
+.card p{margin:.35rem 0;color:var(--muted)}
+.card .actions{margin-top:.65rem}
+#latin{font-style:italic}
+.status{margin:.55rem 0 0;min-height:1.5em;color:var(--muted)}
+[hidden]{display:none!important}
+
+header{min-width:0}
+#module-select{min-width:0;max-width:min(100%,34rem)}
+.workspace{--panel:30%;display:grid;min-height:0;grid-template-columns:minmax(0,1fr) 12px minmax(0,var(--panel))}
+.workspace.collapsed{grid-template-columns:minmax(0,1fr) 12px max-content}
+.separator{position:relative;cursor:col-resize;touch-action:none}
+.separator::before{content:"";position:absolute;inset:calc(50% - 18px) 4px;border-radius:4px;background:#8faac5}
+.separator:hover::before,.separator:focus-visible::before{background:var(--accent)}
+.collapsed .separator{visibility:hidden}
+.panel{display:grid;grid-template-rows:auto minmax(0,1fr);min-width:0;min-height:0;border:1px solid var(--line);border-radius:.65rem;background:#fff}
+.panel-header{display:flex;align-items:center;justify-content:space-between;gap:.45rem;padding:.65rem;border-bottom:1px solid var(--line)}
+.panel-header strong{font-size:.92rem}
+.collapsed .panel-header{border:0;align-items:flex-start}
+.collapsed .panel-header strong{display:none}
+.panel-content{overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;padding:.75rem}
+.panel-content:focus-visible{outline-offset:-3px}
+#assessment button{max-width:100%}
+#assessment p{flex-basis:100%}
+#status:empty{display:none}
+.stage.has-controls{padding-bottom:var(--group-row-height,58px)}
+.type-button{width:var(--group-button-width,min(22%,170px))}
+.type-button.flow{position:static;width:auto;transform:none}
+.group-controls{display:flex;gap:.35rem;flex-wrap:wrap;padding:.35rem .7rem}
+@media (max-width:680px){
+  main{gap:.5rem}
+  .workspace,.workspace.collapsed{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:.5rem}
+  .separator{display:none}
+  .panel{max-height:42dvh}
+  .panel-header,.panel-content,.toolbar{padding:.5rem}
+  .toolbar{gap:.35rem .55rem}
+  .toolbar button,.toolbar select{font-size:.88rem;min-height:36px}
+}
+
+/* Fit the complete illustration in the available workspace. */
+.viewport{position:relative;display:flex;flex-direction:column;align-items:flex-start;scrollbar-gutter:auto;padding:12px;overflow:hidden}
+.viewport.zoomed{overflow:auto}
+.stage{flex:none;min-width:0;margin:auto}
+.panel-content{min-height:0;scrollbar-gutter:auto}
+main{padding:clamp(8px,1.3vw,20px)}
+
+#theory-text,#description{white-space:pre-line}
+#theory-controls{margin-bottom:.75rem}
+
+.annotation{cursor:pointer;pointer-events:all}.annotation text{fill:#174d80;stroke:white;stroke-width:5px;paint-order:stroke;stroke-linejoin:round;font-weight:600;pointer-events:all}.annotation:hover text,.annotation:focus-visible text{fill:#087a45;text-decoration:underline}
+
+.hot:focus:not(:focus-visible){outline:none}
+.hot:focus-visible{outline:none}
+
+#topic-menu{display:grid;gap:5px;margin-bottom:12px}#topic-menu[hidden]{display:none}#topic-menu button{text-align:left;white-space:normal;width:100%;font-size:.9rem}#topic-menu button[aria-pressed=true]{background:#dceeff;border-color:#1769aa}.topic-sub{display:grid;gap:4px;padding-left:12px}
+
+/* High contrast selection, independent of source colors. */
+.contours .highlight,.highlight{stroke:var(--mark,#a30072);fill:var(--tint,#ffcf3860);stroke-width:2.8px;stroke-dasharray:none;paint-order:stroke fill;filter:drop-shadow(0 0 1px white)}
+.figure:has(#marks path) #original{opacity:.68}
+.figure:has(#marks path) #anatomy .shape{stroke-opacity:.18}
+.annotation text{font-weight:700}
+
+.panel{grid-template-rows:auto auto minmax(0,1fr)}
+.panel-reset{display:block;justify-self:start;align-self:start;margin:.4rem .65rem;width:max-content;max-width:calc(100% - 1.3rem);min-height:30px;padding:.2rem .55rem;font-size:.82rem;line-height:1.3;color:#205b36;background:#e1f4e4;border:1px solid #a9d6b1;}
+.panel-reset:hover:enabled{background:#ccebd3;color:#17482a}
+.collapsed .panel-reset{display:none}
+
+#description{white-space:pre-line;overflow-wrap:anywhere}
+
+.figure:has(#marks path) #original{opacity:1}
+.figure:has(#marks path) #anatomy .shape{stroke-opacity:0;fill:transparent}
+#marks .focus-veil{fill:white;opacity:.42;stroke:none;pointer-events:none}
+#marks .highlight{fill:transparent;filter:none;stroke-width:2.5px!important}
+
+#glossary{max-width:min(620px,85vw);max-height:80vh;border:1px solid #aabccc;border-radius:12px;padding:20px;color:#17283f}#glossary::backdrop{background:#0005}#glossary h3{margin-bottom:4px}#glossary p{margin-top:0}.term-link{display:inline!important;padding:0!important;border:0!important;background:none!important;text-decoration:none;color:#175b85;font:inherit!important}#topic-menu h3{font-size:14px;margin:12px 0 4px}
+/* Consistent inline glossary typography */
+.term-link{min-height:0!important;min-width:0!important;margin:0!important;vertical-align:baseline;line-height:inherit!important;letter-spacing:inherit;white-space:normal;box-shadow:none!important}
+#description,#theory-text{line-height:1.5}
+.card p{margin:.35rem 0;line-height:1.5}
+</style></head>
+<body>
+<main>
+<header>
+<h1 id="title">Анатомия центральной нервной системы</h1>
+<div aria-label="Настройки иллюстрации" class="toolbar">
+<label hidden="" id="module-picker">Иллюстрация <select id="module-select"></select></label>
+<label>Режим <select id="mode"><option value="study">Изучение</option><option value="recall">Самопроверка</option><option value="test">Тестирование</option></select></label>
+<label><input checked="" id="contours" type="checkbox"/>Показать контуры</label>
+<label><input checked="" id="annotation-toggle" type="checkbox"/>Показать обозначения</label>
+<div aria-label="Масштаб" class="zoom">
+<button aria-label="Уменьшить" id="minus" type="button">−</button>
+<output id="scale">100%</output>
+<button aria-label="Увеличить" id="plus" type="button">+</button>
+<button aria-label="Вернуть исходный масштаб" id="fit" type="button">По размеру</button>
+</div>
+</div>
+<a id="spinal-theory-link" href="../theory/spinal.html#m28" style="display:inline-block;margin:6px 12px;color:#17659b;font-weight:600">Теория: спинной мозг</a></header>
+<div class="workspace" id="workspace">
+<div aria-label="Рисунок. Для перемещения увеличенного изображения используйте перетаскивание или клавиши со стрелками." class="viewport" id="viewport" role="region" tabindex="0">
+<div class="stage" id="stage">
+<div class="figure">
+<img alt="" id="original"/>
+<svg aria-label="Интерактивные анатомические области" id="map" xmlns="http://www.w3.org/2000/svg"><g id="color-layer" pointer-events="none" style="mix-blend-mode:multiply"></g><g id="anatomy"></g><g id="typeAreas"></g><g id="marks" pointer-events="none"></g><g id="annotations"></g></svg>
+</div>
+</div>
+</div>
+<div aria-controls="panel" aria-label="Ширина панели ответов" aria-orientation="vertical" aria-valuemax="45" aria-valuemin="22" aria-valuenow="30" class="separator" id="separator" role="separator" tabindex="0"></div>
+<aside aria-labelledby="panel-title" class="panel" id="panel">
+<div class="panel-header"><strong id="panel-title">Ответы и пояснения</strong><button aria-controls="panel-content" aria-expanded="true" id="panel-toggle" type="button">Свернуть</button></div>
+<button class="panel-reset" id="reset" type="button">Сбросить выделение</button>
+<div class="panel-content" id="panel-content" tabindex="0">
+<section aria-label="Задание теста" class="assessment" hidden="" id="assessment">
+<p aria-live="polite" id="prompt"></p><output class="score" id="score"></output>
+<button hidden="" id="next" type="button">Следующее задание</button>
+<button disabled="" id="retry" type="button">Повторить ошибки</button>
+<button hidden="" id="restart" type="button">Начать заново</button>
+</section>
+<div class="actions" id="theory-controls"><button aria-pressed="false" id="theory-toggle" type="button">Теория по иллюстрации</button></div><section hidden="" id="theory"><h2>Теория по иллюстрации</h2><p id="theory-text"></p></section><section aria-label="Информация о выбранной области" class="card" id="structure-card">
+<h2 aria-live="polite" id="heading">Выберите область рисунка</h2>
+<p hidden="" id="latin"></p><p hidden="" id="description"></p><p hidden="" id="note"></p>
+<div class="actions" hidden="" id="actions">
+<button hidden="" id="reveal" type="button">Проверить название</button>
+<div class="actions" id="related"></div>
+<button aria-pressed="false" hidden="" id="analog" type="button">Найти все аналогичные структуры</button>
+</div>
+</section><nav aria-label="Понятия темы" hidden="" id="topic-menu"></nav>
+<p class="status" id="status" role="status"></p>
+</div>
+</aside>
+</div>
+</main>
+<script id="catalog" type="application/json">[{"id": "28_dermatomes", "number": "28", "title": "Функции спинного мозга. Дерматомы", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iNjYwIiB2aWV3Qm94PSIwIDAgODAwIDY2MCI+PHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSI2NjAiIGZpbGw9IndoaXRlIi8+PGcgZm9udC1mYW1pbHk9IkFyaWFsIiBmaWxsPSIjMjMzODRjIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSIxMzUiIHk9IjQwIiBmb250LXNpemU9IjI0Ij7QodC/0LjQvdC90L7QuSDQvNC+0LfQszwvdGV4dD48dGV4dCB4PSI2MDAiIHk9IjQwIiBmb250LXNpemU9IjI0Ij7QlNC10YDQvNCw0YLQvtC80Ys8L3RleHQ+PHJlY3QgeD0iNTUiIHk9IjY1IiB3aWR0aD0iMTYwIiBoZWlnaHQ9Ijc2IiByeD0iMTIiIGZpbGw9IiM4MmJjZTgiLz48cGF0aCBkPSJNMjE1IDEwMyBINDIwIiBzdHJva2U9IiM4MmJjZTgiIHN0cm9rZS13aWR0aD0iMTIiLz48cmVjdCB4PSI0MjAiIHk9IjY1IiB3aWR0aD0iMzUwIiBoZWlnaHQ9Ijc2IiByeD0iMTIiIGZpbGw9IiM4MmJjZTgiLz48dGV4dCB4PSIxMzUiIHk9IjExMCIgZm9udC1zaXplPSIyMSI+0KjQtdC50L3Ri9C1PC90ZXh0Pjx0ZXh0IHg9IjU5NSIgeT0iMTA5IiBmb250LXNpemU9IjE5Ij7QqNC10Y8sINGA0YPQutC4PC90ZXh0PjxyZWN0IHg9IjU1IiB5PSIxNTUiIHdpZHRoPSIxNjAiIGhlaWdodD0iNzYiIHJ4PSIxMiIgZmlsbD0iI2VmYmQ3OCIvPjxwYXRoIGQ9Ik0yMTUgMTkzIEg0MjAiIHN0cm9rZT0iI2VmYmQ3OCIgc3Ryb2tlLXdpZHRoPSIxMiIvPjxyZWN0IHg9IjQyMCIgeT0iMTU1IiB3aWR0aD0iMzUwIiBoZWlnaHQ9Ijc2IiByeD0iMTIiIGZpbGw9IiNlZmJkNzgiLz48dGV4dCB4PSIxMzUiIHk9IjIwMCIgZm9udC1zaXplPSIyMSI+0JPRgNGD0LTQvdGL0LU8L3RleHQ+PHRleHQgeD0iNTk1IiB5PSIxOTkiIGZvbnQtc2l6ZT0iMTkiPtCT0YDRg9C00L3QsNGPINC60LvQtdGC0LrQsCwg0LbQuNCy0L7RgjwvdGV4dD48cmVjdCB4PSI1NSIgeT0iMjQ1IiB3aWR0aD0iMTYwIiBoZWlnaHQ9Ijc2IiByeD0iMTIiIGZpbGw9IiNhOWNlOTEiLz48cGF0aCBkPSJNMjE1IDI4MyBINDIwIiBzdHJva2U9IiNhOWNlOTEiIHN0cm9rZS13aWR0aD0iMTIiLz48cmVjdCB4PSI0MjAiIHk9IjI0NSIgd2lkdGg9IjM1MCIgaGVpZ2h0PSI3NiIgcng9IjEyIiBmaWxsPSIjYTljZTkxIi8+PHRleHQgeD0iMTM1IiB5PSIyOTAiIGZvbnQtc2l6ZT0iMjEiPtCf0L7Rj9GB0L3QuNGH0L3Ri9C1PC90ZXh0Pjx0ZXh0IHg9IjU5NSIgeT0iMjg5IiBmb250LXNpemU9IjE5Ij7Qn9C10YDQtdC00L3Rj9GPINC4INC80LXQtNC40LDQu9GM0L3QsNGPINGH0LDRgdGC0Ywg0L3QvtCzPC90ZXh0PjxyZWN0IHg9IjU1IiB5PSIzMzUiIHdpZHRoPSIxNjAiIGhlaWdodD0iNzYiIHJ4PSIxMiIgZmlsbD0iI2M3YTZkZiIvPjxwYXRoIGQ9Ik0yMTUgMzczIEg0MjAiIHN0cm9rZT0iI2M3YTZkZiIgc3Ryb2tlLXdpZHRoPSIxMiIvPjxyZWN0IHg9IjQyMCIgeT0iMzM1IiB3aWR0aD0iMzUwIiBoZWlnaHQ9Ijc2IiByeD0iMTIiIGZpbGw9IiNjN2E2ZGYiLz48dGV4dCB4PSIxMzUiIHk9IjM4MCIgZm9udC1zaXplPSIyMSI+0JrRgNC10YHRgtGG0L7QstGL0LU8L3RleHQ+PHRleHQgeD0iNTk1IiB5PSIzNzkiIGZvbnQtc2l6ZT0iMTkiPtCX0LDQtNC90Y/RjyDRh9Cw0YHRgtGMINC90L7Qsywg0L/RgNC+0LzQtdC20L3QvtGB0YLRjDwvdGV4dD48dGV4dCB4PSI0MDAiIHk9IjQ0NCIgZm9udC1zaXplPSIxNyI+0KPRgdC70L7QstC90LDRjyDRgdGF0LXQvNCwIOKAoiDQvdC1INGC0L7Rh9C90LDRjyDQutCw0YDRgtCwINC00LXRgNC80LDRgtC+0LzQvtCyPC90ZXh0PjxyZWN0IHg9IjIwIiB5PSI0ODAiIHdpZHRoPSIyNDAiIGhlaWdodD0iNzAiIHJ4PSIxMCIgZmlsbD0iI2U0ZWRmNSIvPjx0ZXh0IHg9IjE0MCIgeT0iNTIxIiBmb250LXNpemU9IjIxIj7Qn9GA0L7QstC+0LTQvdC40LrQvtCy0LDRjzwvdGV4dD48cmVjdCB4PSIyODAiIHk9IjQ4MCIgd2lkdGg9IjI0MCIgaGVpZ2h0PSI3MCIgcng9IjEwIiBmaWxsPSIjZTRlZGY1Ii8+PHRleHQgeD0iNDAwIiB5PSI1MjEiIGZvbnQtc2l6ZT0iMjEiPtCg0LXRhNC70LXQutGC0L7RgNC90LDRjzwvdGV4dD48cmVjdCB4PSI1NDAiIHk9IjQ4MCIgd2lkdGg9IjI0MCIgaGVpZ2h0PSI3MCIgcng9IjEwIiBmaWxsPSIjZTRlZGY1Ii8+PHRleHQgeD0iNjYwIiB5PSI1MjEiIGZvbnQtc2l6ZT0iMjEiPtCY0L3RgtC10LPRgNCw0YLQuNCy0L3QsNGPPC90ZXh0PjxyZWN0IHg9IjY1IiB5PSI1NzUiIHdpZHRoPSI2NzAiIGhlaWdodD0iNjUiIHJ4PSIxMCIgZmlsbD0iI2YyZTdkNCIvPjx0ZXh0IHg9IjQwMCIgeT0iNjAxIiBmb250LXNpemU9IjE5Ij7QodC10LPQvNC10L3RgtGLIOKGlCDQvNGL0YjRhtGLPC90ZXh0Pjx0ZXh0IHg9IjQwMCIgeT0iNjI0IiBmb250LXNpemU9IjE2Ij7QntC00LjQvSDRgdC10LPQvNC10L3RgiDigJQg0L3QtdGB0LrQvtC70YzQutC+INC80YvRiNGGLCDQuCDQvdCw0L7QsdC+0YDQvtGCPC90ZXh0PjwvZz48L3N2Zz4=", "data": {"formatVersion": 1, "id": "28_dermatomes", "title": "Функции спинного мозга. Дерматомы", "image": {"file": "image.svg", "width": 800, "height": 660, "viewBox": [0, 0, 800, 660], "alt": "Функции спинного мозга. Дерматомы"}, "concepts": {"c": {"ru": "Шейные сегменты", "la": "", "description": "Дерматомы: шея, руки. Упрощённая ориентировка по отделам."}, "t": {"ru": "Грудные сегменты", "la": "", "description": "Дерматомы: грудная клетка, живот. Упрощённая ориентировка по отделам."}, "l": {"ru": "Поясничные сегменты", "la": "", "description": "Дерматомы: передняя и медиальная часть ног. Упрощённая ориентировка по отделам."}, "s": {"ru": "Крестцовые сегменты", "la": "", "description": "Дерматомы: задняя часть ног, промежность. Упрощённая ориентировка по отделам."}, "conduct": {"ru": "Проводниковая функция", "la": "", "description": "Проводит сенсорные и моторные сигналы."}, "reflex": {"ru": "Рефлекторная функция", "la": "", "description": "Самый примитивный уровень: спинальный."}, "integrate": {"ru": "Интегративная функция", "la": "", "description": "Объединение сигналов от многих рецепторов."}, "muscle": {"ru": "Иннервация мышц", "la": "", "description": "Каждый сегмент иннервирует несколько мышц, и каждая мышца управляется несколькими сегментами. Один рецептор может запустить целую систему мышц."}}, "areas": [{"id": "c", "concept": "c", "path": "M55 65 H215 V97 H420 V65 H770 V141 H420 V109 H215 V141 H55 Z", "priority": 0}, {"id": "t", "concept": "t", "path": "M55 155 H215 V187 H420 V155 H770 V231 H420 V199 H215 V231 H55 Z", "priority": 1}, {"id": "l", "concept": "l", "path": "M55 245 H215 V277 H420 V245 H770 V321 H420 V289 H215 V321 H55 Z", "priority": 2}, {"id": "s", "concept": "s", "path": "M55 335 H215 V367 H420 V335 H770 V411 H420 V379 H215 V411 H55 Z", "priority": 3}, {"id": "conduct", "concept": "conduct", "path": "M20 480 h240 v70 h-240 Z", "priority": 4}, {"id": "reflex", "concept": "reflex", "path": "M280 480 h240 v70 h-240 Z", "priority": 5}, {"id": "integrate", "concept": "integrate", "path": "M540 480 h240 v70 h-240 Z", "priority": 6}, {"id": "muscle", "concept": "muscle", "path": "M65 575 H735 V640 H65 Z", "priority": 7}], "menu": [{"ru": "Шейные сегменты", "concepts": ["c"]}, {"ru": "Грудные сегменты", "concepts": ["t"]}, {"ru": "Поясничные сегменты", "concepts": ["l"]}, {"ru": "Крестцовые сегменты", "concepts": ["s"]}, {"ru": "Проводниковая функция", "concepts": ["conduct"]}, {"ru": "Рефлекторная функция", "concepts": ["reflex"]}, {"ru": "Интегративная функция", "concepts": ["integrate"]}, {"ru": "Иннервация мышц", "concepts": ["muscle"]}], "questions": [{"id": "c", "prompt": "Найдите: Шейные сегменты", "accept": ["c"]}, {"id": "t", "prompt": "Найдите: Грудные сегменты", "accept": ["t"]}, {"id": "l", "prompt": "Найдите: Поясничные сегменты", "accept": ["l"]}, {"id": "s", "prompt": "Найдите: Крестцовые сегменты", "accept": ["s"]}, {"id": "conduct", "prompt": "Найдите: Проводниковая функция", "accept": ["conduct"]}, {"id": "reflex", "prompt": "Найдите: Рефлекторная функция", "accept": ["reflex"]}, {"id": "integrate", "prompt": "Найдите: Интегративная функция", "accept": ["integrate"]}, {"id": "muscle", "prompt": "Найдите: Иннервация мышц", "accept": ["muscle"]}], "annotations": [], "focusPaths": {"c": "M55 65 H215 V97 H420 V65 H770 V141 H420 V109 H215 V141 H55 Z", "t": "M55 155 H215 V187 H420 V155 H770 V231 H420 V199 H215 V231 H55 Z", "l": "M55 245 H215 V277 H420 V245 H770 V321 H420 V289 H215 V321 H55 Z", "s": "M55 335 H215 V367 H420 V335 H770 V411 H420 V379 H215 V411 H55 Z", "conduct": "M20 480 h240 v70 h-240 Z", "reflex": "M280 480 h240 v70 h-240 Z", "integrate": "M540 480 h240 v70 h-240 Z", "muscle": "M65 575 H735 V640 H65 Z"}}}]</script><script>'use strict';
+const catalog = JSON.parse(document.getElementById('catalog').textContent);
+const byId = id => document.getElementById(id);
+const svg = (tag, attributes) => {
+  const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const [name, value] of Object.entries(attributes)) node.setAttribute(name, value);
+  return node;
+};
+const button = (text, click) => {
+  const element = document.createElement('button');
+  element.type = 'button';
+  element.textContent = text;
+  element.addEventListener('click', click);
+  return element;
+};
+const viewport = byId('viewport'), stage = byId('stage'), map = byId('map');
+const annotations = byId('annotations'), annotationToggle = byId('annotation-toggle');
+const marks = byId('marks'), modeControl = byId('mode'), contours = byId('contours');
+let data, concepts, groups, questionTargets;
+let menuSelection = null;
+const areaElements = [], neuronElements = [];
+let mode = 'study', selection = null, revealed = false, all = false;
+let queue = [], errors = [], cursor = 0, correct = 0, answered = false;
+let fitWidth = 0;
+let zoom = 1, drag = null, suppressClick = false;
+const currentQuestion = () => queue[cursor];
+const groupIsAccepted = question => question?.accept.some(key => groups.some(group => group.id === key));
+const areaIsAccepted = question => question?.accept.some(key => questionTargets.has(key));
+const areaConcepts = area => [area.concept, ...(area.related || [])];
+const hint = text => { byId('status').textContent = text; };
+
+function makeHot(area, parent, type = false) {
+  const hot = svg('g', {'data-area-id': area.id, class: type ? 'hot neuron-hit' : 'hot', role:'button', tabindex:0});
+  hot.append(svg('path', {d:area.path, class:type ? 'outer' : 'shape', ...(area.line ? {'style':'fill:none;stroke-linecap:round'} : {})}));
+  hot.append(svg('path', {d:area.path, class:'hit', 'stroke-width':area.hitStroke || 0, ...(area.line ? {'style':'fill:none;pointer-events:stroke;stroke-linecap:round'} : {})}));
+  hot.addEventListener('click', () => { if (!suppressClick) choose(area, type); });
+  hot.addEventListener('keydown', event => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      choose(area, type);
+    }
+  });
+  parent.append(hot);
+  return hot;
+}
+function showTheory(open) {
+  byId("theory").hidden = !open;
+  byId("structure-card").hidden = open;
+  byId("theory-toggle").textContent = open ? "Выбранная структура" : "Теория по иллюстрации";
+  byId("theory-toggle").setAttribute("aria-pressed", String(open));
+}
+byId("theory-toggle").addEventListener("click", () => showTheory(byId("theory").hidden));
+function mount(entry) {
+  data = entry.data;
+  menuSelection = null;
+  byId("theory-text").textContent = data.theory || "";
+  showTheory(false);
+  concepts = data.concepts;
+  groups = data.groups || data.neurons || [];
+  questionTargets = new Set(data.areas.flatMap(areaConcepts));
+  areaElements.length = neuronElements.length = 0;
+  byId('anatomy').replaceChildren(); const layer=byId('color-layer'); layer.replaceChildren(); for(const a of data.areas){layer.append(svg('path',{d:a.path,fill:a.line?'none':a.color,'fill-opacity':'.12',stroke:a.line?'#fafafa':'none','stroke-width':a.line?5:0}));}
+  byId('typeAreas').replaceChildren();
+  stage.querySelectorAll('.type-button, .group-controls').forEach(element => element.remove());
+  stage.classList.remove('has-controls');
+
+  const image = byId('original');
+  image.alt = data.image.alt || data.title;
+  image.width = data.image.width;
+  image.height = data.image.height;
+  image.src = entry.image;
+  image.parentElement.style.setProperty('--art-ratio', data.image.width + ' / ' + data.image.height);
+  map.setAttribute('viewBox', (data.image.viewBox || [0,0,data.image.width,data.image.height]).join(' '));
+  byId('title').textContent = entry.number ? entry.number + ' · ' + entry.title : entry.title;
+  document.title = entry.title;
+
+  for (const raw of [...data.areas].sort((a,b) => (a.priority ?? 10) - (b.priority ?? 10))) {
+    const area = {...raw, related: raw.related || []};
+    areaElements.push([area, makeHot(area, byId('anatomy'))]);
+  }
+
+  const positions = groups.map(group => group.x).sort((a,b) => a-b);
+  const positionButtons = groups.length > 0 && groups.length <= 4 && positions.every((x,i) =>
+    Number.isFinite(x) && x >= data.image.width * .1 && x <= data.image.width * .9 &&
+    (!i || x - positions[i-1] >= data.image.width * .19));
+  const controls = document.createElement('div');
+  controls.className = 'group-controls';
+  if (!positionButtons && groups.length && data.groupControls !== 'annotations') stage.append(controls);
+  if (positionButtons) {
+    stage.classList.add('has-controls');
+    const gap = Math.min(data.image.width * .22, ...positions.slice(1).map((x,i) => x-positions[i]));
+    stage.style.setProperty('--group-button-width', 'min(' + (gap * 96 / data.image.width) + '%,170px)');
+  }
+  groups.forEach((group, index) => {
+    const area = {...group, concept:group.id, related:[], id:'group-' + group.id};
+    const hot = makeHot(area, byId('typeAreas'), true);
+    const label = group.buttonLabel || data.groupButtonLabel || 'Определить группу';
+    const control = button(label, () => choose(area, true));
+    control.className = positionButtons ? 'type-button' : 'type-button flow';
+    if (positionButtons) control.style.left = (100 * group.x / data.image.width) + '%';
+    control.setAttribute('aria-label', label + ' ' + (index + 1));
+    if (data.groupControls !== 'annotations') (positionButtons ? stage : controls).append(control);
+    neuronElements.push([area, hot, control]);
+  });
+
+  renderAnnotations();
+  renderMenu();
+  mode = modeControl.value = 'study';
+  modeControl.querySelector('[value="test"]').disabled = !data.questions?.length;
+  contours.checked = false;
+  queue = errors = [];
+  cursor = correct = 0;
+  answered = false;
+  setZoom(1);
+  resetSelection();
+  viewport.scrollTo(0,0);
+}
+
+function renderAnnotations() {
+  annotations.replaceChildren();
+  for(const l of data.landmarkLines || []) { const g=svg('g',{'pointer-events':'none'}); g.append(svg('path',{d:l.path,fill:'none',stroke:'#334155','stroke-width':4,'stroke-dasharray':'12 9'})); for(const [i,t] of [l.text,l.sub].entries()){if(!t)continue;const e=svg('text',{x:l.x,y:l.y+i*28,'text-anchor':'middle','font-size':i?21:28,fill:'#334155',stroke:'white','stroke-width':4,'paint-order':'stroke'});e.textContent=t;g.append(e);} annotations.append(g); }
+  const targets = [...areaElements, ...neuronElements];
+  for (const a of data.annotations || []) {
+    const target = targets.find(([area]) => area.id === a.target);
+    if (!target) continue;
+    const [area] = target, type = a.target.startsWith('group-');
+    const g = svg('g', {class:'annotation', transform:`translate(${a.x} ${a.y})`, role:'button', tabindex:0, 'aria-label':a.text, 'data-answer':String(a.answer === true)});
+    const t = svg('text', {'text-anchor':a.anchor || 'middle', 'dominant-baseline':'central', 'font-size':a.fontSize || data.image.width * .023});
+    t.textContent = a.text;
+    if(a.color) t.style.fill=a.color;
+    if(a.leaderVertical)g.append(svg('path',{d:'M0 30 V270',fill:'none',stroke:'#334155','stroke-width':3,'stroke-dasharray':'12 9','pointer-events':'none'})); if(a.leader){const [lx,ly]=a.leader;g.append(svg('path',{d:`M${a.leaderStart || 420} 15 H${lx-a.x-35} L${lx-a.x} ${ly-a.y}`,fill:'none',stroke:a.color,'stroke-width':3,'pointer-events':'none'}));}
+    if (a.numbered) { const circle = svg('circle',{r:23,fill:'#fff',stroke:'#174d80','stroke-width':3}); g.append(circle); }
+    g.append(t); annotations.append(g);
+    const activate = () => {if (!suppressClick) choose(area,type);};
+    g.addEventListener('click',activate);
+    g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();activate();}});
+  }
+}
+annotationToggle.addEventListener('change', updateControls);
+function updateControls() {
+  annotationToggle.disabled = !(data.annotations || []).length;
+  for (const g of annotations.children) {
+    const visible = annotationToggle.checked && (mode === 'study' || g.dataset.answer !== 'true');
+    g.style.display = visible ? '' : 'none';
+    g.setAttribute('tabindex', visible ? '0' : '-1');
+  }
+
+  byId("theory-controls").hidden = true;
+  byId("topic-menu").hidden = mode !== "study" || !data.menu?.length;
+  if (mode !== "study") showTheory(false);
+  const question = currentQuestion();
+  const typeQuestion = mode === 'test' && groupIsAccepted(question) && !areaIsAccepted(question);
+  map.classList.toggle('contours', mode === 'study' && contours.checked);
+  map.classList.toggle('type-question', typeQuestion);
+  byId('anatomy').style.pointerEvents = typeQuestion ? 'none' : '';
+  byId('anatomy').setAttribute('aria-hidden', String(typeQuestion));
+  contours.disabled = mode !== 'study';
+  for (const [area, element] of areaElements) {
+    element.setAttribute('tabindex', typeQuestion ? '-1' : '0');
+    element.setAttribute('aria-label', mode === 'study'
+      ? (area.label?.ru || concepts[area.concept].ru) + (area.number ? ' ' + area.number : '') + ((area.group || area.neuron) ? ' · ' + (area.group || area.neuron) : '')
+      : 'Область рисунка · ' + (areaElements.findIndex(([item]) => item === area) + 1));
+  }
+  for (const [area, element, control] of neuronElements) {
+    element.setAttribute('tabindex', '-1');
+    element.setAttribute('aria-hidden', 'true');
+    control.disabled = mode === 'test' && (!groupIsAccepted(question) || answered);
+    control.setAttribute('aria-pressed', String(selection?.type && selection.area.id === area.id || false));
+  }
+  byId('assessment').hidden = mode !== 'test';
+  byId('prompt').textContent = question ? (cursor + 1) + ' / ' + queue.length + ' · ' + question.prompt : 'Тест завершён';
+  byId('score').textContent = 'Верно ' + correct + ' из ' + (cursor + Number(answered));
+  byId('next').hidden = !(question && answered);
+  byId('next').textContent = cursor + 1 === queue.length ? 'Показать результат' : 'Следующее задание';
+  byId('retry').disabled = !!question || !errors.length;
+  byId('restart').hidden = !!question;
+}
+
+function dimOthers(){
+ if(!marks.querySelector('.highlight'))return;
+ const ns='http://www.w3.org/2000/svg';
+ const defs=svg('defs',{}), mask=svg('mask',{id:'selection-mask',maskUnits:'userSpaceOnUse',maskContentUnits:'userSpaceOnUse'});
+ const [x,y,w,h]=data.image.viewBox;
+ for(const [k,v] of Object.entries({x,y,width:w,height:h}))mask.setAttribute(k,v);
+ mask.append(svg('rect',{x,y,width:w,height:h,fill:'white'}));
+ for(const p of marks.querySelectorAll('.highlight')){const line=p.style.fill==='none';mask.append(svg('path',{d:p.getAttribute('d'),fill:line?'none':'black',stroke:'black','stroke-width':line?16:2,'stroke-linecap':'round','stroke-linejoin':'round'}));}
+ defs.append(mask);marks.prepend(svg('rect',{x,y,width:w,height:h,class:'focus-veil',mask:'url(#selection-mask)'}));marks.prepend(defs);
+}
+function renderSelection() {
+  marks.replaceChildren();
+  const actions = byId('actions'), related = byId('related'), analog = byId('analog');
+  const latin = byId('latin'), description = byId('description'), note = byId('note');
+  actions.hidden = !selection;
+  related.replaceChildren();
+  latin.hidden = description.hidden = note.hidden = true;
+  analog.hidden = byId('reveal').hidden = true;
+  if (!selection) {
+    byId('heading').textContent = mode === 'test' ? (currentQuestion() ? 'Выберите ответ на рисунке' : 'Тест завершён') : 'Выберите область рисунка';
+    return;
+  }
+  const {area,key,type,result} = selection;
+  if (data.focusPaths?.[key]) {
+    const path = data.focusPaths[key];
+    const [x,y,w,h] = data.image.viewBox;
+    marks.append(svg('path',{d:`M${x} ${y}h${w}v${h}h-${w}Z ${path}`, 'fill-rule':'evenodd',fill:'#ffffff',opacity:'.60','pointer-events':'none'}));
+    marks.append(svg('path',{d:path,fill:'none',stroke:'#18232d','stroke-width':'4','stroke-linejoin':'round','pointer-events':'none'}));
+  } else
+  for (const item of all ? areaElements.map(([item]) => item).filter(item => areaConcepts(item).includes(key)) : [area]) {
+    const path = item.relatedPaths?.[key] || item.path;
+    marks.append(svg('path', {d:path, class:'shape highlight' + (result ? ' ' + result : ''), ...(item.highlightColor && !result ? {style:`--mark:${item.highlightColor};--tint:transparent;${item.line?'fill:none;stroke-width:12px;stroke-linecap:round;filter:drop-shadow(0 0 5px '+item.highlightColor+')':'stroke-width:5px'}`} : item.line ? {'style':'fill:none;stroke-linecap:round;stroke-width:3px'} : {})}));
+  }
+  dimOthers();
+  if (!revealed) {
+    byId('heading').textContent = 'Область выбрана';
+    byId('reveal').hidden = false;
+    return;
+  }
+  const entry = key === area.concept ? {...concepts[key], ...area.label} : concepts[key];
+  byId('heading').textContent = entry.ru;
+  latin.textContent = entry.la;
+  description.textContent = entry.description;
+  latin.hidden = !entry.la;
+  description.hidden = !entry.description;
+  const noteText = area.note ? data.notes?.[area.note] : '';
+  if (noteText) {
+    note.textContent = noteText;
+    note.hidden = false;
+  }
+  if (mode === 'test') return;
+  const choices = areaConcepts(area);
+  if (choices.length > 1) for (const alternative of choices) {
+    const tab = button(concepts[alternative].ru, () => {
+      selection.key = alternative;
+      all = false;
+      renderSelection();
+      [...related.children].find(el => el.getAttribute('aria-pressed') === 'true')?.focus({preventScroll:true});
+    });
+    tab.setAttribute('aria-pressed', String(alternative === key));
+    related.append(tab);
+  }
+  analog.hidden = type || !areaElements.some(([item]) => item !== area && areaConcepts(item).includes(key));
+  analog.setAttribute('aria-pressed', String(all));
+  analog.textContent = all ? 'Показать только выбранную область' : 'Найти все аналогичные структуры';
+}
+
+function choose(area, type) {
+  menuSelection = null;
+  document.querySelectorAll("#topic-menu button").forEach(b=>b.setAttribute("aria-pressed","false"));
+  showTheory(false);
+  const question = currentQuestion();
+  if (mode === 'test' && (!question || answered || (type ? !groupIsAccepted(question) : !areaIsAccepted(question)))) return;
+  if (mobileLayout.matches) setPanel(true);
+  byId('panel-content').scrollTop = 0;
+  all = false;
+  revealed = mode !== 'recall';
+  const accepted = mode === 'test' && areaConcepts(area).find(key => question.accept.includes(key));
+  const result = mode !== 'test' ? null : accepted ? 'good' : 'bad';
+  selection = {area,type,key:accepted || area.concept,result};
+  if (mode === 'test') {
+    answered = true;
+    if (accepted) correct++;
+    else errors.push(question);
+    hint(accepted ? 'Верно.' : 'Неверно. На карточке указана выбранная структура.');
+  } else {
+    hint('');
+  }
+  updateControls();
+  renderSelection();
+}
+
+function shuffle(items) {
+  const result = [...items];
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [result[i], result[j]] = [result[j], result[i]];
+  }
+  return result;
+}
+function resetSelection() {
+  menuSelection = null;
+  document.querySelectorAll("#topic-menu button").forEach(b=>b.setAttribute("aria-pressed","false"));
+  selection = null;
+  all = revealed = false;
+  hint('');
+  updateControls();
+  renderSelection();
+}
+function startTest(items) {
+  queue = shuffle(items);
+  errors = [];
+  cursor = correct = 0;
+  answered = false;
+  resetSelection();
+}
+modeControl.addEventListener('change', () => {
+  mode = modeControl.value;
+  contours.checked = mode === 'study';
+  if (mode === 'test') { setPanel(true); startTest(data.questions); }
+  else resetSelection();
+});
+contours.addEventListener('change', updateControls);
+byId('reset').addEventListener('click', resetSelection);
+byId('reveal').addEventListener('click', () => { revealed = true; renderSelection(); byId('heading').setAttribute('tabindex','-1'); byId('heading').focus({preventScroll:true}); });
+byId('analog').addEventListener('click', () => { all = !all; renderSelection(); });
+byId('next').addEventListener('click', () => {
+  if (!answered) return;
+  cursor++;
+  answered = false;
+  resetSelection();
+  if (!currentQuestion()) hint('Тест завершён. Правильных ответов ' + correct + ' из ' + queue.length + '.');
+});
+byId('retry').addEventListener('click', () => startTest(errors));
+byId('restart').addEventListener('click', () => startTest(data.questions));
+
+function layoutFigure() {
+  if (!data) return;
+  const pad = 24;
+  const availableWidth = Math.max(1, viewport.clientWidth - pad);
+  const availableHeight = Math.max(1, viewport.clientHeight - pad);
+  const controls = stage.querySelector('.group-controls');
+  const reserved = stage.classList.contains('has-controls') ? 58 : 0;
+  let width = Math.min(availableWidth, Math.max(1, availableHeight - reserved) * data.image.width / data.image.height);
+  if (controls) {
+    // Account for wrapping group buttons at the fitted width.
+    for (let i = 0; i < 5; i++) {
+      stage.style.width = width + 'px';
+      const next = Math.min(width, Math.max(1, availableHeight - controls.offsetHeight) * data.image.width / data.image.height);
+      if (Math.abs(next - width) < 1) break;
+      width = next;
+    }
+  }
+  fitWidth = width;
+  stage.style.width = Math.floor(fitWidth * zoom) + 'px';
+  viewport.classList.toggle('zoomed', zoom > 1);
+}
+function setZoom(next) {
+  const oldWidth = stage.offsetWidth || 1;
+  const oldHeight = stage.offsetHeight || 1;
+  const centerX = (viewport.scrollLeft + viewport.clientWidth / 2 - stage.offsetLeft) / oldWidth;
+  const centerY = (viewport.scrollTop + viewport.clientHeight / 2 - stage.offsetTop) / oldHeight;
+  zoom = Math.max(1, Math.min(4, next));
+  layoutFigure();
+  viewport.scrollLeft = zoom === 1 ? 0 : stage.offsetLeft + centerX * stage.offsetWidth - viewport.clientWidth / 2;
+  viewport.scrollTop = zoom === 1 ? 0 : stage.offsetTop + centerY * stage.offsetHeight - viewport.clientHeight / 2;
+  byId('scale').textContent = Math.round(zoom * 100) + '%';
+  byId('minus').disabled = zoom === 1;
+  byId('fit').disabled = zoom === 1;
+  byId('plus').disabled = zoom === 4;
+}
+new ResizeObserver(() => layoutFigure()).observe(viewport);
+byId('minus').addEventListener('click', () => setZoom(zoom - .5));
+byId('plus').addEventListener('click', () => setZoom(zoom + .5));
+byId('fit').addEventListener('click', () => setZoom(1));
+viewport.addEventListener('pointerdown', event => {
+  suppressClick = false;
+  if (zoom === 1 || !event.isPrimary || event.button !== 0 || event.target.closest('button')) return;
+  drag = {id:event.pointerId,x:event.clientX,y:event.clientY,left:viewport.scrollLeft,top:viewport.scrollTop,moved:false};
+});
+viewport.addEventListener('pointermove', event => {
+  if (!drag || drag.id !== event.pointerId) return;
+  const dx = event.clientX - drag.x, dy = event.clientY - drag.y;
+  if (!drag.moved && Math.hypot(dx,dy) < 6) return;
+  if (!drag.moved) viewport.setPointerCapture(event.pointerId);
+  drag.moved = true;
+  viewport.classList.add('dragging');
+  viewport.scrollLeft = drag.left - dx;
+  viewport.scrollTop = drag.top - dy;
+});
+function stopDrag(event) {
+  if (!drag || drag.id !== event.pointerId) return;
+  suppressClick = drag.moved;
+  if (suppressClick) setTimeout(() => { suppressClick = false; }, 0);
+  drag = null;
+  viewport.classList.remove('dragging');
+}
+viewport.addEventListener('pointerup', stopDrag);
+viewport.addEventListener('pointercancel', stopDrag);
+viewport.addEventListener('lostpointercapture', stopDrag);
+viewport.addEventListener('keydown', event => {
+  if (event.target !== viewport || zoom === 1) return;
+  const offset = {ArrowLeft:[-55,0],ArrowRight:[55,0],ArrowUp:[0,-55],ArrowDown:[0,55]}[event.key];
+  if (!offset) return;
+  event.preventDefault();
+  viewport.scrollBy(...offset);
+});
+const workspace = byId('workspace');
+const panelToggle = byId('panel-toggle');
+const separator = byId('separator');
+const mobileLayout = matchMedia('(max-width:680px)');
+let expanded = true, panelWidth = 30;
+
+function setPanel(open) {
+  if (open === expanded && panelToggle.getAttribute('aria-expanded') === String(open)) return;
+  expanded = open;
+  workspace.classList.toggle('collapsed', !open);
+  byId('panel-content').hidden = !open;
+  separator.tabIndex = open ? 0 : -1;
+  panelToggle.setAttribute('aria-expanded', String(open));
+  panelToggle.textContent = open ? 'Свернуть' : 'Развернуть';
+  panelToggle.setAttribute('aria-label', open ? 'Свернуть панель ответов' : 'Развернуть панель ответов');
+}
+panelToggle.addEventListener('click', () => setPanel(!expanded));
+if (mobileLayout.matches) setPanel(false);
+function resizePanel(value) {
+  panelWidth = Math.min(45, Math.max(22, value));
+  workspace.style.setProperty('--panel', panelWidth + '%');
+  separator.setAttribute('aria-valuenow', String(Math.round(panelWidth)));
+}
+separator.addEventListener('pointerdown', event => {
+  if (event.button !== 0) return;
+  separator.setPointerCapture(event.pointerId);
+});
+separator.addEventListener('pointermove', event => {
+  if (!separator.hasPointerCapture(event.pointerId)) return;
+  const box = workspace.getBoundingClientRect();
+  resizePanel(100 * (box.right - event.clientX) / box.width);
+});
+separator.addEventListener('keydown', event => {
+  if (!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
+  event.preventDefault();
+  resizePanel({ArrowLeft:panelWidth+2,ArrowRight:panelWidth-2,Home:22,End:45}[event.key]);
+});
+
+const picker = byId('module-select');
+for (const [index,entry] of catalog.entries()) {
+  const option = document.createElement('option');
+  option.value = index;
+  option.textContent = [entry.number,entry.title].filter(Boolean).join(' · ');
+  picker.append(option);
+}
+picker.addEventListener('change', () => mount(catalog[picker.value]));
+byId('module-picker').hidden = catalog.length < 2;
+if (catalog.length) { mount(catalog[catalog.length-1]); picker.value=String(catalog.length-1); }
+else byId('heading').textContent = 'Список иллюстраций пуст. Обновите index.html командой сборки.';
+
+
+
+
+function renderMenu(){
+ const host=byId('topic-menu'); host.replaceChildren();
+ function add(items,parent){for(const item of items){if(!item.concepts.length && item.children){const h=document.createElement("h3");h.textContent=item.ru;parent.append(h);add(item.children,parent);continue;}const b=button(item.ru,()=>{
+ resetSelection(); menuSelection=item; b.setAttribute('aria-pressed','true');
+ byId('heading').textContent=item.ru;
+ if(item.concepts.length===1){const entry=concepts[item.concepts[0]];if(entry){const latin=byId('latin'),description=byId('description');latin.textContent=entry.la||'';latin.hidden=!entry.la;description.textContent=entry.description||'';description.hidden=!entry.description;}}
+ if(item.concepts.length===1 && data.focusPaths?.[item.concepts[0]]){const target=areaElements.find(([a])=>a.concept===item.concepts[0]);if(target){choose(target[0],false);return;}}
+ if(item.highlightLabel){byId('description').textContent=item.highlightLabel;byId('description').hidden=false;}
+ const note=byId('note'); note.textContent=item.note||''; note.hidden=!item.note;
+ for(const [a] of areaElements){const key=areaConcepts(a).find(k=>item.concepts.includes(k));if(!key)continue;marks.append(svg('path',{d:a.relatedPaths?.[key]||a.path,class:'shape highlight',...(a.highlightColor?{style:`--mark:${a.highlightColor};--tint:transparent;${a.line?'fill:none;stroke-width:12px;stroke-linecap:round':'stroke-width:5px'}`} : a.line?{style:'fill:none;stroke-width:3px;stroke-linecap:round'}:{})}));}
+ dimOthers();
+ }); b.setAttribute('aria-pressed','false');parent.append(b);if(item.children){const sub=document.createElement('div');sub.className='topic-sub';parent.append(sub);add(item.children,sub);}}}
+ add(data.menu||[],host);
+}
+
+const terms=[["Вегетативная / автономная нервная система", "Регулирует работу внутренних органов. Вегетативная и автономная — синонимы.", "вегетатив[а-яё]*|автоном[а-яё]*"], ["Соматическая нервная система", "Чувствительность тела и управление скелетными мышцами.", "соматическ[а-яё]*"], ["Симпатическая нервная система", "Отдел ВНС, мобилизующий ресурсы организма.", "симпатическ[а-яё]*"], ["Парасимпатическая нервная система", "Отдел ВНС, способствующий восстановлению ресурсов и пищеварению.", "парасимпатическ[а-яё]*"], ["Сома", "Тело; применительно к нейрону — тело клетки.", "сома|сомы"], ["Висцеральный", "Относящийся к внутренним органам.", "висцераль[а-яё]*(?![- ])|висцеральн[а-яё]*(?![-а-яё])"], ["Иннервация", "Обеспечение органов и тканей нервными связями.", "иннерв[а-яё]*"], ["Афферентный", "Проводящий информацию к ЦНС.", "афферент[а-яё]*"], ["Эфферентный", "Проводящий информацию от ЦНС.", "эфферент[а-яё]*"], ["Сенсорный", "Чувствительный.", "сенсор[а-яё]*"], ["Моторный", "Двигательный.", "мотор[а-яё]*"], ["Ганглий", "Скопление тел нейронов вне ЦНС.", "гангли[а-яё]*"], ["Ядро", "В нейроанатомии — скопление тел нейронов внутри ЦНС.", "ядро|ядра|ядер"], ["Паравертебральный", "Околопозвоночный.", "паравертебраль[а-яё]*|околопозвоноч[а-яё]*"], ["Dorsalis — задний", "Спинной, обращённый к спине. Dorsum — спина. Ramus dorsalis — задняя ветвь; radix dorsalis — задний корешок.", "dorsalis|дорсальн[а-яё]*"], ["Ventralis — передний", "Брюшной, обращённый к животу. Venter — живот. Ramus ventralis — передняя ветвь; radix ventralis — передний корешок.", "ventralis|вентральн[а-яё]*"], ["Ramus — ветвь", "Ветвь нерва. Ramus dorsalis — задняя ветвь; ramus ventralis — передняя ветвь.", "ramus|rami"], ["Radix — корешок", "Корешок нерва. Radix dorsalis — задний корешок; radix ventralis — передний корешок.", "radix|radices"], ["Дерматом", "Участок кожи, соответствующий определённому сегменту спинного мозга.", "дерматом[а-яё]*"], ["Спинальный уровень", "Уровень спинного мозга, на котором осуществляется рефлекторная реакция без обязательного участия головного мозга. Например, отдёргивание руки от горячего предмета.", "спинальн[а-яё]*"], ["Spinalis", "Спинномозговой, относящийся к спинному мозгу.", "spinalis|spinales"], ["Cornu", "Рог.", "cornu"], ["Lateralis", "Боковой.", "lateralis"], ["Тораколюмбальный", "Грудопоясничный.", "тораколюмбальн[а-яё]*"], ["Контралатеральный", "Относящийся к противоположной стороне тела; волокна переходят на другую сторону.", "контралатераль[а-яё]*|контра-"], ["Ипсилатеральный", "Относящийся к той же стороне тела; волокна идут по своей стороне.", "ипсилатераль[а-яё]*"], ["Путь Флексига", "Tractus spinocerebellaris posterior — задний спинно-мозжечковый путь; проводит бессознательную проприоцептивную чувствительность ипсилатерально к мозжечку.", "путь Флексига|пути Флексига|tractus spinocerebellaris posterior"], ["Висцеральная сенсорная зона", "Обработка чувствительных сигналов от внутренних органов.", "висцеральн[а-яё]*[ -]сенсорн[а-яё]*(?: зон[а-яё]*)?"], ["Висцеральная двигательная зона", "Регуляция деятельности внутренних органов через вегетативную нервную систему.", "висцеральн[а-яё]*[ -]двигательн[а-яё]*(?: зон[а-яё]*)?"], ["Тактильная чувствительность", "Восприятие прикосновения к коже.", "тактильн[а-яё]*"], ["Проприоцепция", "Восприятие положения и движения частей тела, состояния мышц и суставов.", "проприоцеп[а-яё]*(?: чувствительност[а-яё]*)?"], ["Путь Говерса", "Tractus spinocerebellaris anterior — передний спинно-мозжечковый путь. Проводит бессознательную проприоцептивную чувствительность к мозжечку. Большинство волокон перекрещиваются дважды.", "путь Говерса|пути Говерса|tractus spinocerebellaris anterior"], ["Бессознательная чувствительность", "Сенсорная информация, которая обрабатывается без осознанного восприятия.", "бессознательн[а-яё]*"], ["Сознательная чувствительность", "Сенсорная информация, доступная осознанному восприятию.", "сознательн[а-яё]*"], ["Кожная чувствительность", "Восприятие раздражений кожи.", "кожн[а-яё]* чувствительност[а-яё]*"], ["Мозжечок", "Отдел головного мозга, участвующий в координации движений, равновесии и регуляции мышечного тонуса.", "мозжеч[а-яё]*"], ["Проекционные нейроны", "Нейроны, аксоны которых передают информацию в другие отделы нервной системы.", "проекционн[а-яё]* нейрон[а-яё]*"], ["Пирамидный путь", "Двигательный путь от коры головного мозга, участвующий в произвольных движениях.", "пирамидн[а-яё]*"], ["Экстрапирамидный путь", "Двигательный путь вне пирамидной системы, участвующий в регуляции позы, тонуса и автоматических движений.", "экстрапирамидн[а-яё]*"], ["Ретикулярная формация", "Сеть нейронов ствола мозга, участвующая в регуляции бодрствования, мышечного тонуса и движений.", "ретикулярн[а-яё]* формаци[а-яё]*|ретикулум[а-яё]*"], ["Старт-рефлекс", "Быстрая непроизвольная реакция на внезапный сильный раздражитель.", "старт[-‑– ]рефлекс[а-яё]*"], ["Дистальный", "Расположенный дальше от туловища или места начала конечности.", "дистальн[а-яё]*"]];
+const dlg=document.createElement('dialog');dlg.id='glossary';document.body.append(dlg);const close=button('Закрыть',()=>dlg.close());const content=document.createElement('div');dlg.append(close,content);function topicTerms(){
+ const keys=new Set(); const menuText=[];
+ function walk(items){for(const item of items||[]){for(const k of item.concepts||[])keys.add(k);menuText.push(item.ru||'',item.note||'',item.highlightLabel||'');walk(item.children);}}
+ walk(data?.menu);
+ const entries=keys.size?[...keys].map(k=>data.concepts[k]).filter(Boolean):Object.values(data?.concepts||{});
+ const source=[data?.title||'',...menuText,...entries.flatMap(e=>[e.ru,e.la,e.description,e.note].filter(Boolean))].join(' ');
+ const aliases=['ВНС|АНС','', '', '', '', '', '', '', '', '', '', 'гангли[а-яё]*|ganglion|(?:симпатическ[а-яё]*|спинномозгов[а-яё]*)\\s+уз[ел][а-яё]*', '', 'paravertebralis'];
+ const found=terms.map((t,i)=>i).filter(i=>new RegExp('(?<![а-яёa-z])(?:'+terms[i][2]+(aliases[i]?'|'+aliases[i]:'')+')(?![а-яёa-z])','iu').test(source));
+ if(found.includes(2)||found.includes(3)){if(!found.includes(0))found.unshift(0);}
+ if(found.includes(terms.findIndex(t=>t[0]==='Спинальный уровень'))){const j=terms.findIndex(t=>t[0]==='Spinalis');if(!found.includes(j))found.push(j);}
+ return found;
+}
+function glossary(index){
+ content.replaceChildren();const h=document.createElement('h2');h.textContent='Словарь терминов';content.append(h);
+ const relevant=topicTerms();const sorted=terms.map((_,i)=>i).sort((a,b)=>terms[a][0].localeCompare(terms[b][0],'ru'));
+ function section(title,ids){const heading=document.createElement('h3');heading.textContent=title;heading.style.cssText='border-bottom:1px solid #aabccc;padding-bottom:7px;margin-top:22px';content.append(heading);if(!ids.length){const p=document.createElement('p');p.textContent='Для этой темы отдельных терминов в словаре пока нет.';content.append(p);}for(const i of ids){const t=terms[i];const a=document.createElement('h4');a.textContent=t[0];a.style.marginBottom='4px';const p=document.createElement('p');linkText(p,t[1],i);content.append(a,p);}}
+ if(index!==undefined){section('Выбранный термин',[index]);}
+ section('Термины текущей темы',sorted.filter(i=>relevant.includes(i)&&i!==index));
+ const rest=sorted.filter(i=>!relevant.includes(i)&&i!==index);if(rest.length)section('Остальные термины',rest);
+ if(!dlg.open)dlg.showModal();dlg.scrollTop=0;
+}document.querySelector('.toolbar').append(button('Термины',()=>glossary()));
+function linkText(el, str, skip=-1){
+ const order=terms.map((_,i)=>i).filter(i=>i!==skip).reverse();
+ const rx=new RegExp('(?<![а-яёa-z])(?:'+order.map(i=>'('+terms[i][2]+')').join('|')+')(?![а-яёa-z])','giu');
+ const frag=document.createDocumentFragment();let last=0;
+ for(const m of str.matchAll(rx)){frag.append(str.slice(last,m.index));const i=order.find(i=>new RegExp('^(?:'+terms[i][2]+')$','iu').test(m[0]));if(i===undefined){frag.append(m[0]);}else{const a=document.createElement('a');a.href='#glossary';a.className='term-link';a.textContent=m[0];a.addEventListener('click',e=>{e.preventDefault();glossary(i);});frag.append(a);}last=m.index+m[0].length;}
+ frag.append(str.slice(last));el.replaceChildren(frag);
+}
+function linkTerms(){for(const id of ['latin','description','note','theory-text']){const el=byId(id);if(!el||el.querySelector('.term-link')||!el.textContent)continue;const str=el.textContent;linkText(el,str);}}
+const obs=new MutationObserver(refreshTermLinks);function refreshTermLinks(){obs.disconnect();try{linkTerms();}finally{for(const id of ['latin','description','note','theory-text']){const el=byId(id);if(el)obs.observe(el,{childList:true,characterData:true,subtree:true});}}}refreshTermLinks();
+</script><script>(()=>{const items=[["01", "Развитие нервной ткани"], ["02", "Строение нервной трубки"], ["03", "Строение нейрона"], ["04", "Классификация нейронов по количеству отростков"], ["05", "Классификация нейронов по форме тела"], ["06", "Нейроглия ЦНС"], ["07", "Нейроглия и нервная ткань"], ["08", "Нейроглия ПНС"], ["09", "Оси и плоскости"], ["10", "Миелиновые и безмиелиновые нервные волокна"], ["11", "Проведение нервного импульса по нервным волокнам"], ["12", "Рефлекторная дуга спинного мозга"], ["13", "Виды рефлекторных дуг"], ["14", "Уровни замыкания рефлекторных дуг"], ["15", "Формирование нервного гребня"], ["16", "Развитие спинного мозга"], ["17", "Функциональные зоны спинного мозга и спинномозговой нерв"], ["18", "Стадия трёх мозговых пузырей"], ["19", "Стадия пяти мозговых пузырей"], ["20", "Производные мозговых пузырей"], ["21", "Общий план строения головного мозга"], ["22", "Желудочковая система головного мозга"], ["23", "Черепно-мозговые нервы"], ["24", "Спинной мозг"], ["25", "Оболочки спинного мозга"], ["26", "Строение сегмента спинного мозга"], ["27", "Симпатические стволы"], ["28", "Функции спинного мозга. Дерматомы"], ["29", "Поперечный срез спинного мозга"], ["30", "Ядра серого вещества спинного мозга"], ["31", "Белое вещество спинного мозга. Проводящие пути"]];const current=28;const sel=document.getElementById('module-select');const label=document.getElementById('module-picker');if(!sel||!label)return;const q=new URLSearchParams(location.search).get('module');if(current===0&&q&&Number(q)>=1&&Number(q)<=26){sel.value=String(Number(q)-1);sel.dispatchEvent(new Event('change'));}const chosen=current||Number(sel.value)+1;sel.replaceChildren();for(const [n,t] of items){const o=document.createElement('option');o.value=n;o.textContent=n+' · '+t;sel.append(o);}sel.value=String(chosen);label.hidden=false;sel.addEventListener('change',e=>{e.stopImmediatePropagation();const n=Number(sel.value);if(current===0&&n<=26){sel.value=String(n-1);mount(catalog[n-1]);sel.value=String(n);history.replaceState(null,'','?module='+n);return;}location.href=(current?'../':'')+(n<=26?'atlas.html?module='+n:'approved/'+n+'.html');},true);})();</script><style>
+/* Natural-height answer panel; the document owns vertical scrolling. */
+main{height:auto!important;min-height:0!important;grid-template-rows:auto auto!important}
+.workspace{align-items:start;grid-template-rows:auto!important}
+.panel{height:auto!important;max-height:none!important;grid-template-rows:auto auto!important;align-self:start}
+.panel-content{height:auto!important;max-height:none!important;overflow:visible!important;overscroll-behavior:auto;scrollbar-gutter:auto}
+.viewport{height:clamp(340px,65vw,680px);align-self:start}
+.separator{align-self:stretch}
+@media(max-width:680px){.workspace,.workspace.collapsed{grid-template-rows:auto auto!important}.viewport{height:clamp(260px,85vw,540px)}}
+</style><script>(function(){if(window.parent===window)return;let last=0;function report(){const h=Math.ceil(document.documentElement.getBoundingClientRect().height);if(h>0&&h!==last){last=h;parent.postMessage({cnsPracticeHeight:h},'*')}}new ResizeObserver(report).observe(document.documentElement);window.addEventListener('load',report);window.addEventListener('resize',report);report()})();</script></body>
+</html>

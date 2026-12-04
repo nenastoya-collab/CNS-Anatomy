@@ -30,6 +30,167 @@
       "number": "05",
       "title": "Классификация нейронов по форме тела",
       "data": "illustrations/05_neuron_shapes/data.json"
+    },
+    {
+      "id": "06_glial_cells",
+      "number": "06",
+      "title": "Нейроглия ЦНС",
+      "data": "illustrations/06_glial_cells/data.json"
+    },
+    {
+      "id": "07_neural_tissue",
+      "number": "07",
+      "title": "Нейроглия и нервная ткань",
+      "data": "illustrations/07_neural_tissue/data.json"
+    },
+    {
+      "id": "08_neuroglia_pns",
+      "number": "08",
+      "title": "Нейроглия ПНС",
+      "data": "illustrations/08_neuroglia_pns/data.json"
+    },
+    {
+      "id": "09_anatomical_planes",
+      "number": "09",
+      "title": "Оси и плоскости",
+      "data": "illustrations/09_anatomical_planes/data.json"
+    },
+    {
+      "id": "10_nerve_fibers",
+      "number": "10",
+      "title": "Миелиновые и безмиелиновые нервные волокна",
+      "data": "illustrations/10_nerve_fibers/data.json"
+    },
+    {
+      "id": "11_conduction",
+      "number": "11",
+      "title": "Проведение нервного импульса по нервным волокнам",
+      "data": "illustrations/11_conduction/data.json"
+    },
+    {
+      "id": "12_reflex_arc",
+      "number": "12",
+      "title": "Рефлекторная дуга спинного мозга",
+      "data": "illustrations/12_reflex_arc/data.json"
+    },
+    {
+      "id": "13_reflex_types",
+      "number": "13",
+      "title": "Виды рефлекторных дуг",
+      "data": "illustrations/13_reflex_types/data.json"
+    },
+    {
+      "id": "14_reflex_levels",
+      "number": "14",
+      "title": "Уровни замыкания рефлекторных дуг",
+      "data": "illustrations/14_reflex_levels/data.json"
+    },
+    {
+      "id": "15_neural_crest",
+      "number": "15",
+      "title": "Формирование нервного гребня",
+      "data": "illustrations/15_neural_crest/data.json"
+    },
+    {
+      "id": "16_spinal_development",
+      "number": "16",
+      "title": "Развитие спинного мозга",
+      "data": "illustrations/16_spinal_development/data.json"
+    },
+    {
+      "id": "17_spinal_nerve",
+      "number": "17",
+      "title": "Функциональные зоны спинного мозга и спинномозговой нерв",
+      "data": "illustrations/17_spinal_nerve/data.json"
+    },
+    {
+      "id": "18_brain_vesicles",
+      "number": "18",
+      "title": "Стадия трёх мозговых пузырей",
+      "data": "illustrations/18_brain_vesicles/data.json"
+    },
+    {
+      "id": "19_five_vesicles",
+      "number": "19",
+      "title": "Стадия пяти мозговых пузырей",
+      "data": "illustrations/19_five_vesicles/data.json"
+    },
+    {
+      "id": "20_brain_derivatives",
+      "number": "20",
+      "title": "Производные мозговых пузырей",
+      "data": "illustrations/20_brain_derivatives/data.json"
+    },
+    {
+      "id": "21_brain_medial",
+      "number": "21",
+      "title": "Общий план строения головного мозга",
+      "data": "illustrations/21_brain_medial/data.json"
+    },
+    {
+      "id": "22_ventricles",
+      "number": "22",
+      "title": "Желудочковая система головного мозга",
+      "data": "illustrations/22_ventricles/data.json"
+    },
+    {
+      "id": "23_cranial_nerves_notes",
+      "number": "23",
+      "title": "Черепно-мозговые нервы",
+      "data": "illustrations/23_cranial_nerves_notes/data.json"
+    },
+    {
+      "id": "24_spinal_cord_final",
+      "number": "24",
+      "title": "Спинной мозг",
+      "data": "illustrations/24_spinal_cord_final/data.json"
+    },
+    {
+      "id": "25_spinal_meninges_focus",
+      "number": "25",
+      "title": "Оболочки спинного мозга",
+      "data": "illustrations/25_spinal_meninges_focus/data.json"
+    },
+    {
+      "id": "26_spinal_nerve",
+      "number": "26",
+      "title": "Строение сегмента спинного мозга",
+      "data": "illustrations/26_spinal_nerve/data.json"
+    },
+    {
+      "id": "27_sympathetic_trunk",
+      "number": "27",
+      "title": "Симпатические стволы",
+      "data": "illustrations/27_sympathetic_trunk/data.json",
+      "page": "approved/27.html"
+    },
+    {
+      "id": "28_dermatomes",
+      "number": "28",
+      "title": "Функции спинного мозга. Дерматомы",
+      "data": "illustrations/28_dermatomes/data.json",
+      "page": "approved/28.html"
+    },
+    {
+      "id": "29_gray_matter",
+      "number": "29",
+      "title": "Поперечный срез спинного мозга",
+      "data": "illustrations/29_gray_matter/data.json",
+      "page": "approved/29.html"
+    },
+    {
+      "id": "30_nuclei",
+      "number": "30",
+      "title": "Ядра серого вещества спинного мозга",
+      "data": "illustrations/30_nuclei/data.json",
+      "page": "approved/30.html"
+    },
+    {
+      "id": "31_tracts",
+      "number": "31",
+      "title": "Белое вещество спинного мозга. Проводящие пути",
+      "data": "illustrations/31_tracts/data.json",
+      "page": "approved/31.html"
     }
   ]
 }

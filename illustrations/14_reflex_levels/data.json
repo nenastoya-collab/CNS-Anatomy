@@ -1,0 +1,472 @@
+{
+  "formatVersion": 1,
+  "id": "14_reflex_levels",
+  "title": "Уровни замыкания рефлекторных дуг",
+  "image": {
+    "file": "image.webp",
+    "width": 1740,
+    "height": 1100,
+    "viewBox": [
+      0,
+      0,
+      1740,
+      1100
+    ],
+    "alt": "Условная схема уровней замыкания и нейронных связей"
+  },
+  "concepts": {
+    "cortical": {
+      "ru": "Кортикальный",
+      "la": "Cortex cerebri",
+      "description": "Высший уровень замыкания. Сознательный уровень: сложные осознаваемые и целенаправленные функции, обработка информации."
+    },
+    "diencephalic": {
+      "ru": "Диэнцефальный",
+      "la": "Diencephalon",
+      "description": "Промежуточный мозг."
+    },
+    "mesencephalic": {
+      "ru": "Мезэнцефальный",
+      "la": "Mesencephalon",
+      "description": "Средний мозг."
+    },
+    "tectal": {
+      "ru": "Тектальный",
+      "la": "Tectum mesencephali",
+      "description": "Крыша среднего мозга."
+    },
+    "bulbar": {
+      "ru": "Бульбарный",
+      "la": "Medulla oblongata",
+      "description": "Продолговатый мозг. Сетевидная (ретикулярная) формация: рыхло расположенные нейроны; доминирует над спинным мозгом."
+    },
+    "spinal": {
+      "ru": "Спинальный",
+      "la": "Medulla spinalis",
+      "description": "В спинном мозге; бесконтрольный уровень реагирования (реакция рефлекторная)."
+    },
+    "gray_matter": {
+      "ru": "Серое вещество",
+      "la": "Substantia grisea",
+      "description": ""
+    },
+    "central_canal": {
+      "ru": "Центральный канал",
+      "la": "Canalis centralis",
+      "description": ""
+    },
+    "reticular": {
+      "ru": "Сетевидная формация продолговатого мозга",
+      "la": "Formatio reticularis",
+      "description": "Рыхло расположенные нейроны; доминирует над спинным мозгом."
+    },
+    "interneuron": {
+      "ru": "Вставочные нейроны",
+      "la": "Neurona intermedia",
+      "description": "Кондукторы."
+    },
+    "motor_neuron": {
+      "ru": "Двигательный нейрон",
+      "la": "Neuron motorium",
+      "description": "Передаёт сигнал к эффектору."
+    },
+    "effector": {
+      "ru": "Эффектор — мышца",
+      "la": "Musculus",
+      "description": "Рабочий орган."
+    },
+    "sensory_neuron": {
+      "ru": "Чувствительный нейрон",
+      "la": "Neuron sensorium",
+      "description": "Проводит сигнал от рецептора через спинномозговой ганглий в задний рог."
+    },
+    "descending": {
+      "ru": "Нисходящий двигательный путь",
+      "la": "Via motoria descendens",
+      "description": "Передаёт управляющие сигналы от вышележащих отделов к спинному мозгу."
+    },
+    "ascending": {
+      "ru": "Восходящая чувствительная цепь",
+      "la": "Via sensoria ascendens",
+      "description": "Передаёт чувствительную информацию к вышележащим отделам ЦНС."
+    },
+    "ganglion": {
+      "ru": "Спинномозговой ганглий",
+      "la": "Ganglion spinale",
+      "description": "Тело чувствительного нейрона."
+    }
+  },
+  "areas": [
+    {
+      "id": "sensory_neuron",
+      "concept": "sensory_neuron",
+      "path": "M1325.0 780.0Q1270.0 780.0 1230.0 800.0Q1170.0 825.0 1070.0 820.0",
+      "priority": 25,
+      "line": true,
+      "hitStroke": 24,
+      "highlightColor": "#1764d8"
+    },
+    {
+      "id": "ganglion",
+      "concept": "ganglion",
+      "path": "M1210.0 800.0C1210.0 811.0456949966159 1218.954305003384 820.0 1230.0 820.0C1241.045694996616 820.0 1250.0 811.0456949966159 1250.0 800.0C1250.0 788.9543050033841 1241.045694996616 780.0 1230.0 780.0C1218.9543050033842 780.0 1210.0 788.9543050033841 1210.0 800.0Z",
+      "priority": 25,
+      "highlightColor": "#1764d8"
+    },
+    {
+      "id": "ascending",
+      "concept": "ascending",
+      "path": "M1070.0 820.0Q1030.0 760.0 990.0 700.0V570.0V470.0V390.0Q990.0 260.0 970.0 230.0",
+      "priority": 25,
+      "line": true,
+      "hitStroke": 24,
+      "highlightColor": "#1764d8"
+    },
+    {
+      "id": "interneuron",
+      "concept": "interneuron",
+      "path": "M970.0 230.0Q910.0 120.0 800.0 150.0Q710.0 170.0 730.0 245.0",
+      "priority": 25,
+      "line": true,
+      "hitStroke": 24,
+      "highlightColor": "#168344"
+    },
+    {
+      "id": "local",
+      "concept": "interneuron",
+      "path": "M1070.0 820.0Q1010.0 860.0 960.0 890.0Q900.0 900.0 830.0 930.0",
+      "priority": 25,
+      "line": true,
+      "hitStroke": 24,
+      "highlightColor": "#168344"
+    },
+    {
+      "id": "descending",
+      "concept": "descending",
+      "path": "M730.0 245.0Q780.0 290.0 885.0 340.0V470.0V570.0V700.0Q870.0 800.0 830.0 930.0",
+      "priority": 25,
+      "line": true,
+      "hitStroke": 24,
+      "highlightColor": "#d92335"
+    },
+    {
+      "id": "motor_neuron",
+      "concept": "motor_neuron",
+      "path": "M830.0 930.0Q730.0 950.0 650.0 930.0L545.0 925.0",
+      "priority": 25,
+      "line": true,
+      "hitStroke": 24,
+      "highlightColor": "#d92335"
+    },
+    {
+      "id": "effector",
+      "concept": "effector",
+      "path": "M445.0 930.0Q490.0 870.0 565.0 900.0Q520.0 970.0 445.0 930.0Z",
+      "priority": 25,
+      "highlightColor": "#d92335"
+    },
+    {
+      "id": "reticular",
+      "concept": "reticular",
+      "path": "M915.0 555.0H965.0V640.0H915.0V555.0Z",
+      "priority": 25,
+      "highlightColor": "#168344"
+    },
+    {
+      "id": "cortical",
+      "concept": "cortical",
+      "path": "M690.0 310.0C550.0 270.0 550.0 120.0 650.0 75.0C710.0 10.0 830.0 20.0 890.0 45.0C1010.0 10.0 1140.0 75.0 1165.0 170.0C1200.0 255.0 1130.0 340.0 1030.0 350.0V300.0C1110.0 260.0 1140.0 180.0 1070.0 120.0C970.0 55.0 780.0 45.0 680.0 95.0C590.0 135.0 590.0 240.0 670.0 285.0L690.0 310.0Z",
+      "priority": 5,
+      "highlightColor": "#b8860b"
+    },
+    {
+      "id": "diencephalic",
+      "concept": "diencephalic",
+      "path": "M810.0 350.0Q890.0 300.0 1030.0 350.0L1005.0 430.0H855.0L810.0 350.0Z",
+      "priority": 5,
+      "highlightColor": "#b8860b"
+    },
+    {
+      "id": "mesencephalic",
+      "concept": "mesencephalic",
+      "path": "M855.0 430.0H1005.0V520.0H855.0V430.0Z",
+      "priority": 5,
+      "highlightColor": "#b8860b"
+    },
+    {
+      "id": "tectal",
+      "concept": "tectal",
+      "path": "M970.0 430.0H1005.0V520.0H970.0V430.0Z",
+      "priority": 6,
+      "highlightColor": "#b8860b"
+    },
+    {
+      "id": "bulbar",
+      "concept": "bulbar",
+      "path": "M855.0 520.0H1005.0V650.0H855.0V520.0Z",
+      "priority": 5,
+      "highlightColor": "#b8860b"
+    },
+    {
+      "id": "spinal",
+      "concept": "spinal",
+      "path": "M760.0 775.0C630.0 790.0 625.0 945.0 745.0 985.0Q930.0 1040.0 1115.0 985.0C1235.0 945.0 1230.0 790.0 1100.0 775.0Q1010.0 755.0 930.0 780.0Q850.0 755.0 760.0 775.0Z",
+      "priority": 5,
+      "highlightColor": "#b8860b"
+    },
+    {
+      "id": "receptor_end",
+      "concept": "sensory_neuron",
+      "path": "M1325.0 780.0H1430.0M1430.0 750.0V810.0M1430.0 750.0H1460.0M1430.0 780.0H1460.0M1430.0 810.0H1460.0",
+      "priority": 25,
+      "line": true,
+      "hitStroke": 24,
+      "highlightColor": "#1764d8"
+    }
+  ],
+  "menu": [
+    {
+      "ru": "Кортикальный",
+      "concepts": [
+        "cortical"
+      ],
+      "highlightLabel": "Cortex cerebri — Высший уровень замыкания. Сознательный уровень: сложные осознаваемые и целенаправленные функции, обработка информации."
+    },
+    {
+      "ru": "Диэнцефальный",
+      "concepts": [
+        "diencephalic"
+      ],
+      "highlightLabel": "Diencephalon — Промежуточный мозг."
+    },
+    {
+      "ru": "Мезэнцефальный",
+      "concepts": [
+        "mesencephalic"
+      ],
+      "highlightLabel": "Mesencephalon — Средний мозг."
+    },
+    {
+      "ru": "Тектальный",
+      "concepts": [
+        "tectal"
+      ],
+      "highlightLabel": "Tectum mesencephali — Крыша среднего мозга."
+    },
+    {
+      "ru": "Бульбарный",
+      "concepts": [
+        "bulbar"
+      ],
+      "highlightLabel": "Medulla oblongata — Продолговатый мозг. Сетевидная (ретикулярная) формация: рыхло расположенные нейроны; доминирует над спинным мозгом."
+    },
+    {
+      "ru": "Спинальный",
+      "concepts": [
+        "spinal"
+      ],
+      "highlightLabel": "Medulla spinalis — В спинном мозге; бесконтрольный уровень реагирования (реакция рефлекторная)."
+    }
+  ],
+  "annotations": [
+    {
+      "id": "cortical_0",
+      "target": "cortical",
+      "x": 43,
+      "y": 110,
+      "text": "1",
+      "answer": false,
+      "fontSize": 26,
+      "numbered": true,
+      "anchor": "middle"
+    },
+    {
+      "id": "cortical_1",
+      "target": "cortical",
+      "x": 82,
+      "y": 110,
+      "text": "Кортикальный",
+      "answer": true,
+      "fontSize": 30,
+      "anchor": "start"
+    },
+    {
+      "id": "diencephalic_2",
+      "target": "diencephalic",
+      "x": 43,
+      "y": 350,
+      "text": "2",
+      "answer": false,
+      "fontSize": 26,
+      "numbered": true,
+      "anchor": "middle"
+    },
+    {
+      "id": "diencephalic_3",
+      "target": "diencephalic",
+      "x": 82,
+      "y": 350,
+      "text": "Диэнцефальный",
+      "answer": true,
+      "fontSize": 30,
+      "anchor": "start"
+    },
+    {
+      "id": "mesencephalic_4",
+      "target": "mesencephalic",
+      "x": 43,
+      "y": 445,
+      "text": "3",
+      "answer": false,
+      "fontSize": 26,
+      "numbered": true,
+      "anchor": "middle"
+    },
+    {
+      "id": "mesencephalic_5",
+      "target": "mesencephalic",
+      "x": 82,
+      "y": 445,
+      "text": "Мезэнцефальный",
+      "answer": true,
+      "fontSize": 30,
+      "anchor": "start"
+    },
+    {
+      "id": "tectal_6",
+      "target": "tectal",
+      "x": 43,
+      "y": 505,
+      "text": "4",
+      "answer": false,
+      "fontSize": 26,
+      "numbered": true,
+      "anchor": "middle"
+    },
+    {
+      "id": "tectal_7",
+      "target": "tectal",
+      "x": 82,
+      "y": 505,
+      "text": "Тектальный",
+      "answer": true,
+      "fontSize": 30,
+      "anchor": "start"
+    },
+    {
+      "id": "bulbar_8",
+      "target": "bulbar",
+      "x": 43,
+      "y": 600,
+      "text": "5",
+      "answer": false,
+      "fontSize": 26,
+      "numbered": true,
+      "anchor": "middle"
+    },
+    {
+      "id": "bulbar_9",
+      "target": "bulbar",
+      "x": 82,
+      "y": 600,
+      "text": "Бульбарный",
+      "answer": true,
+      "fontSize": 30,
+      "anchor": "start"
+    },
+    {
+      "id": "spinal_10",
+      "target": "spinal",
+      "x": 43,
+      "y": 850,
+      "text": "6",
+      "answer": false,
+      "fontSize": 26,
+      "numbered": true,
+      "anchor": "middle"
+    },
+    {
+      "id": "spinal_11",
+      "target": "spinal",
+      "x": 82,
+      "y": 850,
+      "text": "Спинальный",
+      "answer": true,
+      "fontSize": 30,
+      "anchor": "start"
+    },
+    {
+      "id": "reticular_12",
+      "target": "reticular",
+      "x": 1195,
+      "y": 595,
+      "text": "Сетевидная формация",
+      "answer": true,
+      "fontSize": 28,
+      "anchor": "start"
+    },
+    {
+      "id": "reticular_13",
+      "target": "reticular",
+      "x": 1195,
+      "y": 625,
+      "text": "продолговатого мозга",
+      "answer": true,
+      "fontSize": 28,
+      "anchor": "start"
+    },
+    {
+      "id": "effector_14",
+      "target": "effector",
+      "x": 510,
+      "y": 990,
+      "text": "Эффектор — мышца",
+      "answer": true,
+      "fontSize": 28
+    }
+  ],
+  "questions": [
+    {
+      "id": "cortical",
+      "prompt": "Найдите уровень: кортикальный",
+      "accept": [
+        "cortical"
+      ]
+    },
+    {
+      "id": "diencephalic",
+      "prompt": "Найдите уровень: диэнцефальный",
+      "accept": [
+        "diencephalic"
+      ]
+    },
+    {
+      "id": "mesencephalic",
+      "prompt": "Найдите уровень: мезэнцефальный",
+      "accept": [
+        "mesencephalic"
+      ]
+    },
+    {
+      "id": "tectal",
+      "prompt": "Найдите уровень: тектальный",
+      "accept": [
+        "tectal"
+      ]
+    },
+    {
+      "id": "bulbar",
+      "prompt": "Найдите уровень: бульбарный",
+      "accept": [
+        "bulbar"
+      ]
+    },
+    {
+      "id": "spinal",
+      "prompt": "Найдите уровень: спинальный",
+      "accept": [
+        "spinal"
+      ]
+    }
+  ]
+}

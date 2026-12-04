@@ -18,57 +18,57 @@
     "neural_plate": {
       "ru": "Нервная пластинка",
       "la": "Lamina neuralis",
-      "description": "Утолщённый участок эктодермы, из которого формируется нервная трубка."
+      "description": ""
     },
     "surface_ectoderm": {
       "ru": "Кожная эктодерма",
       "la": "Ectoderma superficiale",
-      "description": "Поверхностная эктодерма, расположенная по сторонам нервного зачатка."
+      "description": ""
     },
     "neural_fold": {
       "ru": "Нервный валик",
       "la": "Plica neuralis",
-      "description": "Приподнятый край нервной пластинки. Валики сближаются при замыкании нервной трубки."
+      "description": ""
     },
     "neural_groove": {
       "ru": "Нервный желобок",
       "la": "Sulcus neuralis",
-      "description": "Углубление между нервными валиками."
+      "description": ""
     },
     "neural_tube": {
       "ru": "Нервная трубка",
       "la": "Tubus neuralis",
-      "description": "Зачаток головного и спинного мозга."
+      "description": ""
     },
     "neural_lumen": {
       "ru": "Просвет нервной трубки",
       "la": "Lumen tubi neuralis",
-      "description": "Из просвета формируются желудочки головного мозга и центральный канал спинного мозга."
+      "description": ""
     },
     "notochord": {
       "ru": "Хорда",
       "la": "Chorda dorsalis",
-      "description": "Осевой эмбриональный зачаток, расположенный вентральнее нервной трубки."
+      "description": ""
     },
     "endoderm": {
       "ru": "Энтодерма",
       "la": "Endoderma",
-      "description": "Внутренний зародышевый листок; нижний клеточный слой на схеме."
+      "description": ""
     },
     "stage_1": {
       "ru": "Стадия нервной пластинки",
       "la": "",
-      "description": "Нервная пластинка формируется из эктодермы."
+      "description": ""
     },
     "stage_2": {
       "ru": "Стадия нервного желобка",
       "la": "",
-      "description": "Нервные валики ограничивают нервный желобок."
+      "description": ""
     },
     "stage_3": {
       "ru": "Стадия нервной трубки",
       "la": "",
-      "description": "Нервная трубка замкнута; внутри находится просвет."
+      "description": ""
     }
   },
   "areas": [

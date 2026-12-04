@@ -1,0 +1,305 @@
+{
+  "formatVersion": 1,
+  "id": "13_reflex_types",
+  "title": "Виды рефлекторных дуг",
+  "image": {
+    "file": "image.webp",
+    "width": 1330,
+    "height": 1183,
+    "viewBox": [
+      0,
+      0,
+      1295,
+      1152
+    ],
+    "alt": "Четыре схемы рефлекторных дуг"
+  },
+  "concepts": {
+    "sensory_neuron": {
+      "ru": "Чувствительный нейрон",
+      "la": "",
+      "description": ""
+    },
+    "motor_neuron": {
+      "ru": "Двигательный нейрон",
+      "la": "",
+      "description": ""
+    },
+    "interneuron": {
+      "ru": "Вставочный нейрон (кондуктор)",
+      "la": "",
+      "description": "Участвует в анализе, синтезе и передаче нервных сигналов."
+    },
+    "receptor": {
+      "ru": "Рецептор",
+      "la": "",
+      "description": ""
+    },
+    "effector": {
+      "ru": "Эффектор",
+      "la": "",
+      "description": "Мышца или железа."
+    },
+    "spinal_ganglion": {
+      "ru": "Спинномозговой ганглий",
+      "la": "Ganglion spinale",
+      "description": ""
+    },
+    "central_canal": {
+      "ru": "Центральный канал",
+      "la": "Canalis centralis",
+      "description": ""
+    },
+    "simple": {
+      "ru": "Простая соматическая дуга",
+      "la": "",
+      "description": "Сверху слева. Два нейрона: чувствительный и двигательный; один синапс. Пример — коленный рефлекс. Эффектор — скелетная мышца."
+    },
+    "complex": {
+      "ru": "Сложная соматическая дуга",
+      "la": "",
+      "description": "Сверху справа. Один чувствительный, один или много вставочных, один или несколько двигательных нейронов. Эффектор — скелетная мышца."
+    },
+    "autonomic_wall": {
+      "ru": "Вегетативная дуга: узел в стенке органа",
+      "la": "",
+      "description": "Снизу слева. После центрального звена сигнал идёт к периферическому нейрону в стенке органа."
+    },
+    "autonomic_outside": {
+      "ru": "Вегетативная дуга: узел вне органа",
+      "la": "",
+      "description": "Снизу справа. После центрального звена сигнал идёт к периферическому нейрону в узле вне органа, затем к эффектору."
+    }
+  },
+  "areas": [
+    {
+      "id": "a1",
+      "concept": "sensory_neuron",
+      "path": "M320 247 C330 155 370 110 417 96 C470 85 535 112 568 155 Q600 205 578 274",
+      "priority": 20,
+      "line": true,
+      "hitStroke": 18
+    },
+    {
+      "id": "a2",
+      "concept": "sensory_neuron",
+      "path": "M951 246 C935 156 892 114 846 110 C795 102 746 122 718 157",
+      "priority": 20,
+      "line": true,
+      "hitStroke": 18
+    },
+    {
+      "id": "a3",
+      "concept": "sensory_neuron",
+      "path": "M307 800 C314 700 340 635 389 617 C450 602 512 632 548 674",
+      "priority": 20,
+      "line": true,
+      "hitStroke": 18
+    },
+    {
+      "id": "a4",
+      "concept": "sensory_neuron",
+      "path": "M930 795 C910 700 865 641 809 631 C760 624 714 646 690 674",
+      "priority": 20,
+      "line": true,
+      "hitStroke": 18
+    },
+    {
+      "id": "a5",
+      "concept": "motor_neuron",
+      "path": "M567 310 C530 380 465 425 404 445",
+      "priority": 20,
+      "line": true,
+      "hitStroke": 18
+    },
+    {
+      "id": "a6",
+      "concept": "motor_neuron",
+      "path": "M716 310 C750 389 818 439 883 465",
+      "priority": 20,
+      "line": true,
+      "hitStroke": 18
+    },
+    {
+      "id": "a7",
+      "concept": "motor_neuron",
+      "path": "M562 748 C554 840 445 930 336 946",
+      "priority": 20,
+      "line": true,
+      "hitStroke": 18
+    },
+    {
+      "id": "a8",
+      "concept": "motor_neuron",
+      "path": "M678 748 C688 835 720 891 759 921 C800 962 838 983 870 990",
+      "priority": 20,
+      "line": true,
+      "hitStroke": 18
+    },
+    {
+      "id": "a9",
+      "concept": "interneuron",
+      "path": "M703 171 a14 14 0 1 0 28 0 a14 14 0 1 0 -28 0",
+      "priority": 30
+    },
+    {
+      "id": "a10",
+      "concept": "interneuron",
+      "path": "M688 205 a14 14 0 1 0 28 0 a14 14 0 1 0 -28 0",
+      "priority": 30
+    },
+    {
+      "id": "a11",
+      "concept": "interneuron",
+      "path": "M534 685 a14 14 0 1 0 28 0 a14 14 0 1 0 -28 0",
+      "priority": 30
+    },
+    {
+      "id": "a12",
+      "concept": "interneuron",
+      "path": "M676 685 a14 14 0 1 0 28 0 a14 14 0 1 0 -28 0",
+      "priority": 30
+    },
+    {
+      "id": "a13",
+      "concept": "receptor",
+      "path": "M320 246 L320 294",
+      "priority": 20,
+      "line": true,
+      "hitStroke": 18
+    },
+    {
+      "id": "a14",
+      "concept": "receptor",
+      "path": "M954 244 L954 292",
+      "priority": 20,
+      "line": true,
+      "hitStroke": 18
+    },
+    {
+      "id": "a15",
+      "concept": "receptor",
+      "path": "M306 801 L306 849",
+      "priority": 20,
+      "line": true,
+      "hitStroke": 18
+    },
+    {
+      "id": "a16",
+      "concept": "receptor",
+      "path": "M936 796 L936 844",
+      "priority": 20,
+      "line": true,
+      "hitStroke": 18
+    },
+    {
+      "id": "a17",
+      "concept": "effector",
+      "path": "M285 320 Q430 340 440 512 Q300 460 285 320Z",
+      "priority": 30
+    },
+    {
+      "id": "a18",
+      "concept": "effector",
+      "path": "M1002 315 Q860 340 841 520 Q990 470 1002 315Z",
+      "priority": 30
+    },
+    {
+      "id": "a19",
+      "concept": "effector",
+      "path": "M288 900 A87 87 0 1 0 288 1074 A87 87 0 1 0 288 900Z",
+      "priority": 30
+    },
+    {
+      "id": "a20",
+      "concept": "effector",
+      "path": "M984 903 A87 87 0 1 0 984 1077 A87 87 0 1 0 984 903Z",
+      "priority": 30
+    },
+    {
+      "id": "group0",
+      "concept": "simple",
+      "path": "M310 296 L305 246 C315 145 355 106 380 96 L380 50 Q417 5 454 50 L454 94 Q510 102 548 130 L640 112 L640 385 Q590 400 555 368 Q505 420 432 448 L445 515 Q300 478 280 315 L310 315 Z",
+      "priority": 0
+    },
+    {
+      "id": "group1",
+      "concept": "complex",
+      "path": "M650 112 Q700 112 730 132 Q770 110 810 109 L810 65 Q846 20 884 65 L884 112 Q940 145 960 246 L970 295 L955 315 L1005 310 Q1000 455 840 525 L850 460 Q765 420 730 370 Q680 400 650 385 Z",
+      "priority": 0
+    },
+    {
+      "id": "group2",
+      "concept": "autonomic_wall",
+      "path": "M296 855 L294 800 Q310 650 350 625 L350 575 Q390 535 428 575 L428 616 Q480 618 520 646 Q570 620 617 625 L617 897 Q570 920 525 890 Q450 945 365 955 Q395 1050 305 1075 Q210 1090 200 990 Q195 900 295 897 Z",
+      "priority": 0
+    },
+    {
+      "id": "group3",
+      "concept": "autonomic_outside",
+      "path": "M625 625 Q680 620 716 650 Q745 635 773 630 L773 590 Q810 550 846 590 L846 634 Q920 690 947 795 L955 850 L940 900 Q1070 880 1075 990 Q1070 1090 975 1080 Q890 1070 895 1000 Q805 975 748 947 Q705 900 680 885 Q650 905 625 897 Z",
+      "priority": 0
+    }
+  ],
+  "annotations": [],
+  "menu": [
+    {
+      "ru": "Простая соматическая дуга",
+      "concepts": [
+        "simple"
+      ],
+      "highlightLabel": "Сверху слева. Два нейрона: чувствительный и двигательный; один синапс. Пример — коленный рефлекс. Эффектор — скелетная мышца."
+    },
+    {
+      "ru": "Сложная соматическая дуга",
+      "concepts": [
+        "complex"
+      ],
+      "highlightLabel": "Сверху справа. Один чувствительный, один или много вставочных, один или несколько двигательных нейронов. Эффектор — скелетная мышца."
+    },
+    {
+      "ru": "Вегетативная дуга: узел в стенке органа",
+      "concepts": [
+        "autonomic_wall"
+      ],
+      "highlightLabel": "Снизу слева. После центрального звена сигнал идёт к периферическому нейрону в стенке органа."
+    },
+    {
+      "ru": "Вегетативная дуга: узел вне органа",
+      "concepts": [
+        "autonomic_outside"
+      ],
+      "highlightLabel": "Снизу справа. После центрального звена сигнал идёт к периферическому нейрону в узле вне органа, затем к эффектору."
+    }
+  ],
+  "questions": [
+    {
+      "id": "simple",
+      "prompt": "Найдите: Простая соматическая дуга",
+      "accept": [
+        "simple"
+      ]
+    },
+    {
+      "id": "complex",
+      "prompt": "Найдите: Сложная соматическая дуга",
+      "accept": [
+        "complex"
+      ]
+    },
+    {
+      "id": "autonomic_wall",
+      "prompt": "Найдите: Вегетативная дуга: узел в стенке органа",
+      "accept": [
+        "autonomic_wall"
+      ]
+    },
+    {
+      "id": "autonomic_outside",
+      "prompt": "Найдите: Вегетативная дуга: узел вне органа",
+      "accept": [
+        "autonomic_outside"
+      ]
+    }
+  ]
+}

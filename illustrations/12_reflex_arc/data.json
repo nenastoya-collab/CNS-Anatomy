@@ -1,0 +1,345 @@
+{
+  "formatVersion": 1,
+  "id": "12_reflex_arc",
+  "title": "Рефлекторная дуга спинного мозга",
+  "image": {
+    "file": "image.webp",
+    "width": 1550,
+    "height": 1014,
+    "viewBox": [
+      0,
+      0,
+      1516,
+      992
+    ],
+    "alt": "Рефлекторная дуга спинного мозга"
+  },
+  "concepts": {
+    "white_matter": {
+      "ru": "Белое вещество",
+      "la": "Substantia alba",
+      "description": ""
+    },
+    "gray_matter": {
+      "ru": "Серое вещество",
+      "la": "Substantia grisea",
+      "description": ""
+    },
+    "posterior_root": {
+      "ru": "Задний корешок",
+      "la": "Radix posterior",
+      "description": ""
+    },
+    "spinal_ganglion": {
+      "ru": "Спинномозговой ганглий",
+      "la": "Ganglion spinale",
+      "description": ""
+    },
+    "anterior_root": {
+      "ru": "Передний корешок",
+      "la": "Radix anterior",
+      "description": ""
+    },
+    "interneuron": {
+      "ru": "Вставочный нейрон (кондуктор)",
+      "la": "",
+      "description": "Участвует в анализе, синтезе и передаче нервных сигналов."
+    },
+    "sensory_neuron": {
+      "ru": "Чувствительный нейрон",
+      "la": "",
+      "description": ""
+    },
+    "motor_neuron": {
+      "ru": "Двигательный нейрон",
+      "la": "",
+      "description": ""
+    },
+    "receptor": {
+      "ru": "Рецептор",
+      "la": "",
+      "description": ""
+    },
+    "effector": {
+      "ru": "Эффектор",
+      "la": "",
+      "description": "Мышца или железа."
+    },
+    "central_canal": {
+      "ru": "Центральный канал",
+      "la": "Canalis centralis",
+      "description": ""
+    }
+  },
+  "areas": [
+    {
+      "id": "white_matter-0",
+      "concept": "white_matter",
+      "path": "M135 350 Q160 315 240 325 Q345 210 430 280 Q480 215 580 275 L660 315 Q730 310 735 440 L730 620 Q700 730 570 744 L455 760 Q432 730 432 630 Q425 570 405 650 L390 750 Q270 770 170 705 L145 650 Q110 560 135 350Z M205 350 Q240 330 320 410 Q420 490 500 415 Q590 320 655 342 Q710 350 665 430 Q635 465 590 495 Q680 520 665 670 Q640 720 510 690 Q480 660 480 580 Q435 530 390 565 Q365 600 385 670 Q340 700 270 680 Q200 730 195 650 Q225 590 210 560 Q200 530 280 520 Q300 490 240 455 Q170 390 205 350Z",
+      "priority": 1
+    },
+    {
+      "id": "gray_matter-1",
+      "concept": "gray_matter",
+      "path": "M205 350 Q240 330 320 410 Q420 490 500 415 Q590 320 655 342 Q710 350 665 430 Q635 465 590 495 Q680 520 665 670 Q640 720 510 690 Q480 660 480 580 Q435 530 390 565 Q365 600 385 670 Q340 700 270 680 Q200 730 195 650 Q225 590 210 560 Q200 530 280 520 Q300 490 240 455 Q170 390 205 350Z",
+      "priority": 3
+    },
+    {
+      "id": "posterior_root-2",
+      "concept": "posterior_root",
+      "path": "M680 320 Q770 285 825 310 L850 330 L825 360 Q760 335 700 365Z",
+      "priority": 5
+    },
+    {
+      "id": "spinal_ganglion-3",
+      "concept": "spinal_ganglion",
+      "path": "M825 310 Q920 292 965 390 Q980 435 1030 455 L1000 480 Q950 460 900 440 Q850 425 825 360Z",
+      "priority": 6
+    },
+    {
+      "id": "anterior_root-4",
+      "concept": "anterior_root",
+      "path": "M675 660 Q820 680 940 575 Q1010 510 1080 500 L1120 535 Q1030 540 980 610 Q850 750 675 725Z",
+      "priority": 5
+    },
+    {
+      "id": "interneuron-5",
+      "concept": "interneuron",
+      "path": "M520 405 Q550 380 590 400 L620 440 L580 480 L610 535 L570 555 L530 525 L505 470Z",
+      "priority": 12
+    },
+    {
+      "id": "sensory_neuron-6",
+      "concept": "sensory_neuron",
+      "path": "M1375 322 L1350 369 L1315 409 L1265 444 L1200 470 L1130 485 L1060 485 L1000 464 L940 425 L880 384 L825 342 L785 325 L745 325 L690 345 L640 367",
+      "priority": 20,
+      "line": true,
+      "hitStroke": 18
+    },
+    {
+      "id": "sensory_neuron-7",
+      "concept": "sensory_neuron",
+      "path": "M881 350 A23 23 0 1 0 927 350 A23 23 0 1 0 881 350Z",
+      "priority": 25
+    },
+    {
+      "id": "motor_neuron-8",
+      "concept": "motor_neuron",
+      "path": "M603 643 L644 670 L695 686 L760 686 L820 675 L880 650 L940 605 L1000 550 L1050 520 L1110 512 L1180 522 L1245 540 L1295 570 L1330 620 L1355 690 L1375 770",
+      "priority": 20,
+      "line": true,
+      "hitStroke": 18
+    },
+    {
+      "id": "motor_neuron-9",
+      "concept": "motor_neuron",
+      "path": "M575 623 A25 25 0 1 0 625 623 A25 25 0 1 0 575 623Z",
+      "priority": 25
+    },
+    {
+      "id": "receptor-10",
+      "concept": "receptor",
+      "path": "M1300 190 Q1320 230 1350 260 L1375 322 L1390 270 Q1410 240 1450 220 M1350 260 L1320 245 M1390 270 L1420 260",
+      "priority": 30,
+      "line": true,
+      "hitStroke": 18
+    },
+    {
+      "id": "effector-11",
+      "concept": "effector",
+      "path": "M1245 802 Q1280 780 1430 760 Q1480 750 1470 795 Q1500 830 1470 860 L1290 897 Q1250 900 1250 860Z",
+      "priority": 10
+    },
+    {
+      "id": "central_canal-12",
+      "concept": "central_canal",
+      "path": "M420 500 A16 14 0 1 0 452 500 A16 14 0 1 0 420 500Z",
+      "priority": 30
+    }
+  ],
+  "menu": [],
+  "questions": [
+    {
+      "id": "white_matter",
+      "prompt": "Найдите: Белое вещество",
+      "accept": [
+        "white_matter"
+      ]
+    },
+    {
+      "id": "gray_matter",
+      "prompt": "Найдите: Серое вещество",
+      "accept": [
+        "gray_matter"
+      ]
+    },
+    {
+      "id": "posterior_root",
+      "prompt": "Найдите: Задний корешок",
+      "accept": [
+        "posterior_root"
+      ]
+    },
+    {
+      "id": "spinal_ganglion",
+      "prompt": "Найдите: Спинномозговой ганглий",
+      "accept": [
+        "spinal_ganglion"
+      ]
+    },
+    {
+      "id": "anterior_root",
+      "prompt": "Найдите: Передний корешок",
+      "accept": [
+        "anterior_root"
+      ]
+    },
+    {
+      "id": "interneuron",
+      "prompt": "Найдите: Вставочный нейрон (кондуктор)",
+      "accept": [
+        "interneuron"
+      ]
+    },
+    {
+      "id": "sensory_neuron",
+      "prompt": "Найдите: Чувствительный нейрон",
+      "accept": [
+        "sensory_neuron"
+      ]
+    },
+    {
+      "id": "motor_neuron",
+      "prompt": "Найдите: Двигательный нейрон",
+      "accept": [
+        "motor_neuron"
+      ]
+    },
+    {
+      "id": "receptor",
+      "prompt": "Найдите: Рецептор",
+      "accept": [
+        "receptor"
+      ]
+    },
+    {
+      "id": "effector",
+      "prompt": "Найдите: Эффектор",
+      "accept": [
+        "effector"
+      ]
+    }
+  ],
+  "annotations": [
+    {
+      "id": "n1",
+      "target": "white_matter-0",
+      "x": 345,
+      "y": 290,
+      "text": "1",
+      "answer": false,
+      "fontSize": 36,
+      "numbered": true
+    },
+    {
+      "id": "n2",
+      "target": "gray_matter-1",
+      "x": 300,
+      "y": 485,
+      "text": "2",
+      "answer": false,
+      "fontSize": 36,
+      "numbered": true
+    },
+    {
+      "id": "n3",
+      "target": "posterior_root-2",
+      "x": 775,
+      "y": 352,
+      "text": "3",
+      "answer": false,
+      "fontSize": 36,
+      "numbered": true
+    },
+    {
+      "id": "n4",
+      "target": "spinal_ganglion-3",
+      "x": 928,
+      "y": 370,
+      "text": "4",
+      "answer": false,
+      "fontSize": 36,
+      "numbered": true
+    },
+    {
+      "id": "n5",
+      "target": "anterior_root-4",
+      "x": 890,
+      "y": 690,
+      "text": "5",
+      "answer": false,
+      "fontSize": 36,
+      "numbered": true
+    },
+    {
+      "id": "n6",
+      "target": "interneuron-5",
+      "x": 565,
+      "y": 445,
+      "text": "6",
+      "answer": false,
+      "fontSize": 36,
+      "numbered": true
+    },
+    {
+      "id": "n7",
+      "target": "sensory_neuron-6",
+      "x": 1220,
+      "y": 454,
+      "text": "7",
+      "answer": false,
+      "fontSize": 36,
+      "numbered": true
+    },
+    {
+      "id": "n8",
+      "target": "motor_neuron-8",
+      "x": 1300,
+      "y": 581,
+      "text": "8",
+      "answer": false,
+      "fontSize": 36,
+      "numbered": true
+    },
+    {
+      "id": "n9",
+      "target": "receptor-10",
+      "x": 1390,
+      "y": 253,
+      "text": "9",
+      "answer": false,
+      "fontSize": 36,
+      "numbered": true
+    },
+    {
+      "id": "n10",
+      "target": "effector-11",
+      "x": 1380,
+      "y": 835,
+      "text": "10",
+      "answer": false,
+      "fontSize": 36,
+      "numbered": true
+    },
+    {
+      "id": "n11",
+      "target": "central_canal-12",
+      "x": 436,
+      "y": 500,
+      "text": "11",
+      "answer": false,
+      "fontSize": 36,
+      "numbered": true
+    }
+  ]
+}

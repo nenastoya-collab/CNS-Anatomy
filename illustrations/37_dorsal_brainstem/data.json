@@ -4,790 +4,589 @@
   "title": "Дорсальная поверхность ствола мозга. Ромбовидная ямка",
   "image": {
     "file": "image.webp",
-    "width": 813,
-    "height": 1933,
+    "width": 994,
+    "height": 697,
     "viewBox": [
       0,
       0,
-      813,
-      1933
+      994,
+      697
     ],
-    "alt": "Одна половина дорсальной поверхности ствола мозга с ромбовидной ямкой и мозжечковыми ножками"
+    "alt": "Подписанная анатомическая схема ромбовидной ямки и дорсальной поверхности ствола мозга"
   },
   "concepts": {
-    "sup_colliculus": {
-      "ru": "Верхний холмик",
-      "la": "Colliculus superior",
-      "description": "Парное возвышение пластинки четверохолмия на дорсальной поверхности среднего мозга. Верхние холмики относятся к зрительным ориентировочным рефлекторным реакциям.",
-      "association": "Colliculus — холмик; superior — верхний. Верхние холмики расположены выше нижних.",
-      "menuColor": "#365d7d"
-    },
-    "inf_colliculus": {
-      "ru": "Нижний холмик",
-      "la": "Colliculus inferior",
-      "description": "Парное возвышение пластинки четверохолмия ниже верхних холмиков. Нижние холмики связаны со слуховыми путями.",
-      "association": "Inferior — нижний. Нижние холмики лежат каудальнее верхних.",
-      "menuColor": "#365d7d"
-    },
-    "brachium_sup": {
-      "ru": "Ручка верхнего холмика",
-      "la": "Brachium colliculi superioris",
-      "description": "Проводящее образование, соединяющее область верхнего холмика с латеральными отделами промежуточного мозга.",
-      "association": "Brachium — ручка, отросток; superioris — верхнего.",
-      "menuColor": "#365d7d"
-    },
-    "brachium_inf": {
-      "ru": "Ручка нижнего холмика",
-      "la": "Brachium colliculi inferioris",
-      "description": "Проводящее образование, связывающее нижний холмик с медиальным коленчатым телом.",
-      "association": "Inferioris — нижнего. Ручка продолжается от нижнего холмика латерально.",
-      "menuColor": "#365d7d"
-    },
-    "trochlear": {
-      "ru": "Блоковый нерв (IV пара)",
-      "la": "Nervus trochlearis",
-      "description": "Блоковый нерв выходит на дорсальной поверхности среднего мозга, ниже нижних холмиков, и направляется вперёд вокруг ствола.",
-      "association": "Trochlea — блок. IV пара — единственный черепной нерв, выходящий с дорсальной поверхности ствола мозга.",
-      "menuColor": "#365d7d"
-    },
-    "sup_velum": {
-      "ru": "Верхний мозговой парус",
-      "la": "Velum medullare superius",
-      "description": "Тонкая пластинка между верхними мозжечковыми ножками; участвует в образовании верхней части крыши четвёртого желудочка.",
-      "association": "Velum — парус; medullare — мозговой; superius — верхний.",
-      "menuColor": "#365d7d"
-    },
-    "sup_peduncle": {
-      "ru": "Верхняя мозжечковая ножка",
-      "la": "Pedunculus cerebellaris superior",
-      "description": "Парная структура, соединяющая мозжечок со средним мозгом. На дорсальном виде ограничивает верхнюю часть ромбовидной ямки.",
-      "association": "Pedunculus — ножка; superior — верхняя.",
-      "menuColor": "#365d7d"
-    },
-    "rhomboid": {
-      "ru": "Ромбовидная ямка",
-      "la": "Fossa rhomboidea",
-      "description": "Дно четвёртого желудочка. Верхняя часть образована дорсальной поверхностью моста, нижняя — дорсальной поверхностью открытой части продолговатого мозга.",
-      "association": "Fossa — ямка; rhomboidea — ромбовидная. По форме напоминает вытянутый ромб.",
-      "menuColor": "#365d7d"
-    },
-    "medial_eminence": {
-      "ru": "Медиальное возвышение",
-      "la": "Eminentia medialis",
-      "description": "Продольное возвышение на дне ромбовидной ямки, расположенное по обе стороны от срединной борозды.",
-      "association": "Medialis — ближе к средней линии; eminentia — возвышение.",
-      "menuColor": "#365d7d"
-    },
-    "facial_colliculus": {
-      "ru": "Лицевой бугорок",
-      "la": "Colliculus facialis",
-      "description": "Возвышение в верхней части ромбовидной ямки. Под ним располагаются ядро отводящего нерва и колено волокон лицевого нерва.",
-      "association": "Facialis — лицевой. Бугорок связан с ходом волокон лицевого нерва вокруг ядра VI пары.",
-      "menuColor": "#365d7d"
-    },
-    "middle_peduncle": {
-      "ru": "Средняя мозжечковая ножка",
-      "la": "Pedunculus cerebellaris medius",
-      "description": "Крупная парная ножка, соединяющая мост с мозжечком; на рисунке соответствует массивным боковым образованиям.",
-      "association": "Medius — средний. Самая крупная из мозжечковых ножек.",
-      "menuColor": "#365d7d"
-    },
-    "inferior_peduncle": {
-      "ru": "Нижняя мозжечковая ножка",
-      "la": "Pedunculus cerebellaris inferior",
-      "description": "Парная ножка, соединяющая продолговатый мозг с мозжечком; расположена латерально от нижней части ромбовидной ямки.",
-      "association": "Inferior — нижняя. Связывает продолговатый мозг с мозжечком.",
-      "menuColor": "#365d7d"
-    },
-    "vestibular_area": {
-      "ru": "Вестибулярное поле",
-      "la": "Area vestibularis",
-      "description": "Латеральная область дна ромбовидной ямки, соответствующая проекции вестибулярных ядер.",
-      "association": "Vestibulum — преддверие. Поле находится латеральнее медиального возвышения.",
-      "menuColor": "#365d7d"
-    },
-    "striae": {
-      "ru": "Мозговые полоски четвёртого желудочка",
-      "la": "Striae medullares ventriculi quarti",
-      "description": "Поперечные волокнистые полоски, пересекающие дно ромбовидной ямки и разделяющие его на верхнюю и нижнюю части.",
-      "association": "Striae — полоски; medullares — мозговые.",
-      "menuColor": "#365d7d"
-    },
-    "taenia": {
-      "ru": "Ленты четвёртого желудочка",
-      "la": "Taeniae ventriculi quarti",
-      "description": "Узкие латеральные края, по которым прикрепляется сосудистая основа четвёртого желудочка.",
-      "association": "Taenia — лента. Ищите по боковым границам нижней части ромбовидной ямки.",
-      "menuColor": "#365d7d"
-    },
-    "hypoglossal_trigone": {
-      "ru": "Треугольник подъязычного нерва",
-      "la": "Trigonum nervi hypoglossi",
-      "description": "Участок нижней части ромбовидной ямки, под которым располагается ядро подъязычного нерва (XII пара).",
-      "association": "Hypo — под; glossa — язык. Треугольник соответствует проекции ядра XII пары.",
-      "menuColor": "#365d7d"
-    },
-    "vagal_trigone": {
-      "ru": "Треугольник блуждающего нерва",
-      "la": "Trigonum nervi vagi",
-      "description": "Участок нижней части ромбовидной ямки, соответствующий проекции дорсального ядра блуждающего нерва (X пара).",
-      "association": "Vagus — блуждающий. Треугольник лежит латеральнее треугольника подъязычного нерва.",
-      "menuColor": "#365d7d"
-    },
-    "cuneate_tubercle": {
-      "ru": "Клиновидный бугорок",
-      "la": "Tuberculum cuneatum",
-      "description": "Возвышение на дорсальной поверхности закрытой части продолговатого мозга, латеральнее тонкого бугорка. Под ним находится клиновидное ядро.",
-      "association": "Cuneatus — клиновидный. Клиновидный бугорок расположен латеральнее тонкого.",
-      "menuColor": "#365d7d"
-    },
-    "gracile_tubercle": {
-      "ru": "Тонкий бугорок",
-      "la": "Tuberculum gracile",
-      "description": "Продольное возвышение на дорсальной поверхности закрытой части продолговатого мозга, ближе к средней линии. Под ним находится тонкое ядро.",
-      "association": "Gracilis — тонкий. Тонкий бугорок лежит медиальнее клиновидного.",
-      "menuColor": "#365d7d"
-    },
-    "trigeminal": {
-      "ru": "Тройничный нерв (V пара)",
-      "la": "Nervus trigeminus",
-      "description": "Смешанный черепной нерв; его крупный чувствительный корешок связан с боковой поверхностью моста. На рисунке показаны боковые корешковые отростки.",
-      "association": "Trigeminus — тройничный: нерв имеет три основные ветви.",
-      "menuColor": "#365d7d"
-    },
     "median_sulcus": {
-      "ru": "Срединная борозда ромбовидной ямки",
+      "ru": "Срединная борозда",
       "la": "Sulcus medianus",
-      "description": "Продольная борозда по средней линии дна IV желудочка. Она разделяет ромбовидную ямку на правую и левую половины.",
-      "association": "Medianus — срединный. Ищите линию строго по центру ромбовидной ямки.",
-      "menuColor": "#365d7d"
-    },
-    "sulcus_limitans": {
-      "ru": "Пограничная борозда",
-      "la": "Sulcus limitans",
-      "description": "Продольная борозда на дне ромбовидной ямки. Она отделяет медиальное возвышение от расположенного латеральнее вестибулярного поля.",
-      "association": "Limitans — пограничный. Борозда проходит между медиальным возвышением и вестибулярным полем.",
-      "menuColor": "#365d7d"
-    },
-    "fovea_superior": {
-      "ru": "Верхняя ямка",
-      "la": "Fovea superior",
-      "description": "Небольшое углубление в верхней части пограничной борозды ромбовидной ямки.",
-      "association": "Fovea — ямка; superior — верхняя. Расположена выше нижней ямки.",
-      "menuColor": "#365d7d"
-    },
-    "fovea_inferior": {
-      "ru": "Нижняя ямка",
-      "la": "Fovea inferior",
-      "description": "Небольшое углубление в нижней части пограничной борозды ромбовидной ямки.",
-      "association": "Inferior — нижняя. Ищите ниже верхней ямки на той же пограничной борозде.",
-      "menuColor": "#365d7d"
-    },
-    "obex": {
-      "ru": "Обекс",
-      "la": "Obex",
-      "description": "Нижний заострённый участок ромбовидной ямки, где её полость суживается и переходит в центральный канал спинного мозга.",
-      "association": "Obex — «засов», «запор». Это нижняя вершина ромбовидной ямки.",
-      "menuColor": "#365d7d"
-    },
-    "area_postrema": {
-      "ru": "Самое заднее поле",
-      "la": "Area postrema",
-      "description": "Небольшая парная область в нижней части дна IV желудочка, рядом с обексом.",
-      "association": "Postrema — самая задняя. Расположена близко к нижней вершине ромбовидной ямки.",
-      "menuColor": "#365d7d"
-    },
-    "posterior_median_sulcus": {
-      "ru": "Задняя срединная борозда",
-      "la": "Sulcus medianus posterior",
-      "description": "Продольная борозда по задней средней линии продолговатого мозга, ниже ромбовидной ямки.",
-      "association": "Posterior — задний; medianus — срединный. Идёт по центру ниже обекса.",
-      "menuColor": "#365d7d"
+      "description": "Срединная борозда проходит по средней линии дна IV желудочка и разделяет его на правую и левую половины. Каудально продолжается в срединную борозду задней поверхности продолговатого мозга.",
+      "association": "Sulcus — борозда; medianus — срединный. Ориентир — строго по средней линии."
     },
     "posterior_intermediate_sulcus": {
       "ru": "Задняя промежуточная борозда",
       "la": "Sulcus intermedius posterior",
-      "description": "Продольная борозда на задней поверхности продолговатого мозга, разделяющая тонкий и клиновидный пучки/бугорки.",
-      "association": "Intermedius — промежуточный. Находится между тонким и клиновидным бугорками.",
-      "menuColor": "#365d7d"
+      "description": "На задней поверхности продолговатого мозга отделяет тонкий пучок от клиновидного. Расположена латеральнее срединной борозды.",
+      "association": "Sulcus — борозда; intermedius — промежуточный; posterior — задний. Борозда лежит между тонким и клиновидным пучками."
+    },
+    "obex": {
+      "ru": "Обекс",
+      "la": "Obex",
+      "description": "Каудальный угол ромбовидной ямки — место, где полость IV желудочка суживается и продолжается в центральный канал спинного мозга.",
+      "association": "Obex — «задвижка», «запор». Запомните как нижнюю точку ромбовидной ямки."
     },
     "posterolateral_sulcus": {
       "ru": "Задняя латеральная борозда",
-      "la": "Sulcus posterolateralis",
-      "description": "Продольная борозда на заднебоковой поверхности продолговатого мозга, латеральнее клиновидного бугорка.",
-      "association": "Posterior — задний; lateralis — боковой. Ищите снаружи от клиновидного бугорка.",
-      "menuColor": "#365d7d"
+      "la": "Sulcus posterolateralis; Sulcus dorsolateralis",
+      "description": "Борозда на заднебоковой поверхности продолговатого мозга. В области продолговатого мозга позади оливы выходят корешки IX–XI черепных нервов.",
+      "association": "Sulcus — борозда; postero- — задний; lateralis — боковой. Ищите на заднебоковой стороне."
+    },
+    "area_postrema": {
+      "ru": "Самое заднее поле",
+      "la": "Area postrema",
+      "description": "Небольшое поле в каудальной части дна IV желудочка, рядом с нижним концом ромбовидной ямки. Относится к области, участвующей в гуморальном контроле рвотного рефлекса.",
+      "association": "Area — область, поле; postrema — самая задняя. Название указывает на положение в каудальной части дна IV желудочка."
+    },
+    "vagal_trigone": {
+      "ru": "Треугольник блуждающего нерва",
+      "la": "Trigonum nervi vagi; Trigonum vagale",
+      "description": "Участок дна IV желудочка, соответствующий проекции дорсального ядра блуждающего нерва.",
+      "association": "Trigonum — треугольник; nervus vagus — блуждающий нерв. Это треугольная область над ядром X пары."
+    },
+    "hypoglossal_trigone": {
+      "ru": "Треугольник подъязычного нерва",
+      "la": "Trigonum nervi hypoglossi",
+      "description": "Участок дна IV желудочка, соответствующий проекции ядра подъязычного нерва.",
+      "association": "Trigonum — треугольник; hypoglossus — подъязычный. Ориентир связан с ядром XII пары."
+    },
+    "inferior_medullary_velum": {
+      "ru": "Нижний мозговой парус",
+      "la": "Velum medullare inferius",
+      "description": "Тонкая пластинка, участвующая в образовании каудальной части крыши IV желудочка.",
+      "association": "Velum — парус; medullare — мозговой; inferius — нижний. Нижний парус расположен каудальнее верхнего."
+    },
+    "striae": {
+      "ru": "Мозговые полоски четвёртого желудочка",
+      "la": "Striae medullares ventriculi quarti",
+      "description": "Поперечные волокнистые полоски на дне IV желудочка. Идут от области срединной борозды в латеральном направлении.",
+      "association": "Striae — полоски; medullares — мозговые; ventriculus quartus — IV желудочек. Это поперечные полоски на его дне."
+    },
+    "inferior_peduncle": {
+      "ru": "Нижняя мозжечковая ножка",
+      "la": "Pedunculus cerebellaris inferior",
+      "description": "Нижняя мозжечковая ножка — крупный проводящий комплекс в дорсолатеральной части продолговатого мозга, связывающий продолговатый мозг с мозжечком.",
+      "association": "Pedunculus — ножка; cerebellaris — мозжечковая; inferior — нижняя."
+    },
+    "middle_peduncle": {
+      "ru": "Средняя мозжечковая ножка",
+      "la": "Pedunculus cerebellaris medius",
+      "description": "Средняя мозжечковая ножка соединяет мост с мозжечком; на рисунке видна как крупная боковая часть ствола на уровне моста.",
+      "association": "Pedunculus — ножка; cerebellaris — мозжечковая; medius — средний."
+    },
+    "trochlear": {
+      "ru": "Блоковый нерв (IV пара)",
+      "la": "Nervus trochlearis",
+      "description": "Блоковый нерв (IV пара) выходит на дорсальной поверхности среднего мозга, ниже нижних холмиков, и огибает ствол мозга.",
+      "association": "Nervus — нерв; trochlearis — блоковый. Это единственный черепной нерв, выходящий с дорсальной поверхности ствола мозга."
+    },
+    "cerebral_peduncle": {
+      "ru": "Ножка мозга",
+      "la": "Pedunculus cerebri",
+      "description": "Ножка мозга — парная часть среднего мозга, расположенная вентрально. На дорсальном изображении обозначена как ориентир верхнего отдела ствола.",
+      "association": "Pedunculus — ножка; cerebri — мозга. Не путать с мозжечковыми ножками."
+    },
+    "inf_colliculus": {
+      "ru": "Нижний холмик",
+      "la": "Colliculus inferior",
+      "description": "Нижний холмик — парное возвышение пластинки крыши среднего мозга; входит в систему подкорковых центров слухового пути.",
+      "association": "Colliculus — холмик; inferior — нижний. Нижние холмики расположены ниже верхних."
+    },
+    "brachium_inf": {
+      "ru": "Ручка нижнего холмика",
+      "la": "Brachium colliculi inferioris",
+      "description": "Ручка нижнего холмика — проводящее соединение нижнего холмика с медиальным коленчатым телом.",
+      "association": "Brachium — ручка, плечо; colliculi inferioris — нижнего холмика."
+    },
+    "frenulum_sup_velum": {
+      "ru": "Уздечка верхнего мозгового паруса",
+      "la": "Frenulum veli medullaris superioris",
+      "description": "Небольшая срединная складка у верхнего мозгового паруса, расположенная между верхними отделами крыши IV желудочка.",
+      "association": "Frenulum — уздечка; veli — паруса; medullaris — мозгового; superioris — верхнего."
+    },
+    "sup_velum": {
+      "ru": "Верхний мозговой парус",
+      "la": "Velum medullare superius",
+      "description": "Тонкая пластинка между верхними мозжечковыми ножками; участвует в образовании ростральной части крыши IV желудочка.",
+      "association": "Velum — парус; medullare — мозговой; superius — верхний."
     },
     "locus_coeruleus": {
       "ru": "Голубоватое место",
       "la": "Locus coeruleus",
-      "description": "Участок в верхней части дна IV желудочка, латеральнее верхней части медиального возвышения.",
-      "association": "Coeruleus — голубоватый. Название связано с характерной окраской этой области.",
-      "menuColor": "#365d7d"
+      "description": "Пигментированная область в верхней части моста, рядом с дном IV желудочка. Содержит нейроны, использующие норадреналин.",
+      "association": "Locus — место; coeruleus — голубоватый. Название связано с голубоватой окраской области."
+    },
+    "medial_eminence": {
+      "ru": "Медиальное возвышение",
+      "la": "Eminentia medialis",
+      "description": "Продольное возвышение на дне IV желудочка, расположенное по обе стороны от срединной борозды.",
+      "association": "Eminentia — возвышение; medialis — медиальное, ближе к средней линии."
+    },
+    "facial_colliculus": {
+      "ru": "Лицевой бугорок",
+      "la": "Colliculus facialis",
+      "description": "Возвышение на дне IV желудочка. Образовано участком, связанным с ядром отводящего нерва и огибающими его волокнами лицевого нерва.",
+      "association": "Colliculus — бугорок; facialis — лицевой. Название связано с лицевым нервом (VII пара)."
+    },
+    "fovea_superior": {
+      "ru": "Верхняя ямка",
+      "la": "Fovea superior",
+      "description": "Небольшое углубление в верхней части дна IV желудочка, рядом с пограничной бороздой.",
+      "association": "Fovea — ямка; superior — верхняя. Отличайте от нижней ямки по положению."
+    },
+    "sulcus_limitans": {
+      "ru": "Пограничная борозда",
+      "la": "Sulcus limitans",
+      "description": "Пограничная борозда на дне IV желудочка. Разделяет медиальную двигательно-связанную область и латеральную чувствительно-связанную область.",
+      "association": "Sulcus — борозда; limitans — пограничная. Это граница между медиальной и латеральной зонами дна IV желудочка."
+    },
+    "lateral_aperture": {
+      "ru": "Латеральная апертура четвёртого желудочка",
+      "la": "Apertura lateralis ventriculi quarti",
+      "description": "Парное боковое отверстие IV желудочка, через которое его полость сообщается с подпаутинным пространством.",
+      "association": "Apertura — отверстие; lateralis — боковое; ventriculi quarti — IV желудочка."
+    },
+    "vestibular_area": {
+      "ru": "Вестибулярное поле",
+      "la": "Area vestibularis",
+      "description": "Латеральная область дна IV желудочка, соответствующая проекции вестибулярных ядер.",
+      "association": "Area — поле, область; vestibularis — вестибулярный. Расположено латерально, рядом с вестибулярным комплексом."
+    },
+    "fovea_inferior": {
+      "ru": "Нижняя ямка",
+      "la": "Fovea inferior",
+      "description": "Небольшое углубление в нижней части дна IV желудочка, в области пограничной борозды.",
+      "association": "Fovea — ямка; inferior — нижняя. Отличайте от верхней ямки по положению."
+    },
+    "gracile_tubercle": {
+      "ru": "Бугорок тонкого ядра",
+      "la": "Tuberculum nuclei gracilis",
+      "description": "Поверхностное возвышение на дорсальной поверхности продолговатого мозга, образованное тонким ядром. Связано с проведением сознательной проприоцептивной и тактильной чувствительности от нижней части тела.",
+      "association": "Tuberculum — бугорок; gracilis — тонкий. Тонкий бугорок лежит ближе к средней линии."
+    },
+    "cuneate_tubercle": {
+      "ru": "Бугорок клиновидного ядра",
+      "la": "Tuberculum nuclei cuneati",
+      "description": "Поверхностное возвышение на дорсальной поверхности продолговатого мозга над клиновидным ядром. Связано с чувствительностью от верхней части туловища и верхней конечности.",
+      "association": "Tuberculum — бугорок; cuneatus — клиновидный. Клиновидный бугорок расположен латеральнее тонкого."
+    },
+    "myelencephalon_lateral_funiculus": {
+      "ru": "Продолговатый мозг; боковой канатик",
+      "la": "Myelencephalon; Medulla oblongata; Bulbus; Funiculus lateralis",
+      "description": "Продолговатый мозг — каудальный отдел ствола мозга. Боковой канатик — участок белого вещества на его боковой поверхности.",
+      "association": "Myelencephalon — продолговатый мозг; funiculus — канатик; lateralis — боковой."
+    },
+    "cuneate_fasciculus": {
+      "ru": "Клиновидный пучок",
+      "la": "Fasciculus cuneatus",
+      "description": "Клиновидный пучок проходит в заднем канатике спинного мозга и продолжается в продолговатый мозг к клиновидному ядру. Проводит чувствительность от верхней части тела.",
+      "association": "Fasciculus — пучок; cuneatus — клиновидный. Пучок и соответствующий ему бугорок/ядро имеют одноимённое название."
+    },
+    "gracile_fasciculus": {
+      "ru": "Тонкий пучок",
+      "la": "Fasciculus gracilis",
+      "description": "Тонкий пучок проходит в заднем канатике спинного мозга и продолжается в продолговатый мозг к тонкому ядру. Проводит чувствительность от нижней части тела.",
+      "association": "Fasciculus — пучок; gracilis — тонкий. Тонкий пучок и тонкое ядро образуют одноимённую пару."
     }
   },
   "areas": [
     {
-      "id": "sup-colliculus-half",
-      "concept": "sup_colliculus",
-      "path": "M 8 28 C 145 15 330 30 462 86 C 508 110 532 158 520 220 C 504 270 460 310 405 322 C 300 288 180 282 82 304 C 36 260 8 190 8 28 Z",
-      "priority": 10
+      "id": "n01-median-sulcus",
+      "concept": "median_sulcus",
+      "path": "M219 201 H375 V242 H219 Z M260 523 H464 V561 H260 Z",
+      "priority": 50
     },
     {
-      "id": "inf-colliculus-half",
-      "concept": "inf_colliculus",
-      "path": "M 0 298 C 112 286 232 312 342 346 C 405 366 450 406 474 454 C 438 490 388 508 332 505 C 218 475 102 466 0 480 Z",
-      "priority": 11
+      "id": "n02-posterior-intermediate-sulcus",
+      "concept": "posterior_intermediate_sulcus",
+      "path": "M35 491 H365 V532 H35 Z",
+      "priority": 50
     },
     {
-      "id": "brachium-superior-half",
-      "concept": "brachium_sup",
-      "path": "M 342 190 C 389 228 438 273 488 325",
-      "line": true,
-      "hitStroke": 22,
-      "priority": 25
+      "id": "n03-obex",
+      "concept": "obex",
+      "path": "M362 478 H454 V509 H362 Z",
+      "priority": 55
     },
     {
-      "id": "brachium-inferior-half",
-      "concept": "brachium_inf",
-      "path": "M 330 324 C 386 360 442 410 502 468",
-      "line": true,
-      "hitStroke": 22,
-      "priority": 25
+      "id": "n04-posterolateral-sulcus",
+      "concept": "posterolateral_sulcus",
+      "path": "M35 450 H353 V487 H35 Z",
+      "priority": 50
     },
     {
-      "id": "trochlear-nerve-root",
-      "concept": "trochlear",
-      "path": "M 180 357 C 250 352 325 365 402 382",
-      "line": true,
-      "hitStroke": 22,
+      "id": "n05-area-postrema",
+      "concept": "area_postrema",
+      "path": "M290 434 H448 V469 H290 Z",
+      "priority": 60
+    },
+    {
+      "id": "n06-vagal-trigone",
+      "concept": "vagal_trigone",
+      "path": "M132 382 H440 V423 H132 Z",
+      "priority": 60
+    },
+    {
+      "id": "n07-hypoglossal-trigone",
+      "concept": "hypoglossal_trigone",
+      "path": "M180 347 H448 V383 H180 Z",
+      "priority": 60
+    },
+    {
+      "id": "n08-inferior-medullary-velum",
+      "concept": "inferior_medullary_velum",
+      "path": "M35 310 H333 V344 H35 Z",
       "priority": 35
     },
     {
-      "id": "superior-medullary-velum",
+      "id": "n09-medullary-striae",
+      "concept": "striae",
+      "path": "M238 250 H403 V320 H238 Z",
+      "priority": 55
+    },
+    {
+      "id": "n10-inferior-cerebellar-peduncle",
+      "concept": "inferior_peduncle",
+      "path": "M35 211 H194 V284 H35 Z",
+      "priority": 30
+    },
+    {
+      "id": "n11-middle-cerebellar-peduncle",
+      "concept": "middle_peduncle",
+      "path": "M35 151 H193 V210 H35 Z",
+      "priority": 25
+    },
+    {
+      "id": "n12-trochlear-nerve",
+      "concept": "trochlear",
+      "path": "M214 116 H407 V165 H214 Z",
+      "priority": 65
+    },
+    {
+      "id": "n13-cerebral-peduncle",
+      "concept": "cerebral_peduncle",
+      "path": "M35 96 H257 V134 H35 Z",
+      "priority": 25
+    },
+    {
+      "id": "n14-inferior-colliculus",
+      "concept": "inf_colliculus",
+      "path": "M213 79 H373 V114 H213 Z",
+      "priority": 60
+    },
+    {
+      "id": "n15-brachium-inferior-colliculus",
+      "concept": "brachium_inf",
+      "path": "M135 36 H375 V77 H135 Z",
+      "priority": 65
+    },
+    {
+      "id": "n16-frenulum-superior-velum",
+      "concept": "frenulum_sup_velum",
+      "path": "M680 36 H943 V79 H680 Z",
+      "priority": 70
+    },
+    {
+      "id": "n17-superior-medullary-velum",
       "concept": "sup_velum",
-      "path": "M 0 367 C 90 352 175 358 255 378 C 315 392 370 395 422 412",
-      "line": true,
-      "hitStroke": 24,
-      "priority": 36
-    },
-    {
-      "id": "superior-cerebellar-peduncle",
-      "concept": "sup_peduncle",
-      "path": "M 468 300 C 425 365 390 438 365 520 C 344 605 330 690 309 780",
-      "line": true,
-      "hitStroke": 28,
-      "priority": 34
-    },
-    {
-      "id": "rhomboid-fossa-half",
-      "concept": "rhomboid",
-      "path": "M 0 448 C 95 433 188 452 264 480 C 315 505 353 555 365 620 C 370 710 350 820 320 915 C 292 1000 245 1065 178 1094 C 105 1098 42 1082 0 1060 Z",
-      "priority": 5
-    },
-    {
-      "id": "medial-eminence-half",
-      "concept": "medial_eminence",
-      "path": "M 0 510 C 54 512 108 535 146 580 C 174 630 182 700 174 770 C 165 852 142 926 112 980",
-      "line": true,
-      "hitStroke": 30,
-      "priority": 32
-    },
-    {
-      "id": "facial-colliculus-half",
-      "concept": "facial_colliculus",
-      "path": "M 82 590 C 105 558 153 555 184 584 C 208 616 210 664 191 699 C 164 727 126 725 99 700 C 78 669 70 621 82 590 Z",
+      "path": "M678 78 H925 V119 H678 Z",
       "priority": 40
     },
     {
-      "id": "middle-cerebellar-peduncle-half",
-      "concept": "middle_peduncle",
-      "path": "M 376 520 C 425 496 500 520 557 575 C 604 625 616 715 590 808 C 568 885 515 944 455 966 C 404 960 363 922 345 868 C 365 790 386 710 385 635 C 384 585 380 545 376 520 Z",
-      "priority": 14
-    },
-    {
-      "id": "inferior-cerebellar-peduncle-half",
-      "concept": "inferior_peduncle",
-      "path": "M 315 900 C 350 925 385 964 402 1008 C 405 1044 382 1080 345 1110",
-      "line": true,
-      "hitStroke": 28,
-      "priority": 34
-    },
-    {
-      "id": "vestibular-area-half",
-      "concept": "vestibular_area",
-      "path": "M 216 650 C 255 626 302 642 326 680 C 344 730 331 798 303 850 C 277 891 240 908 211 890 C 193 821 192 710 216 650 Z",
-      "priority": 28
-    },
-    {
-      "id": "striae-medullares-upper",
-      "concept": "striae",
-      "path": "M 0 986 C 82 966 165 985 244 1006 C 290 1018 330 1027 360 1038",
-      "line": true,
-      "hitStroke": 24,
-      "priority": 45
-    },
-    {
-      "id": "striae-medullares-lower",
-      "concept": "striae",
-      "path": "M 0 1030 C 82 1018 165 1035 240 1055 C 285 1068 320 1080 346 1093",
-      "line": true,
-      "hitStroke": 24,
-      "priority": 45
-    },
-    {
-      "id": "taenia-half",
-      "concept": "taenia",
-      "path": "M 240 1050 C 288 1062 326 1084 365 1110",
-      "line": true,
-      "hitStroke": 18,
-      "priority": 42
-    },
-    {
-      "id": "hypoglossal-trigone-half",
-      "concept": "hypoglossal_trigone",
-      "path": "M 8 1070 C 45 1050 90 1065 116 1100 C 135 1135 128 1180 101 1208 C 62 1225 25 1208 8 1180 Z",
-      "priority": 38
-    },
-    {
-      "id": "vagal-trigone-half",
-      "concept": "vagal_trigone",
-      "path": "M 112 1070 C 148 1052 190 1066 216 1100 C 235 1138 227 1180 200 1207 C 165 1220 129 1208 110 1182 Z",
-      "priority": 38
-    },
-    {
-      "id": "gracile-tubercle-half",
-      "concept": "gracile_tubercle",
-      "path": "M 0 1210 C 34 1200 72 1242 88 1310 C 108 1435 95 1585 66 1720 C 52 1780 28 1807 0 1808 Z",
-      "priority": 20
-    },
-    {
-      "id": "cuneate-tubercle-half",
-      "concept": "cuneate_tubercle",
-      "path": "M 78 1210 C 130 1200 190 1240 222 1310 C 260 1405 260 1535 230 1665 C 213 1745 180 1795 145 1810 C 112 1750 102 1640 105 1510 C 108 1380 96 1270 78 1210 Z",
-      "priority": 20
-    },
-    {
-      "id": "trigeminal-root",
-      "concept": "trigeminal",
-      "path": "M 475 452 C 510 462 544 480 578 508",
-      "line": true,
-      "hitStroke": 24,
-      "priority": 36
-    },
-    {
-      "id": "median-sulcus-fossa",
-      "concept": "median_sulcus",
-      "path": "M 5 455 C 6 620 7 820 6 1000",
-      "line": true,
-      "hitStroke": 18,
-      "priority": 50
-    },
-    {
-      "id": "sulcus-limitans-half",
-      "concept": "sulcus_limitans",
-      "path": "M 204 510 C 225 590 241 675 239 760 C 237 842 220 920 201 978",
-      "line": true,
-      "hitStroke": 20,
-      "priority": 50
-    },
-    {
-      "id": "fovea-superior-half",
-      "concept": "fovea_superior",
-      "path": "M 207 555 C 220 545 238 551 242 566 C 236 580 219 584 208 572 Z",
-      "priority": 55
-    },
-    {
-      "id": "fovea-inferior-half",
-      "concept": "fovea_inferior",
-      "path": "M 194 865 C 207 855 224 862 228 878 C 221 892 205 897 194 884 Z",
-      "priority": 55
-    },
-    {
-      "id": "obex-half",
-      "concept": "obex",
-      "path": "M 0 1080 C 12 1072 26 1075 33 1088 C 28 1103 13 1110 0 1105 Z",
-      "priority": 58
-    },
-    {
-      "id": "area-postrema-half",
-      "concept": "area_postrema",
-      "path": "M 30 1018 C 58 1000 96 1007 111 1037 C 104 1063 77 1078 49 1067 C 31 1054 24 1035 30 1018 Z",
-      "priority": 48
-    },
-    {
-      "id": "posterior-median-sulcus",
-      "concept": "posterior_median_sulcus",
-      "path": "M 5 1170 C 6 1330 6 1510 6 1760",
-      "line": true,
-      "hitStroke": 18,
-      "priority": 55
-    },
-    {
-      "id": "posterior-intermediate-sulcus",
-      "concept": "posterior_intermediate_sulcus",
-      "path": "M 110 1220 C 126 1380 126 1560 110 1760",
-      "line": true,
-      "hitStroke": 18,
-      "priority": 55
-    },
-    {
-      "id": "posterolateral-sulcus",
-      "concept": "posterolateral_sulcus",
-      "path": "M 242 1210 C 263 1360 259 1540 225 1725",
-      "line": true,
-      "hitStroke": 18,
-      "priority": 55
-    },
-    {
-      "id": "locus-coeruleus-half",
+      "id": "n18-locus-coeruleus",
       "concept": "locus_coeruleus",
-      "path": "M 176 482 C 194 466 221 472 232 495 C 229 522 210 540 186 534 C 169 522 166 500 176 482 Z",
-      "priority": 52
+      "path": "M675 117 H854 V155 H675 Z",
+      "priority": 60
+    },
+    {
+      "id": "n19-medial-eminence",
+      "concept": "medial_eminence",
+      "path": "M864 116 H958 V186 H864 Z"
+    },
+    {
+      "id": "n20-facial-colliculus",
+      "concept": "facial_colliculus",
+      "path": "M661 173 H806 V210 H661 Z",
+      "priority": 65
+    },
+    {
+      "id": "n21-superior-fovea",
+      "concept": "fovea_superior",
+      "path": "M811 195 H960 V235 H811 Z",
+      "priority": 70
+    },
+    {
+      "id": "n22-sulcus-limitans",
+      "concept": "sulcus_limitans",
+      "path": "M 641 214 H 807 V 254 H 641 Z"
+    },
+    {
+      "id": "n23-lateral-aperture",
+      "concept": "lateral_aperture",
+      "path": "M638 246 H947 V307 H638 Z",
+      "priority": 65
+    },
+    {
+      "id": "n24-vestibular-area",
+      "concept": "vestibular_area",
+      "path": "M608 302 H785 V337 H608 Z",
+      "priority": 40
+    },
+    {
+      "id": "n25-inferior-fovea",
+      "concept": "fovea_inferior",
+      "path": "M809 321 H959 V361 H809 Z",
+      "priority": 70
+    },
+    {
+      "id": "n26-gracile-tubercle",
+      "concept": "gracile_tubercle",
+      "path": "M604 361 H842 V405 H604 Z",
+      "priority": 45
+    },
+    {
+      "id": "n27-cuneate-tubercle",
+      "concept": "cuneate_tubercle",
+      "path": "M635 394 H858 V448 H635 Z",
+      "priority": 45
+    },
+    {
+      "id": "n28-medulla-lateral-funiculus",
+      "concept": "myelencephalon_lateral_funiculus",
+      "path": "M608 444 H960 V501 H608 Z",
+      "priority": 20
+    },
+    {
+      "id": "n29-cuneate-fasciculus",
+      "concept": "cuneate_fasciculus",
+      "path": "M728 510 H960 V552 H728 Z",
+      "priority": 35
+    },
+    {
+      "id": "n30-gracile-fasciculus",
+      "concept": "gracile_fasciculus",
+      "path": "M535 513 H674 V552 H535 Z",
+      "priority": 35
     }
   ],
   "menu": [
     {
-      "ru": "Средний мозг и верхняя граница",
-      "concepts": [],
-      "children": [
-        {
-          "ru": "Верхний холмик",
-          "concepts": [
-            "sup_colliculus"
-          ]
-        },
-        {
-          "ru": "Нижний холмик",
-          "concepts": [
-            "inf_colliculus"
-          ]
-        },
-        {
-          "ru": "Ручка верхнего холмика",
-          "concepts": [
-            "brachium_sup"
-          ]
-        },
-        {
-          "ru": "Ручка нижнего холмика",
-          "concepts": [
-            "brachium_inf"
-          ]
-        },
-        {
-          "ru": "Блоковый нерв (IV пара)",
-          "concepts": [
-            "trochlear"
-          ]
-        },
-        {
-          "ru": "Верхний мозговой парус",
-          "concepts": [
-            "sup_velum"
-          ]
-        },
-        {
-          "ru": "Верхняя мозжечковая ножка",
-          "concepts": [
-            "sup_peduncle"
-          ]
-        }
-      ]
-    },
-    {
-      "ru": "Ромбовидная ямка",
-      "concepts": [],
-      "children": [
-        {
-          "ru": "Ромбовидная ямка",
-          "concepts": [
-            "rhomboid"
-          ]
-        },
-        {
-          "ru": "Срединная борозда",
-          "concepts": [
-            "median_sulcus"
-          ]
-        },
-        {
-          "ru": "Медиальное возвышение",
-          "concepts": [
-            "medial_eminence"
-          ]
-        },
-        {
-          "ru": "Лицевой бугорок",
-          "concepts": [
-            "facial_colliculus"
-          ]
-        },
-        {
-          "ru": "Пограничная борозда",
-          "concepts": [
-            "sulcus_limitans"
-          ]
-        },
-        {
-          "ru": "Верхняя ямка",
-          "concepts": [
-            "fovea_superior"
-          ]
-        },
-        {
-          "ru": "Нижняя ямка",
-          "concepts": [
-            "fovea_inferior"
-          ]
-        },
-        {
-          "ru": "Вестибулярное поле",
-          "concepts": [
-            "vestibular_area"
-          ]
-        },
-        {
-          "ru": "Мозговые полоски IV желудочка",
-          "concepts": [
-            "striae"
-          ]
-        },
-        {
-          "ru": "Ленты IV желудочка",
-          "concepts": [
-            "taenia"
-          ]
-        },
-        {
-          "ru": "Голубоватое место",
-          "concepts": [
-            "locus_coeruleus"
-          ]
-        }
-      ]
-    },
-    {
-      "ru": "Продолговатый мозг и боковые ориентиры",
-      "concepts": [],
-      "children": [
-        {
-          "ru": "Средняя мозжечковая ножка",
-          "concepts": [
-            "middle_peduncle"
-          ]
-        },
-        {
-          "ru": "Нижняя мозжечковая ножка",
-          "concepts": [
-            "inferior_peduncle"
-          ]
-        },
-        {
-          "ru": "Треугольник подъязычного нерва",
-          "concepts": [
-            "hypoglossal_trigone"
-          ]
-        },
-        {
-          "ru": "Треугольник блуждающего нерва",
-          "concepts": [
-            "vagal_trigone"
-          ]
-        },
-        {
-          "ru": "Тонкий бугорок",
-          "concepts": [
-            "gracile_tubercle"
-          ]
-        },
-        {
-          "ru": "Клиновидный бугорок",
-          "concepts": [
-            "cuneate_tubercle"
-          ]
-        },
-        {
-          "ru": "Тройничный нерв (V пара)",
-          "concepts": [
-            "trigeminal"
-          ]
-        },
-        {
-          "ru": "Самое заднее поле",
-          "concepts": [
-            "area_postrema"
-          ]
-        },
-        {
-          "ru": "Обекс",
-          "concepts": [
-            "obex"
-          ]
-        },
-        {
-          "ru": "Задняя срединная борозда",
-          "concepts": [
-            "posterior_median_sulcus"
-          ]
-        },
-        {
-          "ru": "Задняя промежуточная борозда",
-          "concepts": [
-            "posterior_intermediate_sulcus"
-          ]
-        },
-        {
-          "ru": "Задняя латеральная борозда",
-          "concepts": [
-            "posterolateral_sulcus"
-          ]
-        }
-      ]
-    }
-  ],
-  "annotations": [],
-  "questions": [
-    {
-      "id": "find-rhomboid",
-      "prompt": "Найдите ромбовидную ямку.",
-      "accept": [
-        "rhomboid"
-      ]
-    },
-    {
-      "id": "find-medial-eminence",
-      "prompt": "Найдите медиальное возвышение.",
-      "accept": [
-        "medial_eminence"
-      ]
-    },
-    {
-      "id": "find-facial-colliculus",
-      "prompt": "Найдите лицевой бугорок.",
-      "accept": [
-        "facial_colliculus"
-      ]
-    },
-    {
-      "id": "find-vestibular-area",
-      "prompt": "Найдите вестибулярное поле.",
-      "accept": [
-        "vestibular_area"
-      ]
-    },
-    {
-      "id": "find-sulcus-limitans",
-      "prompt": "Найдите пограничную борозду.",
-      "accept": [
-        "sulcus_limitans"
-      ]
-    },
-    {
-      "id": "find-median-sulcus",
-      "prompt": "Найдите срединную борозду.",
-      "accept": [
+      "ru": "01 · Срединная борозда",
+      "concepts": [
         "median_sulcus"
-      ]
+      ],
+      "area": "n01-median-sulcus"
     },
     {
-      "id": "find-striae",
-      "prompt": "Найдите мозговые полоски четвёртого желудочка.",
-      "accept": [
-        "striae"
-      ]
-    },
-    {
-      "id": "find-hypoglossal",
-      "prompt": "Найдите треугольник подъязычного нерва.",
-      "accept": [
-        "hypoglossal_trigone"
-      ]
-    },
-    {
-      "id": "find-vagal",
-      "prompt": "Найдите треугольник блуждающего нерва.",
-      "accept": [
-        "vagal_trigone"
-      ]
-    },
-    {
-      "id": "find-gracile",
-      "prompt": "Найдите тонкий бугорок.",
-      "accept": [
-        "gracile_tubercle"
-      ]
-    },
-    {
-      "id": "find-cuneate",
-      "prompt": "Найдите клиновидный бугорок.",
-      "accept": [
-        "cuneate_tubercle"
-      ]
-    },
-    {
-      "id": "find-obex",
-      "prompt": "Найдите обекс.",
-      "accept": [
-        "obex"
-      ]
-    },
-    {
-      "id": "find-area-postrema",
-      "prompt": "Найдите самое заднее поле.",
-      "accept": [
-        "area_postrema"
-      ]
-    },
-    {
-      "id": "find-posterior-median",
-      "prompt": "Найдите заднюю срединную борозду.",
-      "accept": [
-        "posterior_median_sulcus"
-      ]
-    },
-    {
-      "id": "find-posterior-intermediate",
-      "prompt": "Найдите заднюю промежуточную борозду.",
-      "accept": [
+      "ru": "02 · Задняя промежуточная борозда",
+      "concepts": [
         "posterior_intermediate_sulcus"
-      ]
+      ],
+      "area": "n02-posterior-intermediate-sulcus"
     },
     {
-      "id": "find-posterolateral",
-      "prompt": "Найдите заднюю латеральную борозду.",
-      "accept": [
+      "ru": "03 · Обекс",
+      "concepts": [
+        "obex"
+      ],
+      "area": "n03-obex"
+    },
+    {
+      "ru": "04 · Задняя латеральная борозда",
+      "concepts": [
         "posterolateral_sulcus"
-      ]
+      ],
+      "area": "n04-posterolateral-sulcus"
     },
     {
-      "id": "find-sup-velum",
-      "prompt": "Найдите верхний мозговой парус.",
-      "accept": [
-        "sup_velum"
-      ]
+      "ru": "05 · Самое заднее поле",
+      "concepts": [
+        "area_postrema"
+      ],
+      "area": "n05-area-postrema"
     },
     {
-      "id": "find-sup-peduncle",
-      "prompt": "Найдите верхнюю мозжечковую ножку.",
-      "accept": [
-        "sup_peduncle"
-      ]
+      "ru": "06 · Треугольник блуждающего нерва",
+      "concepts": [
+        "vagal_trigone"
+      ],
+      "area": "n06-vagal-trigone"
     },
     {
-      "id": "find-middle-peduncle",
-      "prompt": "Найдите среднюю мозжечковую ножку.",
-      "accept": [
-        "middle_peduncle"
-      ]
+      "ru": "07 · Треугольник подъязычного нерва",
+      "concepts": [
+        "hypoglossal_trigone"
+      ],
+      "area": "n07-hypoglossal-trigone"
     },
     {
-      "id": "find-inferior-peduncle",
-      "prompt": "Найдите нижнюю мозжечковую ножку.",
-      "accept": [
+      "ru": "08 · Нижний мозговой парус",
+      "concepts": [
+        "inferior_medullary_velum"
+      ],
+      "area": "n08-inferior-medullary-velum"
+    },
+    {
+      "ru": "09 · Мозговые полоски IV желудочка",
+      "concepts": [
+        "striae"
+      ],
+      "area": "n09-medullary-striae"
+    },
+    {
+      "ru": "10 · Нижняя мозжечковая ножка",
+      "concepts": [
         "inferior_peduncle"
-      ]
+      ],
+      "area": "n10-inferior-cerebellar-peduncle"
+    },
+    {
+      "ru": "11 · Средняя мозжечковая ножка",
+      "concepts": [
+        "middle_peduncle"
+      ],
+      "area": "n11-middle-cerebellar-peduncle"
+    },
+    {
+      "ru": "12 · Блоковый нерв (IV)",
+      "concepts": [
+        "trochlear"
+      ],
+      "area": "n12-trochlear-nerve"
+    },
+    {
+      "ru": "13 · Ножка мозга",
+      "concepts": [
+        "cerebral_peduncle"
+      ],
+      "area": "n13-cerebral-peduncle"
+    },
+    {
+      "ru": "14 · Нижний холмик",
+      "concepts": [
+        "inf_colliculus"
+      ],
+      "area": "n14-inferior-colliculus"
+    },
+    {
+      "ru": "15 · Ручка нижнего холмика",
+      "concepts": [
+        "brachium_inf"
+      ],
+      "area": "n15-brachium-inferior-colliculus"
+    },
+    {
+      "ru": "16 · Уздечка верхнего мозгового паруса",
+      "concepts": [
+        "frenulum_sup_velum"
+      ],
+      "area": "n16-frenulum-superior-velum"
+    },
+    {
+      "ru": "17 · Верхний мозговой парус",
+      "concepts": [
+        "sup_velum"
+      ],
+      "area": "n17-superior-medullary-velum"
+    },
+    {
+      "ru": "18 · Голубоватое место",
+      "concepts": [
+        "locus_coeruleus"
+      ],
+      "area": "n18-locus-coeruleus"
+    },
+    {
+      "ru": "19 · Медиальное возвышение",
+      "concepts": [
+        "medial_eminence"
+      ],
+      "area": "n19-medial-eminence"
+    },
+    {
+      "ru": "20 · Лицевой бугорок",
+      "concepts": [
+        "facial_colliculus"
+      ],
+      "area": "n20-facial-colliculus"
+    },
+    {
+      "ru": "21 · Верхняя ямка",
+      "concepts": [
+        "fovea_superior"
+      ],
+      "area": "n21-superior-fovea"
+    },
+    {
+      "ru": "22 · Пограничная борозда",
+      "concepts": [
+        "sulcus_limitans"
+      ],
+      "area": "n22-sulcus-limitans"
+    },
+    {
+      "ru": "23 · Латеральная апертура IV желудочка",
+      "concepts": [
+        "lateral_aperture"
+      ],
+      "area": "n23-lateral-aperture"
+    },
+    {
+      "ru": "24 · Вестибулярное поле",
+      "concepts": [
+        "vestibular_area"
+      ],
+      "area": "n24-vestibular-area"
+    },
+    {
+      "ru": "25 · Нижняя ямка",
+      "concepts": [
+        "fovea_inferior"
+      ],
+      "area": "n25-inferior-fovea"
+    },
+    {
+      "ru": "26 · Бугорок тонкого ядра",
+      "concepts": [
+        "gracile_tubercle"
+      ],
+      "area": "n26-gracile-tubercle"
+    },
+    {
+      "ru": "27 · Бугорок клиновидного ядра",
+      "concepts": [
+        "cuneate_tubercle"
+      ],
+      "area": "n27-cuneate-tubercle"
+    },
+    {
+      "ru": "28 · Продолговатый мозг / боковой канатик",
+      "concepts": [
+        "myelencephalon_lateral_funiculus"
+      ],
+      "area": "n28-medulla-lateral-funiculus"
+    },
+    {
+      "ru": "29 · Клиновидный пучок",
+      "concepts": [
+        "cuneate_fasciculus"
+      ],
+      "area": "n29-cuneate-fasciculus"
+    },
+    {
+      "ru": "30 · Тонкий пучок",
+      "concepts": [
+        "gracile_fasciculus"
+      ],
+      "area": "n30-gracile-fasciculus"
     }
   ],
-  "theory": "Ромбовидная ямка образует дно четвёртого желудочка. Её верхняя часть относится к дорсальной поверхности моста, а нижняя — к дорсальной поверхности открытой части продолговатого мозга. По средней линии проходит срединная борозда; по обе стороны от неё располагаются медиальные возвышения. Пограничная борозда отделяет медиальное возвышение от латерального вестибулярного поля. В верхней части медиального возвышения находится лицевой бугорок, а поперёк ямки проходят мозговые полоски четвёртого желудочка.\n\nВ нижней части ромбовидной ямки расположены треугольники подъязычного и блуждающего нервов, самое заднее поле и обекс. Ниже ямки на дорсальной поверхности продолговатого мозга видны тонкий и клиновидный бугорки, разделённые задней промежуточной бороздой; по средней линии проходит задняя срединная борозда, латеральнее — задняя латеральная борозда. Сопоставьте эту поверхность с поперечным разрезом продолговатого мозга из иллюстрации № 35."
+  "questions": []
 }

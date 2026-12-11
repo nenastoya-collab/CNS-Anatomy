@@ -1,46 +1,30 @@
+/* Illustration 37: keep the standard fixed information card above the topic buttons. */
 #lesson37 { --card-space:218px; }
-#lesson37 .panel-content { padding:.45rem .55rem; }
-#lesson37 .card h2 { font-size:1.02rem; }
-#lesson37 #structure-card:not([hidden]) {height:218px;min-height:218px;max-height:218px;overflow:auto;box-sizing:border-box;}
-#lesson37 #topic-menu:not([hidden]) {
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  align-items:start;
-  gap:.35rem;
-  margin:.25rem 0 0;
+#lesson37 #structure-card {
+  display:block !important;
+  box-sizing:border-box;
+  height:218px;
+  min-height:218px !important;
+  max-height:218px;
+  flex:0 0 218px;
+  overflow-y:auto;
+  margin:0 0 .55rem;
 }
-#lesson37 #topic-menu h3 {
-  grid-column:1/-1;
-  margin:.22rem 0 0;
-  min-height:0;
-  font-size:.76rem;
-  line-height:1.1;
-  color:#355475;
+#lesson37 #structure-card h2 { margin:0 0 .2rem; font-size:1.02rem; line-height:1.2; }
+#lesson37 #structure-card #latin { display:block; margin:.18rem 0 .32rem; font-size:1.08rem; line-height:1.22; color:#07549d; font-weight:750; }
+#lesson37 #structure-card #description { display:block; margin:.2rem 0; font-size:.82rem; line-height:1.25; white-space:pre-line; }
+#lesson37 #structure-card .card-latin-associations {
+  display:block; margin-top:.32rem; padding:.26rem .42rem;
+  border:1px solid #b7d6ea; border-radius:.35rem; background:#e8f5ff;
 }
-#lesson37 #topic-menu button {
-  min-height:23px;
-  padding:.12rem .28rem;
-  font-size:.75rem;
-  line-height:1.12;
-  text-align:left;
-  white-space:normal;
-}
-#lesson37 #annotations > g[pointer-events="none"] > path {
-  stroke:#a3243d;
-  stroke-dasharray:none;
-  stroke-width:5px;
-  stroke-linecap:round;
-}
-@media(max-width:640px) {
+#lesson37 #topic-menu:not([hidden]) { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px; }
+#lesson37 #topic-menu button { min-height:26px; padding:.18rem .36rem; font-size:.78rem; line-height:1.2; text-align:left; background:#fff; color:#24374a; border:1px solid #aab9c7; box-shadow:none; }
+#lesson37 #topic-menu button[aria-pressed=true] { border:1px solid #d00000; color:#b00000; font-weight:650; }
+/* Preserve the source illustration; selection is only a thin red contour. */
+#lesson37 #color-layer,#lesson37 #annotations,#lesson37 #anatomy { display:none !important; }
+#lesson37 #original { opacity:1 !important; filter:none !important; }
+#lesson37 #marks .highlight { fill:none !important; stroke:#d00000 !important; stroke-width:1.2px !important; opacity:1 !important; stroke-opacity:1 !important; filter:none !important; vector-effect:non-scaling-stroke; }
+@media(max-width:680px) {
+  #lesson37 #structure-card { height:218px; min-height:218px !important; max-height:218px; flex-basis:218px; }
   #lesson37 #topic-menu:not([hidden]) { grid-template-columns:1fr; }
 }
-
-/* Scroll/layout correction: one page scroll; no nested vertical scroll in the iframe. */
-#lesson37 { height:auto !important; min-height:0 !important; display:block !important; }
-#lesson37 .workspace { height:auto !important; min-height:0 !important; align-items:stretch; }
-#lesson37 .viewport { height:auto !important; min-height:0 !important; overflow:visible; scrollbar-gutter:auto; }
-#lesson37 .viewport.zoomed { max-height:80vh; overflow:auto; }
-#lesson37 .panel { display:block !important; height:auto !important; min-height:0 !important; width:100%; min-width:0; background:#fff; }
-#lesson37 .panel-content { display:block !important; width:100%; min-width:0; height:auto !important; max-height:none !important; overflow:visible !important; background:#fff; }
-#lesson37 #topic-menu:not([hidden]) { width:100%; min-width:0; }
-#lesson37 #topic-menu button { box-sizing:border-box; width:100%; min-width:0; }

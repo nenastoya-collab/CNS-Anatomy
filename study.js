@@ -78,20 +78,11 @@
     '10': {
       titles:['Слева: миелиновое волокно','Справа: безмиелиновые волокна'],
       example:'На рисунке слева найдите один большой аксон в центре кольца миелина. Справа найдите несколько отдельных аксонов: они лежат в углублениях одной шванновской клетки. По этому признаку можно различить оба среза.'
-    },
-    '38': {
-      titles:['Дорсальная и вентральная части','Какие структуры и пути показаны'],
-      example:'Начните с трапециевидного тела — оно отделяет дорсальную часть моста от вентральной. Затем проследите слуховые структуры в дорсальной части и двигательные и межъядерные связи в вентральной.'
     }
   };
   const plan = teaching[page.key] || {};
   const glossary = CNS_LESSON_GLOSSARY.create();
   const frame = get('practice');
-  window.addEventListener('message', event => {
-    if (event.source !== frame.contentWindow || event.data?.type !== 'cns:frame-height') return;
-    const height = Number(event.data.height);
-    if (Number.isFinite(height) && height > 0) frame.style.height = Math.ceil(height) + 'px';
-  });
   let figureLoaded = false;
   let pendingStructure;
   function sendStructure() {
@@ -180,6 +171,7 @@
     theoryBlock(plan.titles?.[index] || (index === 0 ? 'Главное' : 'Как это связано'),text);
   }
   if (plan.example) theoryBlock('Что найти на рисунке',plan.example,true);
+
 
   const illustration = illustrationUrl(page);
   frame.src = illustration + (illustration.includes('?') ? '&' : '?') + 'lesson=1';

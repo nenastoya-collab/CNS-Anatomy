@@ -86,3 +86,26 @@ dd p { margin:.2rem 0; }
   .route-diagram { grid-template-columns:1fr; }
   .route-diagram li:not(:last-child):not(:nth-child(3))::after { display:none; }
 }
+
+/* Mobile/tablet reading flow: one page scroll, no sticky overlay or nested iframe scroll. */
+.theory-navigation { position:relative!important; top:auto!important; z-index:1; display:flex; flex-wrap:wrap; gap:.35rem; padding:.35rem; }
+.theory-navigation .jump { margin-left:auto; }
+#practice { height:1100px; min-height:1100px; }
+@media(max-width:900px) {
+  main { padding:.5rem; }
+  .lesson-title { margin:.55rem 0; }
+  #overview { max-width:none; }
+  #illustration { scroll-margin-top:.5rem; }
+  #practice { height:1250px; min-height:1250px; }
+}
+@media(max-width:540px) {
+  body { font-size:15px; }
+  .theory-navigation { position:relative!important; gap:.25rem; padding:.3rem; }
+  .theory-navigation > a,.theory-navigation .lesson-picker-wrap {
+    min-height:38px; padding:.3rem .48rem; font-size:.9rem;
+  }
+  .theory-navigation .jump { margin-left:auto; }
+  h1 { font-size:1.3rem; }
+  .theory-block { padding:.6rem .65rem; }
+  #practice { height:1350px; min-height:1350px; }
+}

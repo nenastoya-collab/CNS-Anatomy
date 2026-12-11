@@ -1,0 +1,60 @@
+name: Import CNS Anatomy archive
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Validate and unpack archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          ARCHIVE="CNS_Anatomy_01-37_GitHub_Pages.zip"
+          test -f "$ARCHIVE"
+          mkdir -p "$RUNNER_TEMP/cns-site"
+          unzip -q "$ARCHIVE" -d "$RUNNER_TEMP/cns-site"
+          test -f "$RUNNER_TEMP/cns-site/index.html"
+          test -f "$RUNNER_TEMP/cns-site/manifest.json"
+          python - <<'PY'
+          import json, pathlib
+          root = pathlib.Path("'"$RUNNER_TEMP"'/cns-site")
+          manifest = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
+          modules = manifest.get("illustrations", [])
+          if len(modules) != 37:
+              raise SystemExit(f"Expected 37 modules, found {len(modules)}")
+          missing = [m.get("data") for m in modules if not (root / m["data"]).is_file()]
+          if missing:
+              raise SystemExit("Missing module data files: " + ", ".join(missing))
+          print("Validated 37 modules and all referenced data files.")
+          PY
+
+      - name: Replace site files
+        shell: bash
+        run: |
+          set -euo pipefail
+          rsync -a --delete --exclude='.git/' --exclude='.github/' "$RUNNER_TEMP/cns-site/" ./
+
+      - name: Commit and push updated site
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "Update CNS Anatomy site to modules 1-37"
+          git push origin HEAD:main

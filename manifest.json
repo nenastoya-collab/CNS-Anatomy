@@ -191,6 +191,48 @@
       "title": "Белое вещество спинного мозга. Проводящие пути",
       "data": "illustrations/31_tracts/data.json",
       "page": "approved/31.html"
+    },
+    {
+      "id": "32_cavities",
+      "number": "32",
+      "title": "Общая топография ствола мозга",
+      "data": "illustrations/32_brainstem/32_cavities.json",
+      "page": "approved/32.html"
+    },
+    {
+      "id": "33_medulla_ventral",
+      "number": "33",
+      "title": "Продолговатый мозг (Medulla oblongata). Вентральная поверхность",
+      "data": "illustrations/33_medulla_ventral/data.json",
+      "page": "approved/33.html"
+    },
+    {
+      "id": "34_brainstem_ventral",
+      "number": "34",
+      "title": "Мозговой ствол и корешки черепных нервов. Вентральная поверхность",
+      "data": "illustrations/34_brainstem_ventral/data.json",
+      "page": "approved/34.html"
+    },
+    {
+      "id": "35_medulla_section",
+      "number": "35",
+      "title": "Поперечный разрез продолговатого мозга",
+      "data": "illustrations/35_medulla_section/data.json",
+      "approved": "approved/35.html"
+    },
+    {
+      "id": "36_corticospinal",
+      "number": "36",
+      "title": "Корково-спинномозговые пути",
+      "data": "illustrations/36_corticospinal/data.json",
+      "approved": "approved/36.html"
+    },
+    {
+      "id": "37_dorsal_brainstem",
+      "number": "37",
+      "title": "Дорсальная поверхность ствола мозга. Ромбовидная ямка",
+      "data": "illustrations/37_dorsal_brainstem/data.json",
+      "approved": "approved/37.html"
     }
   ]
 }

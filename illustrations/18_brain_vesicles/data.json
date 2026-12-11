@@ -18,17 +18,20 @@
     "prosencephalon": {
       "ru": "Передний мозговой пузырь",
       "la": "Prosencephalon",
-      "description": "Восприятие информации: от носа.\n\nРазделяется на два мозговых пузыря:\n\n1. Конечный мозг — Telencephalon.\nПолости: два боковых желудочка (ventriculus lateralis) — I левый, II правый.\nСостав: полушария мозга (hemisphaerium cerebri), мозолистое тело (corpus callosum), свод (fornix), прозрачная перегородка (septum pellucidum), передняя комиссура (commissura anterior).\n\n2. Промежуточный мозг — Diencephalon.\nПолость: III мозговой желудочек (ventriculus tertius).\nСостав: таламус (thalamus), гипоталамус, гипофиз (hypophysis), эпифиз (epiphysis, corpus pineale), серый бугор (tuber cinereum), воронка (infundibulum), перекрест зрительных нервов (chiasma opticum), концевая пластинка (lamina terminalis)."
+      "description": "Восприятие информации: от носа.\n\nРазделяется на два мозговых пузыря:\n\n1. Конечный мозг — Telencephalon.\nПолости: два боковых желудочка (ventriculus lateralis) — I левый, II правый.\nСостав: полушария мозга (hemisphaerium cerebri), мозолистое тело (corpus callosum), свод (fornix), прозрачная перегородка (septum pellucidum), передняя комиссура (commissura anterior).\n\n2. Промежуточный мозг — Diencephalon.\nПолость: III мозговой желудочек (ventriculus tertius).\nСостав: таламус (thalamus), гипоталамус, гипофиз (hypophysis), эпифиз (epiphysis, corpus pineale), серый бугор (tuber cinereum), воронка (infundibulum), перекрест зрительных нервов (chiasma opticum), концевая пластинка (lamina terminalis).",
+      "association": "Prosencephalon — передний мозговой пузырь. Ориентир — передняя сторона рисунка."
     },
     "mesencephalon": {
       "ru": "Средний мозговой пузырь",
       "la": "Mesencephalon",
-      "description": "Восприятие информации: от глаза.\n\nОстаётся средним мозгом — Mesencephalon.\nПолость: Сильвиев водопровод (Aqueductus Sylvii).\nСостав: четверохолмие — крыша среднего мозга (lamina quadrigemina), ножки мозга, покрышка (tegmentum)."
+      "description": "Восприятие информации: от глаза.\n\nОстаётся средним мозгом — Mesencephalon.\nПолость: Сильвиев водопровод (Aqueductus Sylvii).\nСостав: четверохолмие — крыша среднего мозга (lamina quadrigemina), ножки мозга, покрышка (tegmentum).",
+      "association": "Mesencephalon — средний мозг."
     },
     "rhombencephalon": {
       "ru": "Задний мозговой пузырь",
       "la": "Rhombencephalon",
-      "description": "Восприятие информации: от уха.\n\nРазделяется на два мозговых пузыря:\n\n1. Metencephalon — задний мозг.\n• Cerebellum — мозжечок (координация движений).\n• Pons — мост.\n\n2. Myelencephalon — продолговатый мозг.\n• Medulla oblongata — продолговатый мозг.\n\nПолость: IV мозговой желудочек (ventriculus quartus)."
+      "description": "Восприятие информации: от уха.\n\nРазделяется на два мозговых пузыря:\n\n1. Metencephalon — задний мозг.\n• Cerebellum — мозжечок (координация движений).\n• Pons — мост.\n\n2. Myelencephalon — продолговатый мозг.\n• Medulla oblongata — продолговатый мозг.\n\nПолость: IV мозговой желудочек (ventriculus quartus).",
+      "association": "Rhombencephalon — ромбовидный мозговой пузырь. Ориентир — задняя сторона рисунка."
     }
   },
   "areas": [

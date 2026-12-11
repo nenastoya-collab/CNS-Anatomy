@@ -1,0 +1,41 @@
+#lesson34 { height:100dvh !important; grid-template-rows:auto minmax(0,1fr) !important; }
+#lesson34 .workspace { align-items:stretch; grid-template-rows:minmax(0,1fr) !important; }
+#lesson34 .viewport { align-self:stretch; height:auto; }
+#lesson34 .panel { display:grid; grid-template-rows:auto auto minmax(0,1fr) !important; align-self:stretch; min-height:0; }
+#lesson34 .panel-content { overflow:auto !important; padding:.55rem .65rem; }
+#lesson34 .panel-reset { min-height:32px; }
+#lesson34 .toolbar { padding:.45rem .6rem; }
+#lesson34 .toolbar a { color:var(--accent); }
+#lesson34 .card h2 { font-size:1.05rem; }
+#lesson34 .card p { margin:.18rem 0; }
+#lesson34 #topic-menu { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px; }
+#lesson34 #topic-menu button { min-height:30px; padding:.22rem .4rem; line-height:1.22; font-size:.78rem; }
+#lesson34 .nerve-legend { display:flex; flex-wrap:wrap; gap:.25rem .8rem; font-size:.75rem; margin-top:.45rem; }
+#lesson34 .nerve-legend span::before { content:''; display:inline-block; width:.55rem; height:.55rem; border-radius:50%; margin-right:.28rem; background:currentColor; }
+#lesson34 .sensory { color:#0865ad; }
+#lesson34 .motor { color:#bb233d; }
+#lesson34 .mixed { color:#8037a0; }
+#lesson34 #status:empty { display:none; }
+#lesson34 #marks > path, #lesson34 #marks > g { pointer-events:none; }
+@media(max-width:680px) {
+  #lesson34 { height:auto !important; grid-template-rows:auto auto !important; }
+  #lesson34 .workspace { grid-template-rows:minmax(360px,65vh) auto !important; }
+}
+#lesson34 .panel { grid-template-rows:auto minmax(0,1fr) !important; }
+#lesson34 .panel-header { padding:.28rem .55rem; }
+#lesson34 .panel-header button, #lesson34 #reset { min-height:32px; padding:.25rem .5rem; }
+#lesson34 #description { font-size:.86rem; line-height:1.35; }
+#lesson34 .card .actions { margin-top:.15rem; }
+#lesson34 #topic-menu { margin:.4rem 0 0; }
+#lesson34 #topic-menu button { min-height:28px; padding:.16rem .35rem; }
+#lesson34 .card .actions:has(#reveal[hidden]):has(#related:empty) { display:none; }
+#lesson34 .card #latin { color:#07549d; font-size:1.18rem; font-weight:750; line-height:1.25; }
+#lesson34 .card #latin a { color:inherit !important; font-size:inherit !important; font-weight:inherit !important; }
+#lesson34 #annotations .annotation text { fill:#17283f; stroke:#fff; stroke-width:6px; }
+#lesson34 .toolbar { column-gap:.6rem; }
+#lesson34 #topic-menu { grid-auto-flow:row dense; align-items:start; }
+#lesson34 #topic-menu > button { grid-column:1; }
+#lesson34 #topic-menu > button[data-topic-type] { grid-column:2; }
+
+#lesson34 #topic-menu button { min-height:25px; }
+#lesson34 .nerve-legend { margin-top:.3rem; }

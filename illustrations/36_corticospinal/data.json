@@ -1,0 +1,287 @@
+{
+  "formatVersion": 1,
+  "id": "36_corticospinal",
+  "title": "Корково-спинномозговые пути",
+  "image": {
+    "file": "image.webp",
+    "width": 2471,
+    "height": 1292,
+    "viewBox": [
+      0,
+      0,
+      2471,
+      1292
+    ],
+    "alt": "Корково-спинномозговые пути"
+  },
+  "concepts": {
+    "cortex": {
+      "ru": "Предцентральная извилина",
+      "la": "Gyrus precentralis",
+      "description": "Начало сознательного двигательного пути в коре.",
+      "menuType": "motor"
+    },
+    "capsule": {
+      "ru": "Внутренняя капсула",
+      "la": "Capsula interna",
+      "description": "Волокна сходятся в компактный пучок и идут вниз.",
+      "menuType": "motor"
+    },
+    "midbrain": {
+      "ru": "Ножки мозга",
+      "la": "Pedunculi cerebri",
+      "description": "Двигательные волокна проходят через средний мозг.",
+      "menuType": "motor"
+    },
+    "pons": {
+      "ru": "Основание моста",
+      "la": "Basis pontis",
+      "description": "В мосту волокна проходят отдельными пучками.",
+      "menuType": "motor"
+    },
+    "pyramid": {
+      "ru": "Пирамиды",
+      "la": "Pyramides medullae oblongatae",
+      "description": "В продолговатом мозге нисходящие волокна образуют пирамиды.",
+      "menuType": "motor"
+    },
+    "cross": {
+      "ru": "Перекрёст пирамид",
+      "la": "Decussatio pyramidum",
+      "description": "На нижней границе продолговатого мозга большинство волокон переходит на противоположную сторону.",
+      "menuType": "motor"
+    },
+    "lateral": {
+      "ru": "Латеральный корково-спинномозговой путь",
+      "la": "Tractus corticospinalis lateralis",
+      "description": "Сознательный двигательный путь. После перекрёста пирамид идёт в боковом канатике спинного мозга и участвует в управлении мышцами туловища и конечностей.",
+      "menuType": "motor"
+    },
+    "anterior": {
+      "ru": "Передний корково-спинномозговой путь",
+      "la": "Tractus corticospinalis anterior",
+      "description": "Сознательный двигательный путь. Волокна не перекрещиваются в пирамидах, идут в переднем канатике; многие переходят на другую сторону на уровне спинного мозга.",
+      "menuType": "motor"
+    },
+    "horn": {
+      "ru": "Передний рог спинного мозга",
+      "la": "Cornu anterius medullae spinalis",
+      "description": "Двигательная команда передаётся мотонейронам переднего рога, аксоны которых выходят к скелетным мышцам.",
+      "menuType": "motor"
+    }
+  },
+  "areas": [
+    {
+      "id": "cortex",
+      "concept": "cortex",
+      "path": "M370 207 Q490 230 495 265 M420 170 Q480 210 495 265 M475 145 L495 265 M508 140 L495 265 M556 134 Q510 200 495 265 M590 154 Q530 210 495 265 M606 185 Q540 210 495 265 M610 240 Q540 220 495 265",
+      "line": true,
+      "hitStroke": 30,
+      "priority": 20,
+      "color": "transparent",
+      "highlightColor": "#a3243d"
+    },
+    {
+      "id": "capsule",
+      "concept": "capsule",
+      "path": "M487 270 Q490 360 514 439",
+      "line": true,
+      "hitStroke": 30,
+      "priority": 20,
+      "color": "transparent",
+      "highlightColor": "#a3243d"
+    },
+    {
+      "id": "midbrain",
+      "concept": "midbrain",
+      "path": "M510 450 L541 618",
+      "line": true,
+      "hitStroke": 30,
+      "priority": 20,
+      "color": "transparent",
+      "highlightColor": "#a3243d"
+    },
+    {
+      "id": "pons",
+      "concept": "pons",
+      "path": "M535 640 Q553 690 610 735",
+      "line": true,
+      "hitStroke": 30,
+      "priority": 20,
+      "color": "transparent",
+      "highlightColor": "#a3243d"
+    },
+    {
+      "id": "pyramid",
+      "concept": "pyramid",
+      "path": "M550 765 Q590 810 625 865 M2139 80 L2139 300 M1658 335 L1658 420",
+      "line": true,
+      "hitStroke": 30,
+      "priority": 20,
+      "color": "transparent",
+      "highlightColor": "#a3243d"
+    },
+    {
+      "id": "cross",
+      "concept": "cross",
+      "path": "M605 895 L591 985 M610 995 L706 921 M2139 330 L2139 525 L2080 580 L2030 755 M1658 420 L1605 490",
+      "line": true,
+      "hitStroke": 30,
+      "priority": 20,
+      "color": "transparent",
+      "highlightColor": "#a3243d"
+    },
+    {
+      "id": "lateral",
+      "concept": "lateral",
+      "path": "M705 925 L708 1067 M2030 755 L2025 775 L2020 1045 M1605 490 L1605 918",
+      "line": true,
+      "hitStroke": 30,
+      "priority": 20,
+      "color": "transparent",
+      "highlightColor": "#a3243d"
+    },
+    {
+      "id": "anterior",
+      "concept": "anterior",
+      "path": "M585 1038 Q610 1080 624 1145 M2158 335 L2158 590 L2150 830 L2138 1115 M1678 335 L1678 978 L1575 978",
+      "line": true,
+      "hitStroke": 30,
+      "priority": 20,
+      "color": "transparent",
+      "highlightColor": "#a3243d"
+    },
+    {
+      "id": "horn",
+      "concept": "horn",
+      "path": "M708 1067 L696 1100 L715 1122 M2025 775 L2058 819 L1984 866 M2020 1045 L2047 1108 L1985 1170",
+      "line": true,
+      "hitStroke": 30,
+      "priority": 20,
+      "color": "transparent",
+      "highlightColor": "#a3243d"
+    }
+  ],
+  "menu": [
+    {
+      "ru": "Предцентральная извилина",
+      "concepts": [
+        "cortex"
+      ]
+    },
+    {
+      "ru": "Внутренняя капсула",
+      "concepts": [
+        "capsule"
+      ]
+    },
+    {
+      "ru": "Ножки мозга",
+      "concepts": [
+        "midbrain"
+      ]
+    },
+    {
+      "ru": "Основание моста",
+      "concepts": [
+        "pons"
+      ]
+    },
+    {
+      "ru": "Пирамиды",
+      "concepts": [
+        "pyramid"
+      ]
+    },
+    {
+      "ru": "Перекрёст пирамид",
+      "concepts": [
+        "cross"
+      ]
+    },
+    {
+      "ru": "Латеральный корково-спинномозговой путь",
+      "concepts": [
+        "lateral"
+      ]
+    },
+    {
+      "ru": "Передний корково-спинномозговой путь",
+      "concepts": [
+        "anterior"
+      ]
+    },
+    {
+      "ru": "Передний рог спинного мозга",
+      "concepts": [
+        "horn"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "find-cortex",
+      "prompt": "Найдите: Предцентральная извилина.",
+      "accept": [
+        "cortex"
+      ]
+    },
+    {
+      "id": "find-capsule",
+      "prompt": "Найдите: Внутренняя капсула.",
+      "accept": [
+        "capsule"
+      ]
+    },
+    {
+      "id": "find-midbrain",
+      "prompt": "Найдите: Ножки мозга.",
+      "accept": [
+        "midbrain"
+      ]
+    },
+    {
+      "id": "find-pons",
+      "prompt": "Найдите: Основание моста.",
+      "accept": [
+        "pons"
+      ]
+    },
+    {
+      "id": "find-pyramid",
+      "prompt": "Найдите: Пирамиды.",
+      "accept": [
+        "pyramid"
+      ]
+    },
+    {
+      "id": "find-cross",
+      "prompt": "Найдите: Перекрёст пирамид.",
+      "accept": [
+        "cross"
+      ]
+    },
+    {
+      "id": "find-lateral",
+      "prompt": "Найдите: Латеральный корково-спинномозговой путь.",
+      "accept": [
+        "lateral"
+      ]
+    },
+    {
+      "id": "find-anterior",
+      "prompt": "Найдите: Передний корково-спинномозговой путь.",
+      "accept": [
+        "anterior"
+      ]
+    },
+    {
+      "id": "find-horn",
+      "prompt": "Найдите: Передний рог спинного мозга.",
+      "accept": [
+        "horn"
+      ]
+    }
+  ],
+  "theory": "Корково-спинномозговой путь (tractus corticospinalis) — главный сознательный пирамидный путь. От коры волокна идут через внутреннюю капсулу, средний мозг и мост к пирамидам продолговатого мозга. На нижней границе продолговатого мозга происходит перекрёст пирамид (decussatio pyramidum). Латеральный путь проходит в боковом канатике, передний — в переднем канатике спинного мозга. Двигательная команда передаётся мотонейронам переднего рога."
+}

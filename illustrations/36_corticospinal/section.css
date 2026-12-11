@@ -1,0 +1,7 @@
+#lesson36 { --card-space:218px; }
+#lesson36 .panel-content { padding:.45rem .55rem; }
+#lesson36 .card h2 { font-size:1.02rem; }
+#lesson36 #structure-card:not([hidden]) {height:218px;min-height:218px;max-height:218px;overflow:auto;box-sizing:border-box;}
+#lesson36 #topic-menu:not([hidden]) {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem;margin:.25rem 0 0;}
+#lesson36 #topic-menu button {min-height:23px;padding:.12rem .28rem;font-size:.75rem;line-height:1.12;}
+@media(max-width:640px){#lesson36 #topic-menu:not([hidden]){grid-template-columns:repeat(2,minmax(0,1fr));}}

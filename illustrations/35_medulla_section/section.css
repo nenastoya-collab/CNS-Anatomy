@@ -1,0 +1,55 @@
+#lesson35 { --card-space:218px; }
+#lesson35 .panel-content { padding:.45rem .55rem; }
+#lesson35 .card h2 { font-size:1.02rem; }
+#lesson35 #topic-menu:not([hidden]) {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  align-items:start;
+  gap:.35rem;
+  margin:.25rem 0 0;
+}
+#lesson35 .structure-column {
+  display:grid;
+  gap:3px;
+  align-content:start;
+  min-width:0;
+}
+#lesson35 .structure-column h3 {
+  margin:0;
+  min-height:2.2em;
+  display:flex;
+  align-items:center;
+  font-size:.76rem;
+  line-height:1.1;
+  overflow-wrap:anywhere;
+}
+#lesson35 .structure-column[data-group=motor] h3 { color:#a3243d; }
+#lesson35 .structure-column[data-group=sensory] h3 { color:#07549d; }
+#lesson35 .structure-column[data-group=neutral] h3 { color:#355475; }
+#lesson35 #topic-menu button {
+  min-height:23px;
+  padding:.12rem .28rem;
+  font-size:.75rem;
+  line-height:1.12;
+}
+#lesson35 #annotations > g[pointer-events="none"] > path {
+  stroke:#a3243d;
+  stroke-dasharray:none;
+  stroke-width:5px;
+  stroke-linecap:round;
+}
+@media(max-width:640px) {
+  #lesson35 #topic-menu:not([hidden]) { grid-template-columns:1fr; }
+  #lesson35 .structure-column h3 { min-height:0; }
+}
+#motor-route:not([hidden]){display:grid;grid-template-columns:minmax(0,2fr) minmax(230px,1fr);gap:12px;height:calc(100dvh - 125px);min-height:0;align-items:stretch}
+#motor-route[hidden],#lesson35 .workspace[hidden]{display:none!important}
+.motor-pictures{display:grid;grid-template-columns:1fr 1fr;gap:8px;min-height:0}
+.motor-figure{position:relative;min-width:0;min-height:0;display:grid;place-items:center;background:white;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.motor-figure img,.motor-figure svg{grid-area:1/1;width:100%;height:100%;object-fit:contain;min-height:0;max-height:100%}
+.motor-figure svg{position:absolute;inset:0;pointer-events:none}
+.motor-figure rect{pointer-events:all;cursor:pointer;fill:transparent;stroke:transparent;stroke-width:5}
+.motor-figure rect.active,.motor-figure rect:focus{stroke:#a3243d;fill:#a3243d;fill-opacity:.09;outline:none}
+.motor-info{overflow:auto;padding:10px;border:1px solid var(--line);border-radius:8px;min-height:0}
+.motor-info h2,.motor-info h3{margin:.25rem 0}.motor-info nav{display:grid;gap:3px;margin:.6rem 0}.motor-info nav button{text-align:left;padding:.25rem .4rem}.motor-info nav button[aria-pressed=true]{background:#a3243d;color:white}.motor-info>button{margin:.3rem .2rem .2rem 0}
+@media(max-width:680px){#motor-route:not([hidden]){height:auto;grid-template-columns:1fr}.motor-pictures{height:65vh}}

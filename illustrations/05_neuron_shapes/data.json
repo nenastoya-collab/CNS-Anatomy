@@ -12,57 +12,68 @@
     "soma": {
       "ru": "Тело нейрона",
       "la": "Perikaryon",
-      "description": ""
+      "description": "Тело нейрона содержит ядро и органеллы, обеспечивающие обмен веществ и синтез белков.",
+      "association": "Perikaryon — тело нейрона."
     },
     "cyto": {
       "ru": "Цитоплазма",
       "la": "Cytoplasma",
-      "description": ""
+      "description": "Цитоплазма содержит органеллы и цитоскелет. В теле нейрона группы гранулярной ЭПС и рибосом образуют вещество Ниссля.",
+      "association": "Cytoplasma — цитоплазма."
     },
     "nucleus": {
       "ru": "Ядро",
       "la": "Nucleus",
-      "description": ""
+      "description": "Ядро содержит ДНК. В нейроне оно обычно крупное и светлое, с заметным ядрышком.",
+      "association": "Nucleus — ядро. В нервной системе ядро — группа тел нейронов."
     },
     "nucleolus": {
       "ru": "Ядрышко",
       "la": "Nucleolus",
-      "description": ""
+      "description": "В ядрышке синтезируется рибосомная РНК и собираются субъединицы рибосом.",
+      "association": "Nucleolus — ядрышко."
     },
     "dendrite": {
       "ru": "Дендриты",
       "la": "Dendritae",
-      "description": ""
+      "description": "Дендриты принимают сигналы от других клеток и передают их в сторону тела нейрона.",
+      "association": "Dendritae — дендриты. Как ветви дерева: увеличивают площадь приёма сигналов."
     },
     "axon": {
       "ru": "Аксон",
       "la": "Axon",
-      "description": ""
+      "description": "Отросток, который проводит импульсы к другим нейронам, мышечным или железистым клеткам.",
+      "association": "Axon — ось. Как провод: принимает сигнал у начала и проводит к окончаниям."
     },
     "shape_1": {
       "ru": "Звёздчатый нейрон",
       "la": "Neuron stellatum",
-      "description": ""
+      "description": "Клетка с отростками, расходящимися от тела в разные стороны и образующими звездообразный контур.",
+      "association": "Neuron stellatum — звёздчатый нейрон."
     },
     "shape_2": {
       "ru": "Пирамидный нейрон",
       "la": "Neuron pyramidale",
-      "description": ""
+      "description": "Клетка с телом в форме пирамиды. Длинный верхушечный дендрит отходит от вершины, более короткие дендриты — от основания и боковых поверхностей.",
+      "association": "Neuron pyramidale — пирамидный нейрон."
     },
     "shape_3": {
       "ru": "Шаровидный нейрон",
       "la": "Neuron sphaericum",
-      "description": ""
+      "description": "Клетка с округлым телом. Название описывает форму тела, показанную на рисунке.",
+      "association": "Neuron sphaericum — шаровидный нейрон."
     },
     "shape_4": {
       "ru": "Грушевидный нейрон (клетка Пуркинье)",
       "la": "Neuron piriforme",
-      "description": ""
+      "description": "Нейрон коры мозжечка с грушевидным телом. Его дендриты разветвляются веером в одной плоскости.",
+      "association": "Neuron piriforme — грушевидный нейрон (клетка пуркинье)."
     },
     "shape_5": {
       "ru": "Веретенообразный нейрон",
       "la": "Neuron fusiforme",
-      "description": ""
+      "description": "Нейрон с вытянутым телом, которое сужается к двум полюсам.",
+      "association": "Neuron fusiforme — веретенообразный нейрон."
     }
   },
   "areas": [
@@ -395,5 +406,78 @@
       "fontSize": 30
     }
   ],
-  "groupControls": "annotations"
+  "groupControls": "annotations",
+  "menu": [
+    {
+      "ru": "Звёздчатый нейрон",
+      "concepts": [
+        "shape_1"
+      ],
+      "group": "shape_1"
+    },
+    {
+      "ru": "Пирамидный нейрон",
+      "concepts": [
+        "shape_2"
+      ],
+      "group": "shape_2"
+    },
+    {
+      "ru": "Шаровидный нейрон",
+      "concepts": [
+        "shape_3"
+      ],
+      "group": "shape_3"
+    },
+    {
+      "ru": "Грушевидный нейрон (клетка Пуркинье)",
+      "concepts": [
+        "shape_4"
+      ],
+      "group": "shape_4"
+    },
+    {
+      "ru": "Веретенообразный нейрон",
+      "concepts": [
+        "shape_5"
+      ],
+      "group": "shape_5"
+    },
+    {
+      "ru": "Тело нейрона",
+      "concepts": [
+        "soma"
+      ]
+    },
+    {
+      "ru": "Цитоплазма",
+      "concepts": [
+        "cyto"
+      ]
+    },
+    {
+      "ru": "Ядро",
+      "concepts": [
+        "nucleus"
+      ]
+    },
+    {
+      "ru": "Ядрышко",
+      "concepts": [
+        "nucleolus"
+      ]
+    },
+    {
+      "ru": "Дендриты",
+      "concepts": [
+        "dendrite"
+      ]
+    },
+    {
+      "ru": "Аксон",
+      "concepts": [
+        "axon"
+      ]
+    }
+  ]
 }

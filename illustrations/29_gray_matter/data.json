@@ -18,72 +18,89 @@
     "white": {
       "ru": "Белое вещество",
       "la": "Substantia alba",
-      "description": "Располагается вокруг серого вещества."
+      "description": "Располагается вокруг серого вещества.",
+      "cardText": "Располагается вокруг серого вещества.\nЛатынь и ассоциации: Substantia — вещество; alba — белое; альбинос"
     },
     "gray": {
       "ru": "Серое вещество",
       "la": "Substantia grisea",
-      "description": "Располагается в центре поперечного среза."
+      "description": "Располагается в центре поперечного среза.",
+      "cardText": "Располагается в центре поперечного среза.\nЛатынь и ассоциации: Substantia — вещество; grisea — серое"
     },
     "post": {
       "ru": "Задний канатик",
       "la": "Funiculus posterior",
-      "description": "Между задней срединной и задней боковой бороздами."
+      "description": "Между задней срединной и задней боковой бороздами.",
+      "cardText": "Между задней срединной и задней боковой бороздами.\nЛатынь и ассоциации: Funiculus — funis — верёвка; маленький канат; posterior — post — после, позади"
     },
     "lat": {
       "ru": "Боковой канатик",
       "la": "Funiculus lateralis",
-      "description": "Между задней и передней боковыми бороздами."
+      "description": "Между задней и передней боковыми бороздами.",
+      "cardText": "Между задней и передней боковыми бороздами.\nЛатынь и ассоциации: Funiculus — funis — верёвка; маленький канат; lateralis — latus — бок"
     },
     "ant": {
       "ru": "Передний канатик",
       "la": "Funiculus anterior",
-      "description": "Между передней срединной щелью и передней боковой бороздой."
+      "description": "Между передней срединной щелью и передней боковой бороздой.",
+      "cardText": "Между передней срединной щелью и передней боковой бороздой.\nЛатынь и ассоциации: Funiculus — funis — верёвка; маленький канат; anterior — ante — перед"
     },
     "dorsal": {
       "ru": "Задний рог",
       "la": "Cornu posterius",
-      "description": "Содержит тела вставочных нейронов."
+      "description": "Содержит тела вставочных нейронов.",
+      "menuType": "sensory",
+      "cardText": "Содержит тела вставочных нейронов.\nЛатынь и ассоциации: Cornu — рог; posterius — post — позади"
     },
     "ventral": {
       "ru": "Передний рог",
       "la": "Cornu anterius",
-      "description": "Содержит тела двигательных нейронов."
+      "description": "Содержит тела двигательных нейронов.",
+      "menuType": "motor",
+      "cardText": "Содержит тела двигательных нейронов.\nЛатынь и ассоциации: Cornu — рог; anterius — ante — перед"
     },
     "lateral": {
       "ru": "Боковой рог",
       "la": "Cornu laterale",
-      "description": "Выражен в тораколюмбальных сегментах (грудных и поясничных). Содержит тела вставочных нейронов вегетативной нервной системы."
+      "description": "Выражен в тораколюмбальных сегментах (грудных и поясничных). Содержит тела вставочных нейронов вегетативной нервной системы.",
+      "menuType": "autonomic",
+      "cardText": "Выражен в тораколюмбальных сегментах (грудных и поясничных). Содержит тела вставочных нейронов вегетативной нервной системы.\nЛатынь и ассоциации: Cornu — рог; laterale — latus — бок"
     },
     "canal": {
       "ru": "Центральный канал",
       "la": "Canalis centralis",
-      "description": "В центре серого вещества."
+      "description": "В центре серого вещества.",
+      "cardText": "В центре серого вещества.\nЛатынь и ассоциации: Canalis — канал; centralis — centrum — центр"
     },
     "median": {
       "ru": "Задняя срединная борозда",
       "la": "Sulcus medianus posterior",
-      "description": ""
+      "description": "",
+      "cardText": "\nЛатынь и ассоциации: Sulcus — борозда; medianus — medius — средний; posterior — post — после, позади"
     },
     "inter": {
       "ru": "Задняя промежуточная борозда",
       "la": "Sulcus intermedius posterior",
-      "description": ""
+      "description": "",
+      "cardText": "\nЛатынь и ассоциации: Sulcus — борозда; intermedius — inter — между, medius — средний; posterior — post — после, позади"
     },
     "postlat": {
       "ru": "Задняя боковая борозда",
       "la": "Sulcus lateralis posterior",
-      "description": ""
+      "description": "",
+      "cardText": "\nЛатынь и ассоциации: Sulcus — борозда; lateralis — latus — бок; posterior — post — после, позади"
     },
     "antlat": {
       "ru": "Передняя боковая борозда",
       "la": "Sulcus lateralis anterior",
-      "description": ""
+      "description": "",
+      "cardText": "\nЛатынь и ассоциации: Sulcus — борозда; lateralis — latus — бок; anterior — ante — перед"
     },
     "fissure": {
       "ru": "Передняя срединная щель",
       "la": "Fissura mediana anterior",
-      "description": ""
+      "description": "",
+      "cardText": "\nЛатынь и ассоциации: Fissura — findere — расщеплять; щель; mediana — medius — средний; anterior — ante — перед"
     }
   },
   "areas": [

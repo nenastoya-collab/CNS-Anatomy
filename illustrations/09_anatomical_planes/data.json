@@ -17,62 +17,74 @@
     "sagittal": {
       "ru": "Срединная (сагиттальная) плоскость",
       "la": "Planum medianum (sagittale)",
-      "description": ""
+      "description": "Сагиттальная плоскость делит тело на правую и левую части. Срединная сагиттальная плоскость проходит по середине тела.",
+      "association": "Planum — плоскость, medianum — срединный. Ищите ближе к средней линии."
     },
     "frontal": {
       "ru": "Фронтальная плоскость",
       "la": "Planum frontale",
-      "description": ""
+      "description": "Вертикальная плоскость, которая делит тело на переднюю и заднюю части.",
+      "association": "Planum — плоскость, frontale — фронтальный. Представьте прозрачную плоскость, которая проходит через тело."
     },
     "horizontal": {
       "ru": "Горизонтальная плоскость",
       "la": "Planum horizontale",
-      "description": ""
+      "description": "Поперечная плоскость, которая делит тело на верхнюю и нижнюю части.",
+      "association": "Planum — плоскость, horizontale — горизонтальный. Представьте прозрачную плоскость, которая проходит через тело."
     },
     "vertical": {
       "ru": "Вертикальная ось",
       "la": "Axis verticalis",
-      "description": ""
+      "description": "Ось, проходящая в направлении от головы к стопам, перпендикулярно горизонтальной плоскости.",
+      "association": "Axis — ось."
     },
     "superior": {
       "ru": "Верхний",
       "la": "Superior",
-      "description": ""
+      "description": "Ближе к голове или выше другой структуры. Например, плечо расположено выше локтя.",
+      "association": "Superior — верхний."
     },
     "inferior": {
       "ru": "Нижний",
       "la": "Inferior",
-      "description": ""
+      "description": "Ближе к стопам или ниже другой структуры. Например, колено расположено ниже таза.",
+      "association": "Inferior — нижний."
     },
     "anterior": {
       "ru": "Передний",
       "la": "Anterior / Ventralis",
-      "description": ""
+      "description": "Ближе к передней поверхности тела. Например, грудина расположена спереди от сердца.",
+      "association": "Anterior — передний, Ventralis — передний. Ориентир — передняя сторона рисунка."
     },
     "posterior": {
       "ru": "Задний",
       "la": "Posterior / Dorsalis",
-      "description": ""
+      "description": "Ближе к задней поверхности тела. Например, позвоночник расположен сзади от сердца.",
+      "association": "Posterior — задний, Dorsalis — задний. Ориентир — задняя сторона рисунка."
     },
     "dexter": {
       "ru": "Правый",
       "la": "Dexter",
-      "description": ""
+      "description": "На правой стороне тела самого человека, показанного на схеме.",
+      "association": "Dexter — правый."
     },
     "sinister": {
       "ru": "Левый",
       "la": "Sinister",
-      "description": ""
+      "description": "На левой стороне тела самого человека, показанного на схеме.",
+      "association": "Sinister — левый."
     },
     "medialis": {
       "ru": "Медиальный",
       "la": "Medialis",
-      "description": ""
+      "description": "Ближе к срединной плоскости тела. Например, нос расположен медиальнее глаза.",
+      "association": "Medialis — медиальный, ближе к середине. Ищите ближе к средней линии."
     },
     "lateralis": {
       "ru": "Боковой",
       "la": "Lateralis",
-      "description": ""
+      "description": "Дальше от срединной плоскости тела. Например, ухо расположено латеральнее глаза.",
+      "association": "Lateralis — латеральный, ближе к боку. Ищите сбоку, дальше от средней линии."
     }
   },
   "areas": [
@@ -526,5 +538,6 @@
         "lateralis"
       ]
     }
-  ]
+  ],
+  "highlightSelectedAnnotations": true
 }

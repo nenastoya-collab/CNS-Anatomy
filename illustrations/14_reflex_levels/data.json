@@ -18,82 +18,103 @@
     "cortical": {
       "ru": "Кортикальный",
       "la": "Cortex cerebri",
-      "description": "Высший уровень замыкания. Сознательный уровень: сложные осознаваемые и целенаправленные функции, обработка информации."
+      "description": "Высший уровень замыкания. Сознательный уровень: сложные осознаваемые и целенаправленные функции, обработка информации.",
+      "association": "cerebri — большого мозга."
     },
     "diencephalic": {
       "ru": "Диэнцефальный",
       "la": "Diencephalon",
-      "description": "Промежуточный мозг."
+      "description": "Промежуточный мозг.",
+      "association": "Diencephalon — промежуточный мозг."
     },
     "mesencephalic": {
       "ru": "Мезэнцефальный",
       "la": "Mesencephalon",
-      "description": "Средний мозг."
+      "description": "Средний мозг.",
+      "association": "Mesencephalon — средний мозг."
     },
     "tectal": {
       "ru": "Тектальный",
       "la": "Tectum mesencephali",
-      "description": "Крыша среднего мозга."
+      "description": "Крыша среднего мозга.",
+      "association": "Tectum mesencephali — тектальный."
     },
     "bulbar": {
       "ru": "Бульбарный",
       "la": "Medulla oblongata",
-      "description": "Продолговатый мозг. Сетевидная (ретикулярная) формация: рыхло расположенные нейроны; доминирует над спинным мозгом."
+      "description": "Продолговатый мозг. Сетевидная (ретикулярная) формация: рыхло расположенные нейроны; доминирует над спинным мозгом.",
+      "association": "Medulla — мозговое вещество, oblongata — удлинённая. От моста этот отдел постепенно сужается к спинному мозгу."
     },
     "spinal": {
       "ru": "Спинальный",
       "la": "Medulla spinalis",
-      "description": "В спинном мозге; бесконтрольный уровень реагирования (реакция рефлекторная)."
+      "description": "В спинном мозге; бесконтрольный уровень реагирования (реакция рефлекторная).",
+      "association": "Medulla — мозговое вещество, spinalis — спинномозговой."
     },
     "gray_matter": {
       "ru": "Серое вещество",
       "la": "Substantia grisea",
-      "description": ""
+      "description": "В спинном мозге образует рога. Содержит тела нейронов, их отростки, синапсы и глию.",
+      "association": "Substantia — вещество, grisea — серая."
     },
     "central_canal": {
       "ru": "Центральный канал",
       "la": "Canalis centralis",
-      "description": ""
+      "description": "Узкий канал внутри серого вещества спинного мозга. Содержит ликвор и выстлан эпендимой.",
+      "association": "Canalis — канал, centralis — центральный. Ориентир — полость внутри окружающей ткани."
     },
     "reticular": {
       "ru": "Сетевидная формация продолговатого мозга",
       "la": "Formatio reticularis",
-      "description": "Рыхло расположенные нейроны; доминирует над спинным мозгом."
+      "description": "Рыхло расположенные нейроны; доминирует над спинным мозгом.",
+      "association": "Formatio reticularis — сетевидная формация продолговатого мозга."
     },
     "interneuron": {
       "ru": "Вставочные нейроны",
       "la": "Neurona intermedia",
-      "description": "Кондукторы."
+      "description": "Кондукторы.",
+      "association": "Neurona intermedia — вставочные нейроны."
     },
     "motor_neuron": {
       "ru": "Двигательный нейрон",
       "la": "Neuron motorium",
-      "description": "Передаёт сигнал к эффектору."
+      "description": "Передаёт сигнал к эффектору.",
+      "menuType": "motor",
+      "association": "Neuron motorium — двигательный нейрон. Стрелка идёт от центральной нервной системы к рабочему органу."
     },
     "effector": {
       "ru": "Эффектор — мышца",
       "la": "Musculus",
-      "description": "Рабочий орган."
+      "description": "Рабочий орган.",
+      "association": "Musculus — эффектор — мышца."
     },
     "sensory_neuron": {
       "ru": "Чувствительный нейрон",
       "la": "Neuron sensorium",
-      "description": "Проводит сигнал от рецептора через спинномозговой ганглий в задний рог."
+      "description": "Проводит сигнал от рецептора через спинномозговой ганглий в задний рог.",
+      "menuType": "sensory",
+      "association": "Neuron sensorium — чувствительный нейрон. Стрелка идёт от рецептора к центральной нервной системе."
     },
     "descending": {
       "ru": "Нисходящий двигательный путь",
       "la": "Via motoria descendens",
-      "description": "Передаёт управляющие сигналы от вышележащих отделов к спинному мозгу."
+      "description": "Передаёт управляющие сигналы от вышележащих отделов к спинному мозгу.",
+      "menuType": "motor",
+      "association": "Via motoria descendens — нисходящий двигательный путь. Стрелка идёт от центральной нервной системы к рабочему органу."
     },
     "ascending": {
       "ru": "Восходящая чувствительная цепь",
       "la": "Via sensoria ascendens",
-      "description": "Передаёт чувствительную информацию к вышележащим отделам ЦНС."
+      "description": "Передаёт чувствительную информацию к вышележащим отделам ЦНС.",
+      "menuType": "sensory",
+      "association": "Via sensoria ascendens — восходящая чувствительная цепь. Стрелка идёт от рецептора к центральной нервной системе."
     },
     "ganglion": {
       "ru": "Спинномозговой ганглий",
       "la": "Ganglion spinale",
-      "description": "Тело чувствительного нейрона."
+      "description": "Тело чувствительного нейрона.",
+      "menuType": "sensory",
+      "association": "Ganglion — узел."
     }
   },
   "areas": [
@@ -468,5 +489,7 @@
         "spinal"
       ]
     }
-  ]
+  ],
+  "highlightSelectedAnnotations": true,
+  "emphasizeSelection": true
 }

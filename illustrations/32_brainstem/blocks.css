@@ -1,0 +1,7 @@
+#lesson32 .toolbar { gap:.35rem .6rem; padding:.45rem .6rem; }
+#lesson32 .toolbar a { color:var(--accent); }
+#lesson32 .toolbar button,
+#lesson32 .toolbar select { min-height:30px; padding:.22rem .48rem; font-size:.84rem; }
+#lesson32 #theory-controls { display:none; }
+#lesson32 #marks path[fill="#ffffff"]:first-child { display:none; }
+#lesson32 #anatomy .hot:hover .shape { stroke:#075ab1; stroke-opacity:1; stroke-width:1.5px; }

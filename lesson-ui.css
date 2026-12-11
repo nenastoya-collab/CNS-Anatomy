@@ -1,0 +1,463 @@
+/* Keep the explanation visually separate from the topic controls. */
+#structure-card {
+  box-sizing:border-box;
+  padding:.55rem .7rem;
+  margin:0 0 .65rem;
+  border:1px solid #b8cde1;
+  border-left:4px solid #5b8ab5;
+  border-radius:.55rem;
+  background:#f0f6fc;
+  color:#17283f;
+}
+#structure-card h2 { margin:0; }
+#structure-card #latin { color:#07549d; font-size:1.13rem; font-weight:750; line-height:1.26; }
+#structure-card #latin a { color:inherit !important; font-weight:inherit !important; font-size:inherit !important; }
+.lesson-adjacent { display:inline-flex; gap:.35rem; align-items:center; }
+.lesson-adjacent:empty { display:none; }
+.lesson-adjacent a {
+  display:inline-block; padding:.29rem .52rem; border:1px solid #9db5ce; border-radius:.45rem;
+  background:#fff; color:#07549d; text-decoration:none; white-space:nowrap;
+}
+.lesson-adjacent a:hover { background:#e6f2ff; }
+.lesson-testing #assessment #status:not(:empty) {
+  flex:1 0 100%; margin:.15rem 0 0; min-height:0; padding:.35rem .55rem;
+  font-weight:650; color:#183d63; background:#e7f1fb; border-radius:.35rem;
+}
+.lesson-testing #viewport .hot { cursor:crosshair; }
+.lesson-testing #viewport .hot:hover .shape,
+.lesson-testing #viewport .hot:focus-visible .shape { stroke:#075ab1; stroke-opacity:1; stroke-width:2px; }
+#lesson33 #structure-card, #lesson34 #structure-card, #lesson32 #structure-card { margin-bottom:.65rem; }
+#lesson32 #structure-card:last-child { margin-bottom:0; }
+
+.panel:has(> .panel-header > #reset) { grid-template-rows:auto minmax(0,1fr); }
+.panel-header:has(> #reset) { justify-content:space-between; gap:.35rem; padding:.28rem .55rem; }
+.panel-header > #reset,
+.panel-header > #panel-toggle {
+  flex:0 0 auto;
+  margin:0;
+  min-height:30px;
+  padding:.22rem .48rem;
+  font-size:.82rem;
+  line-height:1.25;
+}
+.workspace.collapsed .panel-header { justify-content:flex-end; }
+
+#topic-menu:not([hidden]), #topic-menu .topic-sub {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:4px;
+}
+#topic-menu .topic-sub, #topic-menu h3 { grid-column:1/-1; }
+#topic-menu h3 { margin:.22rem 0 0; font-size:.82rem; line-height:1.2; }
+#topic-menu button {
+  min-height:26px;
+  padding:.18rem .36rem;
+  font-size:.79rem;
+  line-height:1.22;
+  overflow-wrap:anywhere;
+}
+#topic-menu.tract-menu { margin:.35rem 0; }
+#topic-menu.tract-menu .topic-sub { padding-left:.35rem; }
+#topic-menu.tract-menu .topic-sub:has(> button:only-child) { grid-template-columns:1fr; }
+.workspace .panel-content #theory-controls { margin-bottom:.4rem; }
+.workspace .panel-content #theory-controls button { min-height:28px; padding:.18rem .45rem; font-size:.8rem; }
+#theory-controls:has(+ #theory) { margin-top:.35rem; }
+
+.nerve-panel .panel-header { margin:-.35rem -.35rem .45rem; }
+.nerve-panel #menu .category {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:4px;
+}
+.nerve-panel #menu h3 { grid-column:1/-1; margin:0; font-size:.82rem; }
+.nerve-panel #menu button {
+  margin:0;
+  min-height:26px;
+  padding:.18rem .36rem;
+  font-size:.79rem;
+  line-height:1.22;
+  overflow-wrap:anywhere;
+}
+.nerve-panel .legend { justify-content:flex-start; font-size:.76rem; padding:.4rem 0 0; }
+.workspace:has(.nerve-panel #panel-toggle[aria-expanded=false]) {
+  grid-template-columns:minmax(0,1fr) max-content;
+}
+.nerve-panel:has(#panel-toggle[aria-expanded=false]) #reset { display:none; }
+@media(max-width:700px) {
+  .workspace:has(.nerve-panel #panel-toggle[aria-expanded=false]) {
+    grid-template-columns:1fr;
+    grid-template-rows:minmax(0,1fr) auto;
+  }
+}
+
+[data-standalone-panel] [hidden] { display:none !important; }
+[data-standalone-panel]:has(#panel-toggle[aria-expanded=false]) #reset { display:none; }
+
+@media(min-width:701px) {
+  html:not(.lesson-embedded) main:has(.panel, .nerve-panel) {
+    height:100dvh !important;
+    grid-template-rows:auto minmax(0,1fr) !important;
+  }
+  html:not(.lesson-embedded) main:has(.panel, .nerve-panel) .workspace {
+    align-items:stretch;
+    grid-template-rows:minmax(0,1fr) !important;
+  }
+  html:not(.lesson-embedded) main:has(.panel, .nerve-panel) .viewport {
+    height:auto;
+    align-self:stretch;
+  }
+  html:not(.lesson-embedded) .panel:has(> .panel-header > #reset) {
+    align-self:stretch;
+    min-height:0;
+    grid-template-rows:auto minmax(0,1fr) !important;
+  }
+  html:not(.lesson-embedded) .panel:has(> .panel-header > #reset) .panel-content {
+    overflow:visible !important;
+    padding:.45rem .55rem;
+  }
+}
+
+.panel-header:has(> #reset) { display:flex; align-items:center; }
+.panel-header > #reset { align-self:center; }
+#topic-menu.tract-menu h3 { margin:.16rem 0 0; }
+#topic-menu.tract-menu button { min-height:25px; padding:.15rem .34rem; }
+
+.panel-content #structure-card {
+  padding:.46rem .62rem;
+}
+.panel-content #structure-card h2 { font-size:1.05rem; line-height:1.2; }
+.panel-content #structure-card p { margin:.18rem 0; font-size:.86rem; line-height:1.32; }
+.panel-content #structure-card #latin { font-size:1.13rem; }
+.panel-content #structure-card .structure-classification {
+  color:#435870;
+  font-weight:650;
+}
+.panel-content:has(#topic-menu:not([hidden])) #structure-card:not([hidden]) {
+  min-height:var(--card-space, 180px);
+  overflow:visible;
+}
+
+#topic-menu button[data-topic-type="sensory"] { --topic-color:#07549d; }
+#topic-menu button[data-topic-type="motor"] { --topic-color:#a3243d; }
+#topic-menu button[data-topic-type="mixed"] { --topic-color:#743292; }
+#topic-menu button[data-topic-type],
+#topic-menu button[style*="--topic-color"] {
+  color:var(--text) !important;
+  background:color-mix(in srgb, var(--topic-color) 15%, white) !important;
+  border:1px solid color-mix(in srgb, var(--topic-color) 76%, #40566e) !important;
+  border-inline-start:4px solid var(--topic-color) !important;
+  font-weight:650;
+}
+#topic-menu button[data-topic-type][aria-pressed=true],
+#topic-menu button[style*="--topic-color"][aria-pressed=true] {
+  background:color-mix(in srgb, var(--topic-color) 29%, white) !important;
+  box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--topic-color) 76%, #40566e);
+}
+
+.nerve-panel #structure-card {
+  min-height:var(--card-space, 180px);
+  overflow:visible;
+}
+.nerve-panel #structure-card h2 { font-size:1.05rem; line-height:1.2; }
+.nerve-panel #structure-card p { margin:.18rem 0; font-size:.86rem; line-height:1.32; }
+.nerve-panel #menu .category { margin-top:.36rem; padding-top:.3rem; }
+
+
+#lesson31 .toolbar { padding:.45rem .6rem; gap:.32rem .55rem; }
+#lesson31 .toolbar :is(button,select) { min-height:30px; padding:.22rem .48rem; font-size:.84rem; }
+#lesson31 #spinal-theory-link { margin:0 !important; font-size:.82rem; }
+#lesson31 .panel-content:has(#topic-menu:not([hidden])) #structure-card { min-height:var(--card-space); }
+#lesson31 #topic-menu button { font-size:.77rem; line-height:1.16; }
+
+#lesson31 { --card-space:186px; }
+#lesson32[data-view="topography"] { --card-space:140px; }
+#lesson32[data-view="32_cavities"], #lesson32[data-view="32_floor"] { --card-space:170px; }
+#lesson33 { --card-space:155px; }
+#lesson34 { --card-space:145px; }
+#lesson31 #module-picker { display:none; }
+#lesson31 #topic-menu button { min-height:23px; padding:.12rem .32rem; }
+
+.panel:has(> .panel-header > #reset) .panel-content { overflow:visible !important; }
+
+#map.contours #anatomy .hot .shape,
+#map.contours #typeAreas .hot .outer {
+  stroke:#07549d;
+  stroke-opacity:1;
+  stroke-width:1.5px;
+  stroke-dasharray:5 3;
+}
+
+.lesson-toolbar {
+  position:relative;
+  display:flex;
+  flex-wrap:nowrap !important;
+  gap:.25rem .45rem !important;
+  align-items:center;
+  padding:.38rem .5rem !important;
+  font-size:.82rem;
+  white-space:nowrap;
+}
+.lesson-toolbar #module-picker { display:none !important; }
+.lesson-toolbar :is(button,select,.lesson-home,.lesson-adjacent a) {
+  min-height:30px;
+  margin:0;
+  padding:.19rem .42rem;
+  font-size:.82rem;
+  line-height:1.25;
+}
+.lesson-toolbar .lesson-home,
+.lesson-toolbar .lesson-adjacent a {
+  display:inline-flex;
+  align-items:center;
+  color:#07549d;
+}
+.lesson-toolbar .lesson-adjacent { gap:.24rem; }
+.lesson-toolbar label { gap:.25rem; }
+.lesson-toolbar .zoom { gap:.22rem; }
+.lesson-toolbar .zoom output { min-width:2.5rem; }
+.lesson-picker-wrap {
+  position:relative;
+  flex:0 0 auto;
+  display:inline-flex;
+  align-items:center;
+  padding:.19rem .45rem;
+  min-height:30px;
+  border:1px solid #9db5ce;
+  border-radius:.45rem;
+  color:#07549d;
+  background:#fff;
+}
+.lesson-picker-wrap::after { content:'▾'; margin-left:.35rem; }
+.lesson-picker-wrap:focus-within { outline:2px solid #075ab1; outline-offset:2px; }
+.lesson-picker-wrap .lesson-picker {
+  position:absolute;
+  inset:0;
+  width:100%;
+  min-width:100%;
+  opacity:0;
+  cursor:pointer;
+}
+.lesson-toolbar > :is(button,select,label,nav,.zoom) { flex-shrink:0; }
+.lesson-toolbar .lesson-toolbar-extra { display:contents; }
+.lesson-toolbar .lesson-toolbar-toggle { display:none; }
+@media(max-width:1400px) {
+  .lesson-toolbar .lesson-adjacent a { font-size:0; }
+  .lesson-toolbar .lesson-adjacent a::before { content:attr(data-arrow); font-size:.92rem; }
+}
+@media(max-width:1200px) {
+  .lesson-toolbar .lesson-toolbar-toggle { display:block; }
+  .lesson-toolbar .lesson-toolbar-extra {
+    position:absolute;
+    top:calc(100% + 4px);
+    right:0;
+    z-index:10;
+    display:none;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:.45rem;
+    max-width:min(100%, 38rem);
+    padding:.55rem;
+    border:1px solid #9db5ce;
+    border-radius:.45rem;
+    background:#fff;
+    box-shadow:0 4px 12px #17283f28;
+  }
+  .lesson-toolbar .lesson-toolbar-toggle[aria-expanded=true] + .lesson-toolbar-extra { display:flex; }
+}
+@media(max-width:450px) {
+  .lesson-toolbar { gap:.15rem !important; }
+  .lesson-toolbar .lesson-adjacent { display:none; }
+}
+
+#map #annotations .annotation-selected text {
+  fill:#07549d !important;
+  stroke:#dcefff !important;
+  stroke-width:5px;
+  font-weight:800;
+}
+#map #annotations .annotation-selected circle {
+  fill:#dcefff;
+  stroke:#07549d;
+}
+
+main[data-illustration="04_neuron_types"] #topic-menu:not([hidden]) {
+  grid-template-columns:repeat(3,minmax(0,1fr));
+}
+main[data-illustration="04_neuron_types"] #topic-menu button {
+  min-height:24px;
+  padding:.12rem .28rem;
+  font-size:.75rem;
+}
+main[data-illustration="18_brain_vesicles"] { --card-space:370px; }
+main[data-illustration="19_five_vesicles"] { --card-space:235px; }
+@media(min-width:1000px) {
+  :is(main[data-illustration="04_neuron_types"],main[data-illustration="18_brain_vesicles"]) .workspace { --panel:45%; }
+}
+@media(max-width:850px) {
+  main[data-illustration="04_neuron_types"] #topic-menu:not([hidden]) { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+
+#map #annotations .annotation:focus { outline:none; }
+#map #annotations :is(.annotation-selected,.annotation:focus-visible) text { text-decoration:underline; }
+main[data-illustration="09_anatomical_planes"] #map #marks .highlight:not(.good):not(.bad) {
+  stroke:#07549d;
+}
+
+.lesson-in-theory :is(.lesson-home,.lesson-adjacent,.lesson-picker-wrap,#spinal-theory-link) { display:none !important; }
+
+#glossary { overflow:auto; }
+#glossary .glossary-close {
+  position:sticky;
+  top:0;
+  float:right;
+  z-index:2;
+  margin:0 0 .35rem .65rem;
+  background:#fff;
+  box-shadow:0 0 0 4px #fff;
+}
+#glossary .glossary-local-term { margin:.32rem 0 .85rem; }
+#map #marks .focus-veil { opacity:.55 !important; }
+#map #marks .focus-outline { fill:none !important; stroke:#07549d !important; stroke-width:3px !important; }
+
+main[data-illustration="14_reflex_levels"] #map #marks .highlight:not(.good):not(.bad) {
+  stroke:#07549d;
+  fill:#8ccaff55;
+}
+
+.figure:has(#marks .focus-veil) #original { opacity:1 !important; }
+
+#glossary {
+  max-width:min(620px,85vw);
+  max-height:80vh;
+  border:1px solid #aabccc;
+  border-radius:.65rem;
+  padding:.9rem 1rem;
+  color:#17283f;
+}
+#glossary::backdrop { background:#17283f55; }
+#map:has(#marks .focus-veil) #annotations .annotation:not(.annotation-selected) { opacity:.55; }
+
+#map #marks .highlight:not(.good):not(.bad) {
+  stroke:var(--mark,#07549d);
+  fill:var(--tint,#b2ddff40);
+}
+
+#topic-menu button[data-topic-type="autonomic"] { --topic-color:#277151; }
+#topic-menu button[data-topic-type="commissure"] { --topic-color:#586b80; }
+#lesson30 { --card-space:170px; }
+#lesson30 #topic-menu:not([hidden]) { grid-template-columns:repeat(3,minmax(0,1fr)); gap:3px; }
+#lesson30 #topic-menu button { min-height:23px; padding:.1rem .26rem; font-size:.75rem; line-height:1.12; }
+#lesson30 #topic-menu h3 { margin:.2rem 0 0; }
+@media(max-width:850px) {
+  #lesson30 #topic-menu:not([hidden]) { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+
+#lesson30 { --card-space:263px; }
+#lesson31 { --card-space:225px; }
+:is(#lesson30,#lesson31) #structure-card #description {
+  font-size:.79rem;
+  line-height:1.24;
+}
+#lesson31 #topic-menu button { font-size:.75rem; }
+
+#lesson31 { --card-space:252px; }
+#lesson31 #topic-menu:not([hidden]) { gap:3px; }
+#lesson31 #topic-menu button { min-height:21px; padding:.09rem .29rem; line-height:1.11; }
+#lesson31 #topic-menu h3 { margin:.11rem 0 0; }
+
+main[data-illustration="24_spinal_cord_final"] { --card-space:220px; }
+
+#structure-card .card-line {
+  display:block;
+  margin:.16rem 0;
+  white-space:normal;
+}
+#structure-card .card-line > strong { color:#152232; font-weight:750; }
+#structure-card .card-latin-associations {
+  margin-top:.32rem;
+  padding:.26rem .42rem;
+  border:1px solid #b7d6ea;
+  border-radius:.35rem;
+  background:#e8f5ff;
+}
+:is(#lesson30,#lesson31) #structure-card #description {
+  font-size:.83rem;
+  line-height:1.23;
+}
+
+main[data-illustration="24_spinal_cord_final"] { --card-space:234px; }
+main[data-illustration="25_spinal_meninges_focus"],
+main[data-illustration="26_spinal_nerve"], #lesson27 { --card-space:200px; }
+#lesson31 { --card-space:277px; }
+#lesson31 #topic-menu:not([hidden]) { gap:2px; }
+#lesson31 #topic-menu button { min-height:19px; padding:.06rem .29rem; line-height:1.08; }
+#lesson31 #topic-menu h3 { margin:0; }
+
+#spinal-overview {
+  margin:.28rem 0 0;
+  padding:.28rem .48rem;
+  font-size:.76rem;
+  line-height:1.25;
+  border-radius:.35rem;
+  background:#eaf5fe;
+}
+.theory-reference-dialog {
+  max-width:min(39rem,88vw);
+  max-height:80dvh;
+  overflow:auto;
+  padding:.85rem 1rem;
+  border:1px solid #aabccc;
+  border-radius:.65rem;
+  color:#17283f;
+}
+.theory-reference-dialog::backdrop { background:#17283f55; }
+.theory-reference-dialog h2 { margin:.3rem 0; font-size:1.15rem; }
+.theory-reference-dialog p { margin:.25rem 0 .65rem; }
+.theory-reference-close { position:sticky; top:0; float:right; margin:0 0 .4rem .6rem; background:#fff; }
+#lesson30 #topic-menu:not([hidden]) { gap:2px; }
+#lesson30 #topic-menu button { min-height:21px; }
+
+:is(a,button).term-link,
+:is(a,button).term-link:hover,
+:is(a,button).term-link:visited,
+:is(a,button).term-link:focus-visible {
+  display:inline !important;
+  min-height:0;
+  margin:0;
+  padding:0 !important;
+  border:0 !important;
+  background:transparent !important;
+  box-shadow:none;
+  color:inherit !important;
+  font:inherit !important;
+  text-decoration-line:underline !important;
+  text-decoration-style:dashed !important;
+  text-decoration-thickness:1px;
+  text-underline-offset:.18em;
+  cursor:pointer;
+}
+.term-link:focus-visible { outline:2px solid currentColor; outline-offset:2px; }
+
+#lesson33 { --card-space:188px; }
+#lesson34 { --card-space:175px; }
+main[data-illustration="18_brain_vesicles"] { --card-space:410px; }
+main[data-illustration="19_five_vesicles"] { --card-space:260px; }
+
+main:is([data-illustration="01_neural_development"],[data-illustration="02_neural_tube"],[data-illustration="03_neuron"],[data-illustration="06_glial_cells"],[data-illustration="07_neural_tissue"],[data-illustration="08_neuroglia_pns"],[data-illustration="09_anatomical_planes"],[data-illustration="17_spinal_nerve"]) { --card-space:206px; }
+main:is([data-illustration="05_neuron_shapes"],[data-illustration="16_spinal_development"],[data-illustration="20_brain_derivatives"]) { --card-space:224px; }
+main[data-illustration="10_nerve_fibers"] { --card-space:252px; }
+main[data-illustration="21_brain_medial"] { --card-space:188px; }
+main[data-illustration="23_cranial_nerves_notes"] { --card-space:240px; }
+main[data-illustration="14_reflex_levels"], #lesson28 { --card-space:198px; }
+#lesson32[data-view] { --card-space:184px; }
+#lesson34 { --card-space:180px; }
+@media(min-width:1000px) {
+  main:is([data-illustration="10_nerve_fibers"],[data-illustration="21_brain_medial"],[data-illustration="23_cranial_nerves_notes"]) .workspace { --panel:42%; }
+  main[data-illustration="21_brain_medial"] #topic-menu .topic-sub {
+    grid-template-columns:repeat(3,minmax(0,1fr));
+  }
+  main[data-illustration="21_brain_medial"] #topic-menu { gap:3px; }
+  main[data-illustration="21_brain_medial"] #topic-menu button { min-height:22px; padding:.1rem .24rem; font-size:.75rem; }
+}
+
+main:is([data-illustration="21_brain_medial"],[data-illustration="23_cranial_nerves_notes"]) #spinal-theory-link { display:none !important; }

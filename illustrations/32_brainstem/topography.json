@@ -1,0 +1,201 @@
+{
+  "formatVersion": 1,
+  "id": "topography",
+  "title": "Отделы ствола мозга",
+  "image": {
+    "file": "topography.webp",
+    "width": 1406,
+    "height": 1088,
+    "alt": "Сагиттальный разрез головного мозга"
+  },
+  "concepts": {
+    "midbrain": {
+      "ru": "Средний мозг",
+      "la": "Mesencephalon",
+      "description": "Связывает вышележащие отделы с мостом. Здесь проходит водопровод среднего мозга.",
+      "menuColor": "#e8d65b",
+      "association": "Mesencephalon — средний мозг."
+    },
+    "pons": {
+      "ru": "Мост",
+      "la": "Pons",
+      "description": "Производное metencephalon. Расположен между средним и продолговатым мозгом.",
+      "menuColor": "#d64a96",
+      "association": "Pons — мост. Узнавайте его по широкому выпуклому участку между средним и продолговатым мозгом."
+    },
+    "medulla": {
+      "ru": "Продолговатый мозг",
+      "la": "Medulla oblongata",
+      "description": "Производное myelencephalon. Продолжается в спинной мозг.",
+      "menuColor": "#279c9e",
+      "association": "Medulla — мозговое вещество, oblongata — удлинённая. От моста этот отдел постепенно сужается к спинному мозгу."
+    },
+    "cerebellum": {
+      "ru": "Мозжечок",
+      "la": "Cerebellum",
+      "description": "Производное metencephalon, как и мост. Не входит в ствол мозга.",
+      "menuColor": "#e8c9d1",
+      "association": "Cerebellum — мозжечок."
+    }
+  },
+  "areas": [
+    {
+      "id": "midbrain",
+      "concept": "midbrain",
+      "path": "M520 450 Q540 405 650 390 L700 368 Q750 367 755 426 Q782 445 775 480 L610 499 L535 522 Q514 485 520 450Z",
+      "color": "transparent",
+      "highlightColor": "#e8d65b"
+    },
+    {
+      "id": "pons",
+      "concept": "pons",
+      "path": "M535 522 Q610 485 775 480 Q765 555 860 610 Q810 635 800 710 L780 710 Q680 730 630 774 Q550 737 523 661 Q500 590 535 522Z",
+      "color": "transparent",
+      "highlightColor": "#d64a96"
+    },
+    {
+      "id": "medulla",
+      "concept": "medulla",
+      "path": "M630 774 Q680 730 800 710 L855 988 Q800 1020 744 1025 Q710 938 668 870 Q640 820 630 774Z",
+      "color": "transparent",
+      "highlightColor": "#279c9e"
+    },
+    {
+      "id": "cerebellum",
+      "concept": "cerebellum",
+      "path": "M780 480 Q830 405 925 415 Q1010 420 1060 490 Q1180 520 1190 680 Q1195 820 1110 900 Q1010 975 890 945 L850 905 Q825 800 820 700 Q820 640 880 610 Q790 570 780 480Z",
+      "color": "transparent",
+      "highlightColor": "#e8c9d1"
+    }
+  ],
+  "menu": [
+    {
+      "ru": "Средний мозг",
+      "concepts": [
+        "midbrain"
+      ],
+      "area": "midbrain"
+    },
+    {
+      "ru": "Мост",
+      "concepts": [
+        "pons"
+      ],
+      "area": "pons"
+    },
+    {
+      "ru": "Продолговатый мозг",
+      "concepts": [
+        "medulla"
+      ],
+      "area": "medulla"
+    },
+    {
+      "ru": "Мозжечок",
+      "concepts": [
+        "cerebellum"
+      ],
+      "area": "cerebellum"
+    }
+  ],
+  "annotations": [
+    {
+      "target": "midbrain",
+      "x": 630,
+      "y": 416,
+      "text": "1",
+      "fontSize": 25,
+      "numbered": true,
+      "answer": false
+    },
+    {
+      "target": "midbrain",
+      "x": 630,
+      "y": 448,
+      "text": "Средний мозг",
+      "fontSize": 25,
+      "answer": true
+    },
+    {
+      "target": "pons",
+      "x": 645,
+      "y": 588,
+      "text": "2",
+      "fontSize": 25,
+      "numbered": true,
+      "answer": false
+    },
+    {
+      "target": "pons",
+      "x": 645,
+      "y": 620,
+      "text": "Мост",
+      "fontSize": 25,
+      "answer": true
+    },
+    {
+      "target": "medulla",
+      "x": 745,
+      "y": 818,
+      "text": "3",
+      "fontSize": 25,
+      "numbered": true,
+      "answer": false
+    },
+    {
+      "target": "medulla",
+      "x": 745,
+      "y": 850,
+      "text": "Продолговатый мозг",
+      "fontSize": 25,
+      "answer": true
+    },
+    {
+      "target": "cerebellum",
+      "x": 1000,
+      "y": 658,
+      "text": "4",
+      "fontSize": 25,
+      "numbered": true,
+      "answer": false
+    },
+    {
+      "target": "cerebellum",
+      "x": 1000,
+      "y": 690,
+      "text": "Мозжечок",
+      "fontSize": 25,
+      "answer": true
+    }
+  ],
+  "questions": [
+    {
+      "id": "midbrain",
+      "prompt": "Найдите: Средний мозг",
+      "accept": [
+        "midbrain"
+      ]
+    },
+    {
+      "id": "pons",
+      "prompt": "Найдите: Мост",
+      "accept": [
+        "pons"
+      ]
+    },
+    {
+      "id": "medulla",
+      "prompt": "Найдите: Продолговатый мозг",
+      "accept": [
+        "medulla"
+      ]
+    },
+    {
+      "id": "cerebellum",
+      "prompt": "Найдите: Мозжечок",
+      "accept": [
+        "cerebellum"
+      ]
+    }
+  ]
+}

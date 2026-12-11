@@ -123,10 +123,9 @@ main{padding:clamp(8px,1.3vw,20px)}
 <main>
 <header>
 <h1 id="title">Анатомия центральной нервной системы</h1>
-<div class="toolbar" aria-label="Настройки иллюстрации">
+<div class="toolbar" aria-label="Настройки иллюстрации" data-lesson-number="21">
 <label id="module-picker" hidden>Иллюстрация <select id="module-select"></select></label>
 <label>Режим <select id="mode"><option value="study">Изучение</option><option value="recall">Самопроверка</option><option value="test">Тестирование</option></select></label>
-<label><input id="contours" type="checkbox" checked>Показать контуры</label>
 <label><input id="annotation-toggle" type="checkbox" checked>Показать обозначения</label>
 <div class="zoom" aria-label="Масштаб">
 <button id="minus" type="button" aria-label="Уменьшить">−</button>
@@ -147,9 +146,8 @@ main{padding:clamp(8px,1.3vw,20px)}
 </div>
 </div>
 <div class="separator" id="separator" tabindex="0" role="separator" aria-label="Ширина панели ответов" aria-orientation="vertical" aria-controls="panel" aria-valuemin="22" aria-valuemax="45" aria-valuenow="30"></div>
-<aside class="panel" id="panel" aria-labelledby="panel-title">
-<div class="panel-header"><strong id="panel-title">Ответы и пояснения</strong><button id="panel-toggle" type="button" aria-controls="panel-content" aria-expanded="true">Свернуть</button></div>
-<button id="reset" type="button" class="panel-reset">Сбросить выделение</button>
+<aside class="panel" id="panel" aria-label="Панель иллюстрации">
+<div class="panel-header"><button id="reset" type="button" class="panel-reset">Сбросить выделение</button><button id="panel-toggle" type="button" aria-controls="panel-content" aria-expanded="true">Свернуть</button></div>
 <div class="panel-content" id="panel-content" tabindex="0">
 <section id="assessment" class="assessment" aria-label="Задание теста" hidden>
 <p id="prompt" aria-live="polite"></p><output id="score" class="score"></output>
@@ -163,7 +161,6 @@ main{padding:clamp(8px,1.3vw,20px)}
 <div id="actions" class="actions" hidden>
 <button id="reveal" type="button" hidden>Проверить название</button>
 <div id="related" class="actions"></div>
-<button id="analog" type="button" hidden aria-pressed="false">Найти все аналогичные структуры</button>
 </div>
 </section>
 <p id="status" class="status" role="status"></p>
@@ -189,11 +186,11 @@ const button = (text, click) => {
 };
 const viewport = byId('viewport'), stage = byId('stage'), map = byId('map');
 const annotations = byId('annotations'), annotationToggle = byId('annotation-toggle');
-const marks = byId('marks'), modeControl = byId('mode'), contours = byId('contours');
+const marks = byId('marks'), modeControl = byId('mode');
 let data, concepts, groups, questionTargets;
 let menuSelection = null;
 const areaElements = [], neuronElements = [];
-let mode = 'study', selection = null, revealed = false, all = false;
+let mode = 'study', selection = null, revealed = false;
 let queue = [], errors = [], cursor = 0, correct = 0, answered = false;
 let fitWidth = 0;
 let zoom = 1, drag = null, suppressClick = false;
@@ -281,7 +278,6 @@ function mount(entry) {
   renderMenu();
   mode = modeControl.value = 'study';
   modeControl.querySelector('[value="test"]').disabled = !data.questions?.length;
-  contours.checked = false;
   queue = errors = [];
   cursor = correct = 0;
   answered = false;
@@ -298,7 +294,7 @@ function renderAnnotations() {
     const target = targets.find(([area]) => area.id === a.target);
     if (!target) continue;
     const [area] = target, type = a.target.startsWith('group-');
-    const g = svg('g', {class:'annotation', transform:`translate(${a.x} ${a.y})`, role:'button', tabindex:0, 'aria-label':a.text, 'data-answer':String(a.answer === true)});
+    const g = svg('g', {class:'annotation', transform:`translate(${a.x} ${a.y})`, role:'button', tabindex:0, 'aria-label':a.text, 'data-answer':String(a.answer === true), 'data-concept':area.concept});
     const t = svg('text', {'text-anchor':a.anchor || 'middle', 'dominant-baseline':'central', 'font-size':a.fontSize || data.image.width * .023});
     t.textContent = a.text;
     if(a.color) t.style.fill=a.color;
@@ -311,24 +307,29 @@ function renderAnnotations() {
   }
 }
 annotationToggle.addEventListener('change', updateControls);
-function updateControls() {
-  annotationToggle.disabled = !(data.annotations || []).length;
+function updateAnnotationSelection() {
+  const keys = mode === 'study' ? (selection ? [selection.key] : menuSelection?.concepts || []) : [];
   for (const g of annotations.children) {
-    const visible = annotationToggle.checked && (mode === 'study' || g.dataset.answer !== 'true');
+    const selected = keys.includes(g.dataset.concept);
+    const visible = selected || (annotationToggle.checked && (mode === 'study' || g.dataset.answer !== 'true'));
+    g.classList.toggle('annotation-selected', selected);
     g.style.display = visible ? '' : 'none';
     g.setAttribute('tabindex', visible ? '0' : '-1');
   }
+}
+function updateControls() {
+  annotationToggle.disabled = !(data.annotations || []).length;
+  updateAnnotationSelection();
 
   byId("theory-controls").hidden = true;
   byId("topic-menu").hidden = mode !== "study" || !data.menu?.length;
   if (mode !== "study") showTheory(false);
   const question = currentQuestion();
   const typeQuestion = mode === 'test' && groupIsAccepted(question) && !areaIsAccepted(question);
-  map.classList.toggle('contours', mode === 'study' && contours.checked);
+  
   map.classList.toggle('type-question', typeQuestion);
   byId('anatomy').style.pointerEvents = typeQuestion ? 'none' : '';
   byId('anatomy').setAttribute('aria-hidden', String(typeQuestion));
-  contours.disabled = mode !== 'study';
   for (const [area, element] of areaElements) {
     element.setAttribute('tabindex', typeQuestion ? '-1' : '0');
     element.setAttribute('aria-label', mode === 'study'
@@ -354,32 +355,36 @@ function dimOthers(){
  if(!marks.querySelector('.highlight'))return;
  const ns='http://www.w3.org/2000/svg';
  const defs=svg('defs',{}), mask=svg('mask',{id:'selection-mask',maskUnits:'userSpaceOnUse',maskContentUnits:'userSpaceOnUse'});
- const [x,y,w,h]=data.image.viewBox;
+ const [x,y,w,h]=data.image.viewBox || [0,0,data.image.width,data.image.height];
  for(const [k,v] of Object.entries({x,y,width:w,height:h}))mask.setAttribute(k,v);
  mask.append(svg('rect',{x,y,width:w,height:h,fill:'white'}));
  for(const p of marks.querySelectorAll('.highlight')){const line=p.style.fill==='none';mask.append(svg('path',{d:p.getAttribute('d'),fill:line?'none':'black',stroke:'black','stroke-width':line?16:2,'stroke-linecap':'round','stroke-linejoin':'round'}));}
  defs.append(mask);marks.prepend(svg('rect',{x,y,width:w,height:h,class:'focus-veil',mask:'url(#selection-mask)'}));marks.prepend(defs);
 }
+function cardDescription(entry) {
+  const text = entry.cardText || entry.description || '';
+  if (!entry.association) return text;
+  const label = entry.la ? 'Латынь и ассоциации' : 'Ассоциация';
+  return [text, label + ': ' + entry.association].filter(Boolean).join('\n');
+}
 function renderSelection() {
   marks.replaceChildren();
-  const actions = byId('actions'), related = byId('related'), analog = byId('analog');
+  const actions = byId('actions'), related = byId('related');
   const latin = byId('latin'), description = byId('description'), note = byId('note');
   actions.hidden = !selection;
   related.replaceChildren();
   latin.hidden = description.hidden = note.hidden = true;
-  analog.hidden = byId('reveal').hidden = true;
+  byId('reveal').hidden = true;
   if (!selection) {
     byId('heading').textContent = mode === 'test' ? (currentQuestion() ? 'Выберите ответ на рисунке' : 'Тест завершён') : 'Выберите область рисунка';
     return;
   }
   const {area,key,type,result} = selection;
-  if (data.focusPaths?.[key]) {
-    const path = data.focusPaths[key];
-    const [x,y,w,h] = data.image.viewBox;
-    marks.append(svg('path',{d:`M${x} ${y}h${w}v${h}h-${w}Z ${path}`, 'fill-rule':'evenodd',fill:'#ffffff',opacity:'.42','pointer-events':'none'}));
-    marks.append(svg('path',{d:path,fill:'none',stroke:'#18232d','stroke-width':'4','stroke-linejoin':'round','pointer-events':'none'}));
+  if (!result && data.focusPaths?.[key]) {
+    marks.append(svg('path', {d:data.focusPaths[key], class:'shape highlight focus-outline', 'pointer-events':'none'}));
   } else
-  for (const item of all ? areaElements.map(([item]) => item).filter(item => areaConcepts(item).includes(key)) : [area]) {
+  {
+    const item = area;
     const path = item.relatedPaths?.[key] || item.path;
     marks.append(svg('path', {d:path, class:'shape highlight' + (result ? ' ' + result : ''), ...(item.highlightColor && !result ? {style:`--mark:${item.highlightColor};--tint:transparent;${item.line?'fill:none;stroke-width:12px;stroke-linecap:round;filter:drop-shadow(0 0 5px '+item.highlightColor+')':'stroke-width:5px'}`} : item.line ? {'style':'fill:none;stroke-linecap:round;stroke-width:3px'} : {})}));
   }
@@ -392,9 +397,9 @@ function renderSelection() {
   const entry = key === area.concept ? {...concepts[key], ...area.label} : concepts[key];
   byId('heading').textContent = entry.ru;
   latin.textContent = entry.la;
-  description.textContent = entry.description;
+  description.textContent = cardDescription(entry);
   latin.hidden = !entry.la;
-  description.hidden = !entry.description;
+  description.hidden = !description.textContent;
   const noteText = area.note ? data.notes?.[area.note] : '';
   if (noteText) {
     note.textContent = noteText;
@@ -405,16 +410,12 @@ function renderSelection() {
   if (choices.length > 1) for (const alternative of choices) {
     const tab = button(concepts[alternative].ru, () => {
       selection.key = alternative;
-      all = false;
       renderSelection();
       [...related.children].find(el => el.getAttribute('aria-pressed') === 'true')?.focus({preventScroll:true});
     });
     tab.setAttribute('aria-pressed', String(alternative === key));
     related.append(tab);
   }
-  analog.hidden = type || !areaElements.some(([item]) => item !== area && areaConcepts(item).includes(key));
-  analog.setAttribute('aria-pressed', String(all));
-  analog.textContent = all ? 'Показать только выбранную область' : 'Найти все аналогичные структуры';
 }
 
 function choose(area, type) {
@@ -425,7 +426,6 @@ function choose(area, type) {
   if (mode === 'test' && (!question || answered || (type ? !groupIsAccepted(question) : !areaIsAccepted(question)))) return;
   if (mobileLayout.matches) setPanel(true);
   byId('panel-content').scrollTop = 0;
-  all = false;
   revealed = mode !== 'recall';
   const accepted = mode === 'test' && areaConcepts(area).find(key => question.accept.includes(key));
   const result = mode !== 'test' ? null : accepted ? 'good' : 'bad';
@@ -454,7 +454,7 @@ function resetSelection() {
   menuSelection = null;
   document.querySelectorAll("#topic-menu button").forEach(b=>b.setAttribute("aria-pressed","false"));
   selection = null;
-  all = revealed = false;
+  revealed = false;
   hint('');
   updateControls();
   renderSelection();
@@ -468,14 +468,11 @@ function startTest(items) {
 }
 modeControl.addEventListener('change', () => {
   mode = modeControl.value;
-  contours.checked = mode === 'study';
   if (mode === 'test') { setPanel(true); startTest(data.questions); }
   else resetSelection();
 });
-contours.addEventListener('change', updateControls);
 byId('reset').addEventListener('click', resetSelection);
 byId('reveal').addEventListener('click', () => { revealed = true; renderSelection(); byId('heading').setAttribute('tabindex','-1'); byId('heading').focus({preventScroll:true}); });
-byId('analog').addEventListener('click', () => { all = !all; renderSelection(); });
 byId('next').addEventListener('click', () => {
   if (!answered) return;
   cursor++;
@@ -613,9 +610,9 @@ else byId('heading').textContent = 'Список иллюстраций пуст
 function renderMenu(){
  const host=byId('topic-menu'); host.replaceChildren();
  function add(items,parent){for(const item of items){const b=button(item.ru,()=>{
- resetSelection(); menuSelection=item; b.setAttribute('aria-pressed','true');
+ resetSelection(); menuSelection=item; updateAnnotationSelection(); b.setAttribute('aria-pressed','true');
  byId('heading').textContent=item.ru;
- if(item.concepts.length===1){const entry=concepts[item.concepts[0]];if(entry){const latin=byId('latin'),description=byId('description');latin.textContent=entry.la||'';latin.hidden=!entry.la;description.textContent=entry.description||'';description.hidden=!entry.description;}}
+ if(item.concepts.length===1){const entry=concepts[item.concepts[0]];if(entry){const latin=byId('latin'),description=byId('description');latin.textContent=entry.la||'';latin.hidden=!entry.la;description.textContent=cardDescription(entry);description.hidden=!description.textContent;}}
  if(item.concepts.length===1 && data.focusPaths?.[item.concepts[0]]){const target=areaElements.find(([a])=>a.concept===item.concepts[0]);if(target){choose(target[0],false);return;}}
  if(item.highlightLabel){byId('description').textContent=item.highlightLabel;byId('description').hidden=false;}
  const note=byId('note'); note.textContent=item.note||''; note.hidden=!item.note;
@@ -634,5 +631,5 @@ main{height:auto!important;min-height:0!important;grid-template-rows:auto auto!i
 .viewport{height:clamp(340px,65vw,680px);align-self:start}
 .separator{align-self:stretch}
 @media(max-width:680px){.workspace,.workspace.collapsed{grid-template-rows:auto auto!important}.viewport{height:clamp(260px,85vw,540px)}}
-</style><script>(function(){if(window.parent===window)return;let last=0;function report(){const h=Math.ceil(document.documentElement.getBoundingClientRect().height);if(h>0&&h!==last){last=h;parent.postMessage({cnsPracticeHeight:h},'*')}}new ResizeObserver(report).observe(document.documentElement);window.addEventListener('load',report);window.addEventListener('resize',report);report()})();</script></body>
+</style><script>(function(){if(window.parent===window)return;let last=0;function report(){const h=Math.ceil(document.documentElement.getBoundingClientRect().height);if(h>0&&h!==last){last=h;parent.postMessage({cnsPracticeHeight:h},'*')}}new ResizeObserver(report).observe(document.documentElement);window.addEventListener('load',report);window.addEventListener('resize',report);report()})();</script><link rel="stylesheet" href="../lesson-ui.css"><script src="../lesson-ui.js"></script></body>
 </html>

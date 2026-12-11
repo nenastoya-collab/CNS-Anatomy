@@ -2,6 +2,9 @@ name: Import CNS Anatomy archive
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/import-archive.yml'
 
 permissions:
   contents: write
@@ -20,13 +23,22 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          ARCHIVE="CNS_Anatomy_01-37_GitHub_Pages.zip"
+          ARCHIVE="CNS_Anatomy_37_mobile_adapted.zip"
           test -f "$ARCHIVE"
           mkdir -p "$RUNNER_TEMP/cns-site"
           unzip -q "$ARCHIVE" -d "$RUNNER_TEMP/cns-site"
-          test -f "$RUNNER_TEMP/cns-site/index.html"
-          test -f "$RUNNER_TEMP/cns-site/manifest.json"
-          ROOT="$RUNNER_TEMP/cns-site" python - <<'PY'
+
+          if [ -f "$RUNNER_TEMP/cns-site/index.html" ]; then
+            SITE_ROOT="$RUNNER_TEMP/cns-site"
+          elif [ -f "$RUNNER_TEMP/cns-site/CNS_Anatomy/index.html" ]; then
+            SITE_ROOT="$RUNNER_TEMP/cns-site/CNS_Anatomy"
+          else
+            echo "Could not find index.html at the archive root or inside CNS_Anatomy/."
+            exit 1
+          fi
+
+          test -f "$SITE_ROOT/manifest.json"
+          ROOT="$SITE_ROOT" python - <<'PY'
           import json, os, pathlib
           root = pathlib.Path(os.environ["ROOT"])
           manifest = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
@@ -39,11 +51,13 @@ jobs:
           print("Validated 37 modules and all referenced data files.")
           PY
 
+          echo "SITE_ROOT=$SITE_ROOT" >> "$GITHUB_ENV"
+
       - name: Replace site files
         shell: bash
         run: |
           set -euo pipefail
-          rsync -a --delete --exclude='.git/' --exclude='.github/' "$RUNNER_TEMP/cns-site/" ./
+          rsync -a --delete --exclude='.git/' --exclude='.github/' --exclude='.nojekyll' "$SITE_ROOT/" ./
 
       - name: Commit and push updated site
         shell: bash
@@ -56,5 +70,5 @@ jobs:
             echo "No changes to commit."
             exit 0
           fi
-          git commit -m "Update CNS Anatomy site to modules 1-37"
+          git commit -m "Publish approved CNS Anatomy 1-37 mobile build"
           git push origin HEAD:main

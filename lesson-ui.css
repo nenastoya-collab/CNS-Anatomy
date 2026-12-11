@@ -461,39 +461,3 @@ main[data-illustration="14_reflex_levels"], #lesson28 { --card-space:198px; }
 }
 
 main:is([data-illustration="21_brain_medial"],[data-illustration="23_cranial_nerves_notes"]) #spinal-theory-link { display:none !important; }
-
-/* Responsive lesson panel: reserve a full-width, readable control area. */
-@media (max-width: 900px) {
-  html,body { width:100%; overflow-x:hidden; }
-  main { height:auto!important; min-height:0!important; grid-template-rows:auto auto!important; }
-  .workspace,.workspace.collapsed {
-    grid-template-columns:minmax(0,1fr)!important;
-    grid-template-rows:auto auto!important;
-    gap:.65rem;
-    align-items:start;
-  }
-  .separator { display:none!important; }
-  .viewport { width:100%; height:clamp(260px,58vw,440px)!important; min-height:260px; }
-  .panel { width:100%; height:auto!important; max-height:none!important; min-height:0; }
-  .panel-content { height:auto!important; max-height:none!important; overflow:visible!important; padding:.6rem; }
-  .panel-header { padding:.4rem .55rem; }
-  .panel-header > button { min-height:36px; }
-  .toolbar { flex-wrap:wrap; }
-}
-@media (max-width:540px) {
-  body { font-size:15px; }
-  main { padding:8px; }
-  .toolbar { gap:.28rem; padding:.42rem; }
-  .toolbar button,.toolbar select { min-height:36px; font-size:.84rem; }
-  #topic-menu:not([hidden]), #topic-menu .topic-sub {
-    grid-template-columns:repeat(2,minmax(0,1fr))!important;
-    gap:6px!important;
-  }
-  #topic-menu button {
-    width:100%!important; min-width:0!important; min-height:42px!important;
-    padding:.42rem .5rem!important; font-size:.86rem!important;
-    line-height:1.25!important; overflow-wrap:break-word!important; word-break:normal!important;
-  }
-  #topic-menu h3 { grid-column:1/-1; font-size:.9rem!important; }
-  #structure-card { min-height:0!important; }
-}

@@ -21,11 +21,29 @@ body::after {content:none!important;display:none!important;pointer-events:none!i
  html body main .panel-header {flex-wrap:wrap;}
  html body main .panel-header button {min-height:40px!important;}
  html body main .stage {max-width:none!important;}
- html body main .workspace.collapsed {grid-template-columns:minmax(0,1fr) auto!important;}
- #practice {height:80vh!important;min-height:0!important;}
- #mobile-practice-link {display:block!important;padding:12px;border:1px solid #9db5ce;border-radius:6px;background:white;margin:8px 0;}
+ 
 }
 @media (orientation:portrait) and (max-width:600px) {
  html body main .workspace, html body main .workspace.collapsed {grid-template-columns:minmax(0,1fr)!important;}
  html body main .viewport {height:clamp(260px,85vw,480px)!important;}
+}
+
+/* Always-visible illustration and answers; no viewport-height dependency in lessons. */
+#panel-toggle {display:none!important;}
+html.lesson-in-theory, html.lesson-in-theory body {height:auto!important;min-height:0!important;overflow:visible!important;}
+html.lesson-in-theory body main {height:auto!important;min-height:0!important;max-height:none!important;grid-template-rows:auto auto!important;overflow:visible!important;}
+html.lesson-in-theory body main .workspace {height:auto!important;min-height:0!important;max-height:none!important;grid-template-rows:auto!important;align-items:start!important;overflow:visible!important;}
+html.lesson-in-theory body main .viewport {height:clamp(300px,48vw,680px)!important;align-self:start!important;}
+html.lesson-in-theory body main :is(.panel,.nerve-panel,.panel-content) {height:auto!important;max-height:none!important;min-height:0!important;overflow:visible!important;align-self:start!important;}
+html.lesson-in-theory body main #structure-card {max-height:none!important;overflow:visible!important;}
+#practice {min-height:0!important;max-width:100%;display:block;border:0;}
+@media (max-width:600px) and (orientation:portrait) {
+ html.lesson-in-theory body main .workspace {grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto!important;}
+ html.lesson-in-theory body main .viewport {height:clamp(260px,85vw,480px)!important;}
+}
+@media (max-width:1100px), (pointer:coarse) {
+ .theory-navigation {flex-wrap:wrap!important;}
+ .theory-navigation .lesson-picker-wrap {min-width:0;max-width:100%;}
+ .theory-navigation select {max-width:100%;}
+ #quiz button {min-height:44px;}
 }

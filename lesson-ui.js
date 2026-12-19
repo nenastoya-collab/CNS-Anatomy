@@ -12,11 +12,9 @@
   if (standalonePanel) {
     const toggle = standalonePanel.querySelector('#panel-toggle');
     const content = document.getElementById(toggle.getAttribute('aria-controls'));
-    toggle.addEventListener('click', () => {
-      content.hidden = !content.hidden;
-      toggle.setAttribute('aria-expanded', String(!content.hidden));
-      toggle.textContent = content.hidden ? 'Развернуть' : 'Свернуть';
-    });
+    content.hidden = false;
+    toggle.hidden = true;
+    toggle.setAttribute('aria-expanded', 'true');
   }
 
   const toolbar = document.querySelector('.toolbar');

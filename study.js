@@ -226,22 +226,24 @@
   const illustration = illustrationUrl(page);
   frame.src = illustration + (illustration.includes('?') ? '&' : '?') + 'lesson=1';
   frame.title = 'Иллюстрация № ' + page.key + ' · ' + page.title;
-  const mobile = matchMedia('(max-width:1100px), (pointer:coarse), (max-height:500px)');
-  const openPractice = document.createElement('a');
-  openPractice.id = 'mobile-practice-link';
-  openPractice.textContent = 'Открыть интерактивную иллюстрацию';
-  openPractice.href = illustration;
-  frame.before(openPractice);
-  function adaptPractice() {
-    openPractice.hidden = !mobile.matches;
-    frame.hidden = mobile.matches;
-    if (mobile.matches) frame.removeAttribute('src');
-    else if (!frame.hasAttribute('src')) frame.src = illustration + (illustration.includes('?') ? '&' : '?') + 'lesson=1';
+  // Keep the illustration in the lesson, with the outer page owning scrolling.
+  let resizeObserver;
+  function fitPractice() {
+    const doc = frame.contentDocument;
+    if (!doc?.body) return;
+    const main = doc.querySelector('main') || doc.body;
+    const height = Math.ceil(Math.max(main.getBoundingClientRect().bottom + doc.defaultView.scrollY, doc.body.getBoundingClientRect().bottom + doc.defaultView.scrollY)) + 4;
+    if (height > 0 && Math.abs(frame.clientHeight - height) > 5) frame.style.height = height + 'px';
   }
-  adaptPractice();
-  mobile.addEventListener('change', adaptPractice);
-
-
+  frame.addEventListener('load', () => {
+    resizeObserver?.disconnect();
+    const doc = frame.contentDocument;
+    if (!doc?.body) return;
+    resizeObserver = new ResizeObserver(fitPractice);
+    resizeObserver.observe(doc.querySelector('main') || doc.body);
+    fitPractice();
+  });
+  window.addEventListener('resize', fitPractice);
 
   const quiz = get('quiz');
   for (const question of data?.quiz || []) {

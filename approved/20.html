@@ -565,8 +565,8 @@ function setPanel(open) {
   panelToggle.textContent = open ? 'Свернуть' : 'Развернуть';
   panelToggle.setAttribute('aria-label', open ? 'Свернуть панель ответов' : 'Развернуть панель ответов');
 }
-panelToggle.addEventListener('click', () => setPanel(!expanded));
-if (mobileLayout.matches) setPanel(false);
+panelToggle.hidden = true;
+setPanel(true);
 function resizePanel(value) {
   panelWidth = Math.min(45, Math.max(22, value));
   workspace.style.setProperty('--panel', panelWidth + '%');

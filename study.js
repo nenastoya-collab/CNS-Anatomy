@@ -261,7 +261,7 @@
   });
   window.addEventListener('resize', fitPractice);
   window.addEventListener('orientationchange', fitPractice);
-  frame.src = illustration + (illustration.includes('?') ? '&' : '?') + 'lesson=1&v=65-fit2';
+  frame.src = illustration + (illustration.includes('?') ? '&' : '?') + 'lesson=1&v=65-uniform3';
 
   const quiz = get('quiz');
   for (const question of data?.quiz || []) {

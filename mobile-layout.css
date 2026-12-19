@@ -59,5 +59,9 @@ html.lesson-in-theory body main[id] :is(#panel,#panel-content,.panel,.nerve-pane
 /* Shared anatomical menu: identical measured row height on every device. */
 html body main :is(#topic-menu,#menu) {align-content:start!important;grid-auto-rows:max-content!important;gap:4px!important;}
 html body main :is(#topic-menu,#menu) :is(button,h3) {box-sizing:border-box!important;height:var(--cns-row,26px)!important;min-height:var(--cns-row,26px)!important;max-height:none!important;padding:.18rem .36rem!important;font-size:.78rem!important;line-height:1.2!important;margin-block:0!important;white-space:normal!important;overflow-wrap:anywhere!important;align-self:start!important;flex-shrink:0!important;border-width:1px!important;border-style:solid!important;border-radius:4px!important;}
+html body main :is(#topic-menu,#menu) .topic-sub {grid-auto-rows:max-content!important;align-content:start!important;gap:4px!important;}
+/* Shared anatomical menu: identical measured row height on every device. */
+html body main :is(#topic-menu,#menu) {align-content:start!important;grid-auto-rows:max-content!important;gap:4px!important;}
+html body main :is(#topic-menu,#menu) :is(button,h3) {box-sizing:border-box!important;height:var(--cns-row,26px)!important;min-height:var(--cns-row,26px)!important;max-height:none!important;padding:.18rem .36rem!important;font-size:.78rem!important;line-height:1.2!important;margin-block:0!important;white-space:normal!important;overflow-wrap:anywhere!important;align-self:start!important;flex-shrink:0!important;border-width:1px!important;border-style:solid!important;border-radius:4px!important;}
 html body main :is(#topic-menu,#menu) h3 {background:#e2e6eb!important;border-color:#aab9c7!important;color:#24374a!important;}
 html body main :is(#topic-menu,#menu) .topic-sub {grid-auto-rows:max-content!important;align-content:start!important;gap:4px!important;}

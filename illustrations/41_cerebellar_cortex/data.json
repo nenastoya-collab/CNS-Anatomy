@@ -1,0 +1,155 @@
+{
+  "formatVersion": 1,
+  "id": "41_cerebellar_cortex",
+  "title": "Кора мозжечка",
+  "image": {
+    "file": "image.svg",
+    "width": 900,
+    "height": 570,
+    "viewBox": [
+      0,
+      0,
+      900,
+      570
+    ],
+    "alt": "Кора мозжечка"
+  },
+  "concepts": {
+    "molecular": {
+      "ru": "Молекулярный слой",
+      "la": "Stratum moleculare",
+      "description": "Расположение: Наружный слой коры.\nСтроение: Дендриты клеток Пуркинье, нервные волокна и интернейроны.\nФункция: Обработка сигналов, поступающих к клеткам Пуркинье.",
+      "association": "Molecula — молекула."
+    },
+    "ganglion": {
+      "ru": "Ганглионарный слой",
+      "la": "Stratum ganglionare",
+      "description": "Расположение: Средний слой.\nСтроение: Один ряд тел клеток Пуркинье.\nФункция: Передача тормозных сигналов из коры мозжечка.",
+      "association": "Ganglion — узел."
+    },
+    "granular": {
+      "ru": "Гранулярный слой",
+      "la": "Stratum granulosum",
+      "description": "Расположение: Внутренний слой коры.\nСтроение: Много мелких клеток-зёрен.\nФункция: Передача входящих сигналов к молекулярному слою.",
+      "association": "Granulum — зёрнышко."
+    },
+    "purkinje": {
+      "ru": "Клетка Пуркинье",
+      "la": "",
+      "description": "Строение: Крупный нейрон с сильно разветвлёнными дендритами; до примерно 200 тысяч синапсов.\nФункция: Обладает высокой фоновой активностью и тормозит нейроны ядер мозжечка посредством ГАМК.",
+      "association": "Ян Пуркинье описал эти клетки в 1837 году."
+    },
+    "white": {
+      "ru": "Белое вещество",
+      "la": "Substantia alba",
+      "description": "Расположение: Под корой мозжечка.\nФункция: Проведение сигналов по нервным волокнам.",
+      "association": "Alba — белая."
+    }
+  },
+  "areas": [
+    {
+      "id": "molecular",
+      "concept": "molecular",
+      "path": "M65 105 H835 V235 H65 Z",
+      "priority": 20
+    },
+    {
+      "id": "ganglion",
+      "concept": "ganglion",
+      "path": "M65 235 H835 V305 H65 Z",
+      "priority": 20
+    },
+    {
+      "id": "granular",
+      "concept": "granular",
+      "path": "M65 305 H835 V445 H65 Z",
+      "priority": 20
+    },
+    {
+      "id": "purkinje",
+      "concept": "purkinje",
+      "path": "M535 115 H810 V230 H700 V295 H680 V230 H535 Z M680 295 H700 V500 H680 Z",
+      "priority": 80
+    },
+    {
+      "id": "white",
+      "concept": "white",
+      "path": "M65 445 H835 V515 H65 Z",
+      "priority": 20
+    }
+  ],
+  "menu": [
+    {
+      "ru": "Молекулярный слой",
+      "concepts": [
+        "molecular"
+      ],
+      "area": "molecular"
+    },
+    {
+      "ru": "Ганглионарный слой",
+      "concepts": [
+        "ganglion"
+      ],
+      "area": "ganglion"
+    },
+    {
+      "ru": "Гранулярный слой",
+      "concepts": [
+        "granular"
+      ],
+      "area": "granular"
+    },
+    {
+      "ru": "Клетка Пуркинье",
+      "concepts": [
+        "purkinje"
+      ],
+      "area": "purkinje"
+    },
+    {
+      "ru": "Белое вещество",
+      "concepts": [
+        "white"
+      ],
+      "area": "white"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q_molecular",
+      "prompt": "Найдите: Молекулярный слой",
+      "accept": [
+        "molecular"
+      ]
+    },
+    {
+      "id": "q_ganglion",
+      "prompt": "Найдите: Ганглионарный слой",
+      "accept": [
+        "ganglion"
+      ]
+    },
+    {
+      "id": "q_granular",
+      "prompt": "Найдите: Гранулярный слой",
+      "accept": [
+        "granular"
+      ]
+    },
+    {
+      "id": "q_purkinje",
+      "prompt": "Найдите: Клетка Пуркинье",
+      "accept": [
+        "purkinje"
+      ]
+    },
+    {
+      "id": "q_white",
+      "prompt": "Найдите: Белое вещество",
+      "accept": [
+        "white"
+      ]
+    }
+  ]
+}

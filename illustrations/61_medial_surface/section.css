@@ -1,0 +1,105 @@
+/* Illustration 37: keep the standard fixed information card above the topic buttons. */
+#lesson61 { --card-space:150px; }
+#lesson61 #structure-card {
+  display:block !important;
+  box-sizing:border-box;
+  height:218px;
+  min-height:218px !important;
+  max-height:218px;
+  flex:0 0 218px;
+  overflow:visible;
+  margin:0 0 .55rem;
+}
+#lesson61 #structure-card h2 { margin:0 0 .2rem; font-size:1.02rem; line-height:1.2; }
+#lesson61 #structure-card #latin { display:block; margin:.18rem 0 .32rem; font-size:1.08rem; line-height:1.22; color:#07549d; font-weight:750; }
+#lesson61 #structure-card #description { display:block; margin:.2rem 0; font-size:.82rem; line-height:1.25; white-space:pre-line; }
+#lesson61 #structure-card .card-latin-associations {
+  display:block; margin-top:.32rem; padding:.26rem .42rem;
+  border:1px solid #b7d6ea; border-radius:.35rem; background:#e8f5ff;
+}
+
+#lesson61 #marks .focus-veil {display:block;fill:#fff;opacity:.76;pointer-events:none;}
+#lesson61 #original {opacity:1!important;filter:none!important}
+
+#lesson61 #description .card-line {display:block;margin:.35rem 0;}
+#lesson61 #description .card-line:not(.card-latin-associations)>strong {display:block;margin-bottom:.12rem;}
+
+/* Stable card slot, sized to the longest entry at the current width. */
+#lesson61 .panel-content #structure-card:not([hidden]) {
+  height:var(--card-space, 150px) !important;
+  min-height:var(--card-space, 150px) !important;
+  max-height:var(--card-space, 150px) !important;
+  flex:0 0 var(--card-space, 150px) !important;
+  overflow:visible !important;
+  overflow-wrap:anywhere;
+  margin-bottom:.65rem !important;
+}
+#lesson61 #structure-card[hidden] {display:none !important;}
+#lesson61 .panel-content #structure-card.card-measure:not([hidden]) {
+  position:absolute !important; visibility:hidden !important; pointer-events:none;
+  height:auto !important; min-height:0 !important; max-height:none !important;
+  flex:none !important; overflow:visible !important;
+}
+
+
+
+
+
+
+#lesson61 #workspace {--panel:30%;}
+#lesson61 #color-layer {display:none!important;}
+#lesson61 #anatomy .hit {fill:transparent!important;stroke:transparent!important;}
+#lesson61 #description .card-line:not(.card-latin-associations)>strong {display:inline;margin:0;}
+#lesson61 #description .card-line {margin:.28rem 0;}
+
+
+
+
+/* Section 17: compact, content-sized menu rows. */
+#lesson61 #topic-menu:not([hidden]), #lesson61 #topic-menu .topic-sub {
+ display:grid; grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ grid-auto-rows:max-content; align-content:start; align-items:start; gap:4px!important;
+ flex:0 0 auto; min-height:0;
+}
+#lesson61 #topic-menu .topic-sub {grid-column:1/-1; padding:0 0 0 12px!important; margin:0!important; min-width:0;}
+#lesson61 #topic-menu :is(button,h3) {
+ display:flex; align-items:center; justify-content:flex-start; box-sizing:border-box;
+ width:100%; min-width:0; height:var(--button-height,26px)!important; min-height:26px!important; max-height:none!important;
+ margin:0!important; padding:.18rem .36rem!important; font-size:.78rem!important; line-height:1.2!important;
+ border:1px solid #aab9c7!important; border-radius:4px!important; font-weight:650!important;
+ white-space:normal; overflow-wrap:normal; box-shadow:none!important; text-align:left; color:#24374a!important; background:#fff!important;
+}
+#lesson61 #topic-menu :is(h3,.menu-parent) {grid-column:1/-1; background:#e2e6eb!important;}
+#lesson61 #topic-menu button[aria-pressed=true] {border-color:#d00000!important; outline:1px solid #d00000; outline-offset:-1px;}
+#lesson61 #topic-menu .full-row {grid-column:1/-1;}
+#lesson61 #topic-menu .topic-sub {grid-template-columns:repeat(2,minmax(0,1fr))!important;}
+
+/* Keep the selected anatomical region in its original color; dim the rest. */
+#lesson61 #marks .highlight {fill:transparent!important;stroke:var(--mark,#a30072)!important;stroke-width:2.5px!important;vector-effect:non-scaling-stroke;filter:none!important;}
+#lesson61 #marks .highlight[style*="fill:none"] {fill:none!important;stroke:#d00000!important;stroke-width:5px!important;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 2px white)!important;}
+#lesson61 #marks .highlight.good {stroke:#087a45!important;}
+#lesson61 #marks .highlight.bad {stroke:#b41e38!important;}
+
+
+/* Fit the complete lesson in the available frame, without panel scrolling. */
+#lesson61 {height:100dvh!important; min-height:0!important; padding:6px; gap:4px; grid-template-rows:auto minmax(0,1fr)!important;}
+#lesson61 #workspace {--panel:42%; height:100%; min-height:0; align-items:stretch; grid-template-rows:minmax(0,1fr)!important;}
+#lesson61 #viewport {height:100%; min-height:0; align-self:stretch; padding:6px;}
+#lesson61 #panel {height:100%!important; min-height:0; align-self:stretch; grid-template-rows:auto minmax(0,1fr)!important;}
+#lesson61 #panel-content {padding:4px 6px!important; overflow:visible!important; min-height:0;}
+#lesson61 #topic-menu {margin:0!important;}
+#lesson61 #structure-card:not(.card-measure) {margin-bottom:8px!important;}
+#lesson61 .toolbar {padding:4px 6px; gap:4px;}
+#lesson61 .toolbar button,#lesson61 .toolbar select {min-height:28px; padding:2px 6px;}
+#lesson61 #assessment {padding:2px 0; margin:0 0 4px; gap:4px;}
+html.lesson-in-theory #lesson61 header h1 {display:none;}
+#lesson61 #structure-card {padding:5px 8px!important;}
+#lesson61 #structure-card .actions:has(#reveal[hidden]):has(#related:empty) {display:none!important;}
+#lesson61 #structure-card #description {margin:2px 0;}
+#lesson61 #structure-card .card-latin-associations {margin-top:3px;padding:3px 5px;}
+#lesson61 #structure-card #latin {margin:2px 0 3px;}
+#lesson61 #structure-card .card-line {margin:2px 0;}
+#lesson61 {padding:3px;gap:3px;}
+#lesson61 .panel-header {padding:2px 5px!important;}
+#lesson61 .panel-header button {min-height:26px!important;padding:2px 6px!important;}
+#lesson61 #panel-content {padding:3px 6px!important;}

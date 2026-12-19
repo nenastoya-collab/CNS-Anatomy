@@ -1,0 +1,96 @@
+/* Illustration 37: keep the standard fixed information card above the topic buttons. */
+#lesson40 { --card-space:420px; }
+#lesson40 #structure-card {
+  display:block !important;
+  box-sizing:border-box;
+  height:218px;
+  min-height:218px !important;
+  max-height:218px;
+  flex:0 0 218px;
+  overflow:visible;
+  margin:0 0 .55rem;
+}
+#lesson40 #structure-card h2 { margin:0 0 .2rem; font-size:1.02rem; line-height:1.2; }
+#lesson40 #structure-card #latin { display:block; margin:.18rem 0 .32rem; font-size:1.08rem; line-height:1.22; color:#07549d; font-weight:750; }
+#lesson40 #structure-card #description { display:block; margin:.2rem 0; font-size:.82rem; line-height:1.25; white-space:pre-line; }
+#lesson40 #structure-card .card-latin-associations {
+  display:block; margin-top:.32rem; padding:.26rem .42rem;
+  border:1px solid #b7d6ea; border-radius:.35rem; background:#e8f5ff;
+}
+#lesson40 #topic-menu:not([hidden]) { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px; }
+#lesson40 #topic-menu button { min-height:26px; padding:.18rem .36rem; font-size:.78rem; line-height:1.2; text-align:left; background:#fff; color:#24374a; border:1px solid #aab9c7; box-shadow:none; }
+#lesson40 #topic-menu button[aria-pressed=true] { border:1px solid #d00000; color:#b00000; font-weight:650; }
+
+#lesson40 #marks .focus-veil {display:none} #lesson40 #original {opacity:1!important;filter:none!important}
+
+#lesson40 #topic-menu:not([hidden]) {grid-template-columns:1fr!important;gap:6px;}
+#lesson40 #topic-menu .topic-sub {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding-left:12px;margin-bottom:8px;}
+#lesson40 #topic-menu > button {font-weight:750;}
+#lesson40 #topic-menu button[style*="--topic-color"] {background:color-mix(in srgb,var(--topic-color) 36%,white)!important;border-color:var(--topic-color)!important;border-inline-start:5px solid var(--topic-color)!important;}
+#lesson40 #topic-menu button[aria-pressed=true] {outline:2px solid #b00000;outline-offset:-2px;}
+#lesson40 #description .card-line {display:block;margin:.35rem 0;}
+#lesson40 #description .card-line:not(.card-latin-associations)>strong {display:block;margin-bottom:.12rem;}
+
+/* Stable card slot, sized to the longest entry at the current width. */
+#lesson40 .panel-content #structure-card:not([hidden]) {
+  height:var(--card-space, 420px) !important;
+  min-height:var(--card-space, 420px) !important;
+  max-height:var(--card-space, 420px) !important;
+  flex:0 0 var(--card-space, 420px) !important;
+  overflow:visible !important;
+  overflow-wrap:anywhere;
+  margin-bottom:.65rem !important;
+}
+#lesson40 #structure-card[hidden] {display:none !important;}
+#lesson40 #topic-menu {position:static;clear:both;}
+#lesson40 .panel-content #structure-card.card-measure:not([hidden]) {
+  position:absolute !important; visibility:hidden !important; pointer-events:none;
+  height:auto !important; min-height:0 !important; max-height:none !important;
+  flex:none !important; overflow:visible !important;
+}
+
+#lesson40 #marks .highlight {fill:none!important;stroke:#d00000!important;stroke-width:1.5px!important;vector-effect:non-scaling-stroke;filter:none!important;}
+
+#lesson40 #topic-menu .topic-sub h3 {grid-column:1/-1;font-size:.85rem;margin:4px 0;}
+
+#lesson40 #marks .highlight[style*="stroke-linecap"] {stroke-width:4px!important;}
+
+
+/* Compact, stationary menu: one row per anatomical group. No nested scrolling. */
+#lesson40 #workspace {--panel:42%;}
+#lesson40 #panel {height:auto!important;max-height:none!important;align-self:start!important;grid-template-rows:auto auto!important;overflow:visible!important;}
+#lesson40 #panel-content {height:auto!important;max-height:none!important;overflow:visible!important;scrollbar-gutter:auto!important;padding:6px!important;}
+#lesson40 #topic-menu:not([hidden]) {grid-template-columns:minmax(0,1fr) minmax(0,2fr)!important;gap:4px!important;margin-bottom:4px;align-items:stretch;}
+#lesson40 #topic-menu .topic-sub {grid-template-columns:repeat(2,minmax(0,1fr));padding:0;margin:0;gap:3px;}
+#lesson40 #topic-menu button {min-width:0;min-height:28px;padding:3px 4px;font-size:.75rem;line-height:1.15;overflow-wrap:anywhere;}
+#lesson40 #topic-menu > button {font-weight:750;}
+#lesson40 #structure-card:not([hidden]) {overflow:visible!important;}
+#lesson40 #status {margin:3px 0;min-height:0;}
+#lesson40 #theory-controls {margin-bottom:4px;}
+#lesson40 #panel-header {padding:4px;}
+
+#lesson40 #description .card-line:not(.card-latin-associations)>strong {display:inline;margin:0;}
+#lesson40 #description .card-line {margin:.28rem 0;}
+
+/* Opaque group hierarchy, without changing layout dimensions. */
+#lesson40 #topic-menu > button {background:#dce8f1!important;border-color:#94aabd!important;color:#24374a;}
+#lesson40 #topic-menu .topic-sub {background:#f0f5f9;border-radius:4px;box-shadow:inset 3px 0 #94aabd;}
+#lesson40 #topic-menu .topic-sub button {background:#fff!important;border-color:#b3c3d0!important;box-shadow:inset 4px 0 #94aabd;padding-inline-start:8px;}
+#lesson40 #topic-menu button[aria-pressed=true] {outline:2px solid #b00000;outline-offset:-2px;}
+
+/* Balanced desktop layout: preserve the approved module 37 button metrics. */
+#lesson40 #workspace {--panel:34%;}
+@media(min-width:1051px) {
+ #lesson40 #workspace:not(.collapsed) {grid-template-columns:minmax(0,1fr) 12px minmax(0,var(--panel)) !important;}
+}
+#lesson40 #topic-menu:not([hidden]) {grid-template-columns:minmax(0,1fr) minmax(0,2fr)!important;gap:4px!important;align-items:stretch;}
+#lesson40 #topic-menu .topic-sub {grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:4px!important;}
+#lesson40 #topic-menu .topic-sub:has(>button:only-child) {grid-template-columns:minmax(0,1fr)!important;}
+#lesson40 #topic-menu button {min-height:26px!important;padding:.18rem .36rem!important;font-size:.78rem!important;line-height:1.2!important;box-sizing:border-box;}
+#lesson40 #topic-menu .topic-sub button {padding-inline-start:8px!important;}
+#lesson40 #topic-menu > button {width:100%;}
+#lesson40 #topic-menu button[aria-pressed=true] {border-width:1px!important;outline:1px solid #d00000;outline-offset:-1px;}
+@media(max-width:680px) {#lesson40 #topic-menu:not([hidden]) {grid-template-columns:1fr!important;}}
+
+/* Group headings use their available row, not a narrow fractional column. */
+#lesson40 #topic-menu > button {grid-column:1/-1; width:max-content; max-width:100%; justify-self:start; overflow-wrap:normal;}

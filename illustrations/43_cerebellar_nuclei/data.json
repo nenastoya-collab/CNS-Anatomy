@@ -1,0 +1,192 @@
+{
+  "formatVersion": 1,
+  "id": "43_cerebellar_nuclei",
+  "title": "Ядра мозжечка",
+  "image": {
+    "file": "image.webp",
+    "width": 1300,
+    "height": 946,
+    "alt": "Ядра мозжечка"
+  },
+  "concepts": {
+    "fast": {
+      "ru": "Ядро шатра",
+      "la": "Nucleus fastigii",
+      "description": "Расположение: Ближе всего к средней линии, в области червя.\nФункция: Поддержание равновесия и позы.",
+      "association": "Fastigium — вершина, шатёр.",
+      "menuColor": "#D99A60"
+    },
+    "glob": {
+      "ru": "Шаровидное ядро",
+      "la": "Nucleus globosus",
+      "description": "Расположение: Латеральнее ядра шатра.\nФункция: Регуляция мышечного тонуса и работы мышц туловища.",
+      "association": "Globus — шар.",
+      "menuColor": "#91C98B"
+    },
+    "embol": {
+      "ru": "Пробковидное ядро",
+      "la": "Nucleus emboliformis",
+      "description": "Расположение: Между шаровидным и зубчатым ядрами.\nФункция: Координация движений и мышечного тонуса.",
+      "association": "Embolus — пробка; forma — форма.",
+      "menuColor": "#91C98B"
+    },
+    "dent": {
+      "ru": "Зубчатое ядро",
+      "la": "Nucleus dentatus",
+      "description": "Расположение: Наиболее латеральное и крупное ядро.\nФункция: Координация точных движений, связь с красным ядром и таламусом.",
+      "association": "Dens — зуб.",
+      "menuColor": "#8CCDE8"
+    },
+    "vermis": {
+      "ru": "Червь мозжечка",
+      "la": "Vermis cerebelli",
+      "description": "Расположение: Срединная часть мозжечка.\nФункция: Координация позы и движений туловища.",
+      "association": "Vermis — червь.",
+      "menuColor": "#dce8f1"
+    },
+    "hemi": {
+      "ru": "Полушария мозжечка",
+      "la": "Hemispheria cerebelli",
+      "description": "Расположение: По обе стороны червя.\nФункция: Координация движений.",
+      "association": "Hemi — половина; sphaera — шар.",
+      "menuColor": "#dce8f1"
+    }
+  },
+  "areas": [
+    {
+      "id": "fast",
+      "concept": "fast",
+      "path": "M585 379 Q588 344 607 344 Q629 345 624 382 Q619 420 600 419 Q581 416 585 379 Z M640 378 Q645 340 664 340 Q686 340 677 379 Q671 416 653 416 Q637 412 640 378 Z",
+      "priority": 50
+    },
+    {
+      "id": "glob",
+      "concept": "glob",
+      "path": "M512 324 a21 22 0 1 0 42 0 a21 22 0 1 0 -42 0 Z M513 380 a21 22 0 1 0 42 0 a21 22 0 1 0 -42 0 Z M512 441 a21 22 0 1 0 42 0 a21 22 0 1 0 -42 0 Z M711 310 a21 22 0 1 0 42 0 a21 22 0 1 0 -42 0 Z M712 370 a21 22 0 1 0 42 0 a21 22 0 1 0 -42 0 Z M713 426 a21 22 0 1 0 42 0 a21 22 0 1 0 -42 0 Z",
+      "priority": 50
+    },
+    {
+      "id": "embol",
+      "concept": "embol",
+      "path": "M458 418 L500 329 L503 420 Z M768 315 L834 394 L770 394 Z",
+      "priority": 50
+    },
+    {
+      "id": "dent",
+      "concept": "dent",
+      "path": "M541 241 Q527 229 500 242 Q426 286 402 394 Q378 490 423 563 Q462 632 502 627 Q519 616 494 592 Q428 545 420 472 Q409 368 470 301 Q510 267 541 251 Z M794 264 Q801 249 822 260 Q880 313 899 415 Q925 514 871 582 Q846 610 829 599 Q814 588 837 561 Q890 498 879 429 Q868 338 810 285 Z",
+      "priority": 50
+    },
+    {
+      "id": "vermis",
+      "concept": "vermis",
+      "path": "M580 790 H680 V855 H580 Z",
+      "priority": 50
+    },
+    {
+      "id": "hemi",
+      "concept": "hemi",
+      "path": "M320 827 H378 V870 H320 Z M916 20 H1235 V58 H916 Z",
+      "priority": 50
+    }
+  ],
+  "menu": [
+    {
+      "ru": "Древний мозжечок — Archicerebellum",
+      "concepts": [],
+      "children": [
+        {
+          "ru": "Ядро шатра",
+          "concepts": [
+            "fast"
+          ],
+          "area": "fast"
+        }
+      ]
+    },
+    {
+      "ru": "Старый мозжечок — Paleocerebellum",
+      "concepts": [],
+      "children": [
+        {
+          "ru": "Шаровидное ядро",
+          "concepts": [
+            "glob"
+          ],
+          "area": "glob"
+        },
+        {
+          "ru": "Пробковидное ядро",
+          "concepts": [
+            "embol"
+          ],
+          "area": "embol"
+        }
+      ]
+    },
+    {
+      "ru": "Новый мозжечок — Neocerebellum",
+      "concepts": [],
+      "children": [
+        {
+          "ru": "Зубчатое ядро",
+          "concepts": [
+            "dent"
+          ],
+          "area": "dent"
+        }
+      ]
+    },
+    {
+      "ru": "Общие анатомические структуры",
+      "concepts": [],
+      "children": [
+        {
+          "ru": "Червь мозжечка",
+          "concepts": [
+            "vermis"
+          ],
+          "area": "vermis"
+        },
+        {
+          "ru": "Полушария мозжечка",
+          "concepts": [
+            "hemi"
+          ],
+          "area": "hemi"
+        }
+      ]
+    }
+  ],
+  "annotations": [],
+  "questions": [
+    {
+      "id": "q_fast",
+      "prompt": "Найдите: Ядро шатра",
+      "accept": [
+        "fast"
+      ]
+    },
+    {
+      "id": "q_glob",
+      "prompt": "Найдите: Шаровидное ядро",
+      "accept": [
+        "glob"
+      ]
+    },
+    {
+      "id": "q_embol",
+      "prompt": "Найдите: Пробковидное ядро",
+      "accept": [
+        "embol"
+      ]
+    },
+    {
+      "id": "q_dent",
+      "prompt": "Найдите: Зубчатое ядро",
+      "accept": [
+        "dent"
+      ]
+    }
+  ]
+}

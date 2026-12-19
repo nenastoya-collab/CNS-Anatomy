@@ -11,7 +11,35 @@
     '34':'Мозговой ствол и корешки черепных нервов',
     '35':"Поперечный разрез продолговатого мозга",
     '36':'Корково-спинномозговые пути',
-    '37':'Дорсальная поверхность ствола мозга. Ромбовидная ямка'
+    '37':'Дорсальная поверхность ствола мозга. Ромбовидная ямка',
+    '38':"Мозжечок. Общая характеристика и филогенетические отделы",
+    '39':'Белое вещество мозжечка. Ножки и проводящие пути',
+    '40':'Связь мозжечка со стволовой частью мозга',
+    '41':'Кора мозжечка',
+    '42':'Принцип работы коры мозжечка',
+    '43':'Ядра мозжечка',
+    '44':"Внутреннее строение мозжечка. Сагиттальный разрез",
+    '45':"Нижняя поверхность мозжечка",
+    '46':"Передняя поверхность мозжечка",
+    '47':"Верхняя поверхность мозжечка",
+    '48':"Таламический мозг. Таламус, эпиталамус и метаталамус",
+    '49':"Гипоталамус. Ядра и анатомические образования",
+    '50':"Гипоталамо-гипофизарная система",
+    '51':"Общее строение конечного мозга",
+    '52':"Эволюция мозговых комиссур",
+    '53':"Филогенез конечного мозга",
+    '54':"Нижняя поверхность конечного мозга",
+    '55':"Древняя кора. Обонятельный мозг",
+    '56':"Гиппокамп. Строение и функции",
+    '57':"Гиппокамп и свод",
+    '58':"Топография гиппокампа",
+    '59':"Круг Пейпца",
+    '60':"Клеточное строение новой коры",
+    '61':"Медиальная поверхность правого полушария",
+    '62':"Латеральная поверхность конечного мозга",
+    '63':"Первая сигнальная система (S I)",
+    '64':"Вторая сигнальная система (S II)",
+    '65':"Базальные ядра. Топография"
   };
   const pages = STUDY.map(entry => ({ key:String(Number(entry.number)), title:entry.title, data:entry.data }))
     .concat(Object.entries(suffix).map(([key,title]) => ({key,title})))
@@ -50,7 +78,7 @@
   get('section-title').textContent = number <= 9 ? 'Основы строения нервной системы'
     : number <= 17 ? 'Нервные волокна, рефлексы и развитие ЦНС'
     : number <= 23 ? 'Развитие и строение головного мозга'
-    : number <= 31 ? 'Спинной мозг' : 'Ствол мозга';
+    : number <= 31 ? 'Спинной мозг' : number <= 37 ? 'Ствол мозга' : number <= 47 ? 'Мозжечок' : number <= 50 ? 'Промежуточный мозг' : 'Конечный мозг';
   get('title').textContent = page.title;
   document.title = page.title + ' · Теория ЦНС';
 
@@ -80,7 +108,7 @@
       example:'На рисунке слева найдите один большой аксон в центре кольца миелина. Справа найдите несколько отдельных аксонов: они лежат в углублениях одной шванновской клетки. По этому признаку можно различить оба среза.'
     }
   };
-  const plan = teaching[page.key] || {};
+  const plan = page.key === '38' ? {titles:['Общая характеристика','Функции','Общий план строения','Филогенез']} : page.key === '39' ? {titles:['Белое вещество','Мозжечковые ножки']} : teaching[page.key] || {};
   const glossary = CNS_LESSON_GLOSSARY.create();
   const frame = get('practice');
   let figureLoaded = false;
@@ -167,7 +195,29 @@
     overview.append(diagram);
   }
   if (page.key === '35') addMedullaRoute();
-  for (const [index,text] of paragraphs.entries()) {
+  const structured = window.CNS_STRUCTURED_THEORY?.[page.key];
+  function rich(parent, text) {
+    for (const [i, part] of text.split('**').entries()) {
+      const node = document.createElement(i % 2 ? 'strong' : 'span');
+      glossary.fill(node, part); parent.append(node);
+    }
+  }
+  if (structured) {
+    const article = document.createElement('article'); article.className = 'structured-theory';
+    for (const [title, items] of structured) {
+      const section = document.createElement('section');
+      const h = document.createElement('h2'); h.textContent = title; section.append(h);
+      for (const item of items) {
+        if (Array.isArray(item)) {
+          const list = document.createElement('ul');
+          for (const text of item) { const li = document.createElement('li'); rich(li,text); list.append(li); }
+          section.append(list);
+        } else { const p = document.createElement('p'); rich(p,item); section.append(p); }
+      }
+      article.append(section);
+    }
+    overview.append(article);
+  } else for (const [index,text] of paragraphs.entries()) {
     theoryBlock(plan.titles?.[index] || (index === 0 ? 'Главное' : 'Как это связано'),text);
   }
   if (plan.example) theoryBlock('Что найти на рисунке',plan.example,true);
@@ -176,6 +226,22 @@
   const illustration = illustrationUrl(page);
   frame.src = illustration + (illustration.includes('?') ? '&' : '?') + 'lesson=1';
   frame.title = 'Иллюстрация № ' + page.key + ' · ' + page.title;
+  const mobile = matchMedia('(max-width:1100px), (pointer:coarse), (max-height:500px)');
+  const openPractice = document.createElement('a');
+  openPractice.id = 'mobile-practice-link';
+  openPractice.textContent = 'Открыть интерактивную иллюстрацию';
+  openPractice.href = illustration;
+  frame.before(openPractice);
+  function adaptPractice() {
+    openPractice.hidden = !mobile.matches;
+    frame.hidden = mobile.matches;
+    if (mobile.matches) frame.removeAttribute('src');
+    else if (!frame.hasAttribute('src')) frame.src = illustration + (illustration.includes('?') ? '&' : '?') + 'lesson=1';
+  }
+  adaptPractice();
+  mobile.addEventListener('change', adaptPractice);
+
+
 
   const quiz = get('quiz');
   for (const question of data?.quiz || []) {

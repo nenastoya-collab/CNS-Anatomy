@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Анатомия центральной нервной системы</title>
+<link rel="stylesheet" href="../styles.css"/></head>
+<body>
+<main id="lesson44">
+<header>
+<h1 id="title">Анатомия центральной нервной системы</h1>
+<div aria-label="Настройки иллюстрации" class="toolbar" data-lesson-number="44"><a href="../index.html#atlas">К атласу</a>
+<label hidden="" id="module-picker">Иллюстрация <select id="module-select"></select></label>
+<label>Режим <select id="mode"><option value="study">Изучение</option><option value="recall">Самопроверка</option><option value="test">Тестирование</option></select></label>
+<label id="annotation-label"><input checked id="annotation-toggle" type="checkbox"/>Показать обозначения</label>
+<div aria-label="Масштаб" class="zoom">
+<button aria-label="Уменьшить" id="minus" type="button">−</button>
+<output id="scale">100%</output>
+<button aria-label="Увеличить" id="plus" type="button">+</button>
+<button aria-label="Вернуть исходный масштаб" id="fit" type="button">По размеру</button>
+</div>
+</div>
+</header>
+<div class="workspace" id="workspace">
+<div aria-label="Рисунок. Для перемещения увеличенного изображения используйте перетаскивание или клавиши со стрелками." class="viewport" id="viewport" role="region" tabindex="0">
+<div class="stage" id="stage">
+<div class="figure">
+<img alt="" id="original"/>
+<svg aria-label="Интерактивные анатомические области" id="map" xmlns="http://www.w3.org/2000/svg"><g id="color-layer" pointer-events="none" style="mix-blend-mode:multiply"></g><g id="anatomy"></g><g id="typeAreas"></g><g id="marks" pointer-events="none"></g><g id="annotations"></g></svg>
+</div>
+</div>
+</div>
+<div aria-controls="panel" aria-label="Ширина панели ответов" aria-orientation="vertical" aria-valuemax="45" aria-valuemin="22" aria-valuenow="30" class="separator" id="separator" role="separator" tabindex="0"></div>
+<aside aria-label="Панель иллюстрации" class="panel" id="panel">
+<div class="panel-header"><button class="panel-reset" id="reset" type="button">Сбросить выделение</button><button aria-controls="panel-content" aria-expanded="true" id="panel-toggle" type="button">Свернуть</button></div>
+<div class="panel-content" id="panel-content" tabindex="0">
+<section aria-label="Задание теста" class="assessment" hidden="" id="assessment">
+<p aria-live="polite" id="prompt"></p><output class="score" id="score"></output>
+<button hidden="" id="next" type="button">Следующее задание</button>
+<button disabled="" id="retry" type="button">Повторить ошибки</button>
+<button hidden="" id="restart" type="button">Начать заново</button>
+</section>
+<div class="actions" id="theory-controls"><button aria-pressed="false" id="theory-toggle" type="button">Теория по иллюстрации</button></div><section hidden="" id="theory"><h2>Теория по иллюстрации</h2><p id="theory-text"></p></section><section aria-label="Информация о выбранной области" class="card" id="structure-card">
+<h2 aria-live="polite" id="heading">Выберите область рисунка</h2>
+<p hidden="" id="latin"></p><p hidden="" id="description"></p><p hidden="" id="note"></p>
+<div class="actions" hidden="" id="actions">
+<button hidden="" id="reveal" type="button">Проверить название</button>
+<div class="actions" id="related"></div>
+</div>
+</section><nav aria-label="Понятия темы" hidden="" id="topic-menu"></nav>
+<p class="status" id="status" role="status"></p>
+</div>
+</aside>
+</div>
+</main>
+<script id="catalog" type="application/json">[{"id": "44_cerebellar_section", "number": "44", "title": "Внутреннее строение мозжечка. Сагиттальный разрез", "image": "../illustrations/44_cerebellar_section/image.webp", "data": {"formatVersion": 1, "id": "44_cerebellar_section", "title": "Внутреннее строение мозжечка. Сагиттальный разрез", "image": {"file": "image.webp", "width": 1600, "height": 1164, "alt": "Внутреннее строение мозжечка. Сагиттальный разрез"}, "concepts": {"hemi": {"ru": "1 · Полушарие мозжечка", "la": "Hemispherium cerebelli", "description": "Расположение: По сторонам червя.\nФункция: Координация движений.", "association": "Hemi — половина; sphaera — шар."}, "arbor": {"ru": "2 · Червь. Древо жизни", "la": "Vermis cerebelli; Arbor vitae cerebelli", "description": "Строение: В разрезе червя белое вещество образует ветвящийся рисунок.\nФункция: Волокна связывают кору, ядра и другие отделы мозга.", "association": "Arbor — дерево; vita — жизнь; vermis — червь."}, "velum": {"ru": "3 · Передний мозговой парус", "la": "Velum medullare superius", "description": "Расположение: Между верхними ножками мозжечка.\nСтроение: Часть крыши IV желудочка.", "association": "Velum — парус."}, "tectum": {"ru": "4 · Пластинка четверохолмия", "la": "Lamina quadrigemina", "description": "Расположение: Крыша среднего мозга.\nФункция: Участие в зрительных и слуховых ориентировочных реакциях.", "association": "Quadri — четыре; lamina — пластинка."}, "aqueduct": {"ru": "5 · Водопровод мозга", "la": "Aqueductus mesencephali", "description": "Связь: III желудочек → IV желудочек.\nФункция: Проведение спинномозговой жидкости.", "association": "Aqua — вода; ductus — канал."}, "crus": {"ru": "6 · Ножка мозга", "la": "Pedunculus cerebri", "description": "Расположение: Средний мозг.\nФункция: Проведение сигналов между корой и нижележащими отделами.", "association": "Pedunculus — ножка."}, "pons": {"ru": "7 · Мост", "la": "Pons", "description": "Расположение: Между средним и продолговатым мозгом.\nФункция: Передача информации в мозжечок через ядра моста.", "association": "Pons — мост."}, "ventricle": {"ru": "8 · IV желудочек", "la": "Ventriculus quartus", "description": "Расположение: Между мозжечком и стволом мозга.\nФункция: Содержит спинномозговую жидкость.", "association": "Quartus — четвёртый."}, "medulla": {"ru": "9 · Продолговатый мозг", "la": "Medulla oblongata", "description": "Расположение: Ниже моста.\nФункция: Проведение сигналов и регуляция жизненно важных функций.", "association": "Oblongata — продолговатая."}, "plexus": {"ru": "Сосудистое сплетение", "la": "Plexus choroideus", "description": "Расположение: В области крыши IV желудочка.\nФункция: Образование спинномозговой жидкости.", "association": "Plexus — сплетение."}, "fastigium": {"ru": "Шатёр", "la": "Fastigium", "description": "Расположение: Вершина крыши IV желудочка, обращённая к мозжечку.", "association": "Fastigium — вершина, шатёр."}}, "areas": [{"id": "hemi", "concept": "hemi", "path": "M152 728 H180 V767 H152 Z", "priority": 50}, {"id": "arbor", "concept": "arbor", "path": "M241 153 H275 V193 H241 Z", "priority": 50}, {"id": "velum", "concept": "velum", "path": "M893 36 H927 V75 H893 Z", "priority": 50}, {"id": "tectum", "concept": "tectum", "path": "M960 45 H993 V84 H960 Z", "priority": 50}, {"id": "aqueduct", "concept": "aqueduct", "path": "M1280 120 H1312 V159 H1280 Z", "priority": 50}, {"id": "crus", "concept": "crus", "path": "M1369 164 H1403 V203 H1369 Z", "priority": 50}, {"id": "pons", "concept": "pons", "path": "M1364 621 H1397 V661 H1364 Z", "priority": 50}, {"id": "ventricle", "concept": "ventricle", "path": "M1280 740 H1312 V781 H1280 Z", "priority": 50}, {"id": "medulla", "concept": "medulla", "path": "M1024 959 H1059 V999 H1024 Z", "priority": 50}, {"id": "plexus", "concept": "plexus", "path": "M1319 835 H1545 V896 H1319 Z", "priority": 50}, {"id": "fastigium", "concept": "fastigium", "path": "M1319 911 H1441 V952 H1319 Z", "priority": 50}], "menu": [{"ru": "Мозжечок", "concepts": [], "children": [{"ru": "1 · Полушарие мозжечка", "concepts": ["hemi"], "area": "hemi"}, {"ru": "2 · Червь. Древо жизни", "concepts": ["arbor"], "area": "arbor"}, {"ru": "3 · Передний мозговой парус", "concepts": ["velum"], "area": "velum"}]}, {"ru": "Ствол мозга", "concepts": [], "children": [{"ru": "4 · Пластинка четверохолмия", "concepts": ["tectum"], "area": "tectum"}, {"ru": "6 · Ножка мозга", "concepts": ["crus"], "area": "crus"}, {"ru": "7 · Мост", "concepts": ["pons"], "area": "pons"}, {"ru": "9 · Продолговатый мозг", "concepts": ["medulla"], "area": "medulla"}]}, {"ru": "Желудочковая система", "concepts": [], "children": [{"ru": "5 · Водопровод мозга", "concepts": ["aqueduct"], "area": "aqueduct"}, {"ru": "8 · IV желудочек", "concepts": ["ventricle"], "area": "ventricle"}, {"ru": "Сосудистое сплетение", "concepts": ["plexus"], "area": "plexus"}, {"ru": "Шатёр", "concepts": ["fastigium"], "area": "fastigium"}]}], "annotations": [], "questions": [{"id": "q_hemi", "prompt": "Найдите: Полушарие мозжечка", "accept": ["hemi"]}, {"id": "q_arbor", "prompt": "Найдите: Червь. Древо жизни", "accept": ["arbor"]}, {"id": "q_velum", "prompt": "Найдите: Передний мозговой парус", "accept": ["velum"]}, {"id": "q_tectum", "prompt": "Найдите: Пластинка четверохолмия", "accept": ["tectum"]}, {"id": "q_aqueduct", "prompt": "Найдите: Водопровод мозга", "accept": ["aqueduct"]}, {"id": "q_crus", "prompt": "Найдите: Ножка мозга", "accept": ["crus"]}, {"id": "q_pons", "prompt": "Найдите: Мост", "accept": ["pons"]}, {"id": "q_ventricle", "prompt": "Найдите: IV желудочек", "accept": ["ventricle"]}, {"id": "q_medulla", "prompt": "Найдите: Продолговатый мозг", "accept": ["medulla"]}, {"id": "q_plexus", "prompt": "Найдите: Сосудистое сплетение", "accept": ["plexus"]}, {"id": "q_fastigium", "prompt": "Найдите: Шатёр", "accept": ["fastigium"]}]}}]</script><script src="../engine.js"></script><link rel="stylesheet" href="../lesson-ui.css"><link rel="stylesheet" href="../illustrations/44_cerebellar_section/section.css"/><script src="../lesson-ui.js"></script><script src="../illustrations/44_cerebellar_section/section.js"></script><link rel="stylesheet" href="../mobile-layout.css"></body></html>

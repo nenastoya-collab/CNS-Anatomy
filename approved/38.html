@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Анатомия центральной нервной системы</title>
+<link rel="stylesheet" href="../styles.css"/><link rel="stylesheet" href="../illustrations/38_cerebellum/section.css"/></head>
+<body>
+<main id="lesson38">
+<header>
+<h1 id="title">Анатомия центральной нервной системы</h1>
+<div aria-label="Настройки иллюстрации" class="toolbar" data-lesson-number="38"><a href="../index.html#atlas">К атласу</a>
+<label hidden="" id="module-picker">Иллюстрация <select id="module-select"></select></label>
+<label>Режим <select id="mode"><option value="study">Изучение</option><option value="recall">Самопроверка</option><option value="test">Тестирование</option></select></label>
+<label id="annotation-label"><input checked id="annotation-toggle" type="checkbox"/>Показать обозначения</label>
+<div aria-label="Масштаб" class="zoom">
+<button aria-label="Уменьшить" id="minus" type="button">−</button>
+<output id="scale">100%</output>
+<button aria-label="Увеличить" id="plus" type="button">+</button>
+<button aria-label="Вернуть исходный масштаб" id="fit" type="button">По размеру</button>
+</div>
+</div>
+</header>
+<div class="workspace" id="workspace">
+<div aria-label="Рисунок. Для перемещения увеличенного изображения используйте перетаскивание или клавиши со стрелками." class="viewport" id="viewport" role="region" tabindex="0">
+<div class="stage" id="stage">
+<div class="figure">
+<img alt="" id="original"/>
+<svg aria-label="Интерактивные анатомические области" id="map" xmlns="http://www.w3.org/2000/svg"><g id="color-layer" pointer-events="none" style="mix-blend-mode:multiply"></g><g id="anatomy"></g><g id="typeAreas"></g><g id="marks" pointer-events="none"></g><g id="annotations"></g></svg>
+</div>
+</div>
+</div>
+<div aria-controls="panel" aria-label="Ширина панели ответов" aria-orientation="vertical" aria-valuemax="45" aria-valuemin="22" aria-valuenow="30" class="separator" id="separator" role="separator" tabindex="0"></div>
+<aside aria-label="Панель иллюстрации" class="panel" id="panel">
+<div class="panel-header"><button class="panel-reset" id="reset" type="button">Сбросить выделение</button><button aria-controls="panel-content" aria-expanded="true" id="panel-toggle" type="button">Свернуть</button></div>
+<div class="panel-content" id="panel-content" tabindex="0">
+<section aria-label="Задание теста" class="assessment" hidden="" id="assessment">
+<p aria-live="polite" id="prompt"></p><output class="score" id="score"></output>
+<button hidden="" id="next" type="button">Следующее задание</button>
+<button disabled="" id="retry" type="button">Повторить ошибки</button>
+<button hidden="" id="restart" type="button">Начать заново</button>
+</section>
+<div class="actions" id="theory-controls"><button aria-pressed="false" id="theory-toggle" type="button">Теория по иллюстрации</button></div><section hidden="" id="theory"><h2>Теория по иллюстрации</h2><p id="theory-text"></p></section><section aria-label="Информация о выбранной области" class="card" id="structure-card">
+<h2 aria-live="polite" id="heading">Выберите область рисунка</h2>
+<p hidden="" id="latin"></p><p hidden="" id="description"></p><p hidden="" id="note"></p>
+<div class="actions" hidden="" id="actions">
+<button hidden="" id="reveal" type="button">Проверить название</button>
+<div class="actions" id="related"></div>
+</div>
+</section><nav aria-label="Понятия темы" hidden="" id="topic-menu"></nav>
+<p class="status" id="status" role="status"></p>
+</div>
+</aside>
+</div>
+</main>
+<script id="catalog" type="application/json">[{"id": "38_cerebellum", "number": "38", "title": "Мозжечок. Общая характеристика и филогенетические отделы", "image": "../illustrations/38_cerebellum/image.svg", "data": {"formatVersion": 1, "id": "38_cerebellum", "title": "Мозжечок. Общая характеристика и филогенетические отделы", "image": {"file": "image.svg", "width": 1200, "height": 720, "viewBox": [0, 0, 1200, 720], "alt": "Цветная классификационная схема мозжечка"}, "concepts": {"archi": {"ru": "Древний мозжечок", "la": "Archicerebellum; Vestibulocerebellum", "description": "Развитие: наиболее древний отдел, сформировался у ранних позвоночных.\nСвязь: вестибулярные ядра.\nФункции: восприятие положения тела относительно силы тяжести, равновесие, координация движений глаз.\nАнатомические образования: клочок, узелок, язычок, ядро шатра.", "association": "Archi — древний; vestibulum — преддверие.", "menuColor": "#D99A60"}, "floc": {"ru": "Клочок", "la": "Flocculus", "description": "Участвует в равновесии и координации глаз.", "association": "Flocculus — клочок.", "menuColor": "#D99A60"}, "nod": {"ru": "Узелок", "la": "Nodulus", "description": "Участвует в вестибулярной регуляции.", "association": "Nodulus — маленький узел.", "menuColor": "#D99A60"}, "uv": {"ru": "Язычок", "la": "Uvula", "description": "Участвует в регуляции равновесия и положения тела.", "association": "Uvula — язычок.", "menuColor": "#D99A60"}, "fast": {"ru": "Ядро шатра", "la": "Nucleus fastigii", "description": "Участвует в регуляции позы и равновесия.", "association": "Fastigium — вершина, шатёр.", "menuColor": "#D99A60"}, "paleo": {"ru": "Старый мозжечок", "la": "Paleocerebellum; Spinocerebellum", "description": "Развитие: у рыб.\nСвязь: спинной мозг.\nФункции: координация мускулатуры тела, движений глаз и языка, мышечный тонус и поза.\nАнатомические образования: червь мозжечка, пробковидное ядро, шаровидное ядро.", "association": "Paleo — старый; spina — позвоночник.", "menuColor": "#91C98B"}, "vermis": {"ru": "Червь мозжечка", "la": "Vermis cerebelli", "description": "Срединная часть мозжечка. Участвует в координации мускулатуры тела и поддержании позы.", "association": "Vermis — червь.", "menuColor": "#91C98B"}, "embol": {"ru": "Пробковидное ядро", "la": "Nucleus emboliformis", "description": "Участвует в координации движений.", "association": "Emboliformis — в форме пробки.", "menuColor": "#91C98B"}, "neo": {"ru": "Новый мозжечок", "la": "Neocerebellum; Cerebrocerebellum / Pontocerebellum", "description": "Развитие: особенно выражено у млекопитающих, достигает большого развития у человека.\nСвязь: кора больших полушарий через ядра моста.\nФункции: сложные и точные движения, мелкая моторика, речь.\nАнатомические образования: полушария мозжечка, зубчатое ядро.", "association": "Neo — новый; cerebrum — мозг; pons — мост.", "menuColor": "#8CCDE8"}, "hemi": {"ru": "Полушария мозжечка", "la": "Hemispheria cerebelli", "description": "Участвуют в координации точных движений.", "association": "Hemi — половина; sphaera — шар.", "menuColor": "#8CCDE8"}, "dent": {"ru": "Зубчатое ядро", "la": "Nucleus dentatus", "description": "Участвует в координации сложных движений.", "association": "Dentatus — зубчатый.", "menuColor": "#8CCDE8"}, "glob": {"ru": "Шаровидное ядро", "la": "Nucleus globosus", "description": "Функции: регуляция мышечного тонуса и координация работы мышц туловища. Вместе с пробковидным ядром образует промежуточные ядра мозжечка.", "association": "Globosus — шаровидный; globus — шар.", "menuColor": "#91C98B"}}, "areas": [{"id": "archi", "concept": "archi", "path": "M28 68 H382 V186 H28 Z", "priority": 20}, {"id": "archi-floc", "concept": "floc", "path": "M30 438 H380 V494 H30 Z", "priority": 20}, {"id": "archi-nod", "concept": "nod", "path": "M30 500 H380 V556 H30 Z", "priority": 20}, {"id": "archi-uv", "concept": "uv", "path": "M30 562 H380 V618 H30 Z", "priority": 20}, {"id": "archi-fast", "concept": "fast", "path": "M30 624 H380 V680 H30 Z", "priority": 20}, {"id": "paleo", "concept": "paleo", "path": "M423 68 H777 V186 H423 Z", "priority": 20}, {"id": "paleo-vermis", "concept": "vermis", "path": "M425 438 H775 V494 H425 Z", "priority": 20}, {"id": "paleo-embol", "concept": "embol", "path": "M425 500 H775 V556 H425 Z", "priority": 20}, {"id": "paleo-glob", "concept": "glob", "path": "M425 562 H775 V618 H425 Z", "priority": 20}, {"id": "neo", "concept": "neo", "path": "M818 68 H1172 V186 H818 Z", "priority": 20}, {"id": "neo-hemi", "concept": "hemi", "path": "M820 438 H1170 V494 H820 Z", "priority": 20}, {"id": "neo-dent", "concept": "dent", "path": "M820 500 H1170 V556 H820 Z", "priority": 20}], "menu": [{"ru": "Древний мозжечок", "concepts": ["archi"], "area": "archi", "children": [{"ru": "Клочок", "concepts": ["floc"], "area": "archi-floc", "menuColor": "#D99A60"}, {"ru": "Узелок", "concepts": ["nod"], "area": "archi-nod", "menuColor": "#D99A60"}, {"ru": "Язычок", "concepts": ["uv"], "area": "archi-uv", "menuColor": "#D99A60"}, {"ru": "Ядро шатра", "concepts": ["fast"], "area": "archi-fast", "menuColor": "#D99A60"}], "menuColor": "#D99A60"}, {"ru": "Старый мозжечок", "concepts": ["paleo"], "area": "paleo", "children": [{"ru": "Червь мозжечка", "concepts": ["vermis"], "area": "paleo-vermis", "menuColor": "#91C98B"}, {"ru": "Пробковидное ядро", "concepts": ["embol"], "area": "paleo-embol", "menuColor": "#91C98B"}, {"ru": "Шаровидное ядро", "concepts": ["glob"], "area": "paleo-glob", "menuColor": "#91C98B"}], "menuColor": "#91C98B"}, {"ru": "Новый мозжечок", "concepts": ["neo"], "area": "neo", "children": [{"ru": "Полушария мозжечка", "concepts": ["hemi"], "area": "neo-hemi", "menuColor": "#8CCDE8"}, {"ru": "Зубчатое ядро", "concepts": ["dent"], "area": "neo-dent", "menuColor": "#8CCDE8"}], "menuColor": "#8CCDE8"}], "questions": [{"id": "q0", "prompt": "Найдите отдел: связь с вестибулярными ядрами", "accept": ["archi"]}, {"id": "q1", "prompt": "Найдите отдел: связь со спинным мозгом", "accept": ["paleo"]}, {"id": "q2", "prompt": "Найдите отдел: связь с корой через мост", "accept": ["neo"]}, {"id": "q3", "prompt": "Найдите ядро шатра (Nucleus fastigii)", "accept": ["fast"]}, {"id": "q4", "prompt": "Найдите шаровидное ядро (Nucleus globosus)", "accept": ["glob"]}]}}]</script><script src="../engine.js"></script><link rel="stylesheet" href="../lesson-ui.css"><script src="../lesson-ui.js"></script><script src="../illustrations/38_cerebellum/section.js"></script><link rel="stylesheet" href="../mobile-layout.css"></body></html>

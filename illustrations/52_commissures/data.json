@@ -1,0 +1,97 @@
+{
+  "formatVersion": 1,
+  "id": "52_commissures",
+  "title": "Эволюция мозговых комиссур",
+  "image": {
+    "file": "image.webp",
+    "width": 1195,
+    "height": 585,
+    "alt": "Эволюция мозговых комиссур",
+    "viewBox": [
+      0,
+      0,
+      1195,
+      585
+    ]
+  },
+  "concepts": {
+    "pallii": {
+      "ru": "Комиссура плаща",
+      "la": "Commissura pallii",
+      "description": "Соединяет участки плаща двух полушарий.",
+      "association": "Commissura — спайка; pallium — плащ."
+    },
+    "anterior": {
+      "ru": "Передняя комиссура",
+      "la": "Commissura anterior",
+      "description": "У сумчатых обеспечивает значительную часть межполушарных связей коры.",
+      "association": "Anterior — передний."
+    },
+    "callosum": {
+      "ru": "Мозолистое тело",
+      "la": "Corpus callosum",
+      "description": "Крупная комиссура плацентарных млекопитающих, соединяющая кору полушарий.",
+      "association": "Corpus — тело; callosum — мозолистое."
+    },
+    "fornix": {
+      "ru": "Свод",
+      "la": "Fornix",
+      "description": "Связывает гиппокамп с другими образованиями лимбической системы.",
+      "association": "Fornix — свод, дуга."
+    }
+  },
+  "areas": [
+    {
+      "id": "pallii_0",
+      "concept": "pallii",
+      "path": "M20 58 H150 V112 H20 Z M402 120 H430 V143 H402 Z M557 99 H585 V124 H557 Z",
+      "priority": 50
+    },
+    {
+      "id": "anterior_0",
+      "concept": "anterior",
+      "path": "M472 509 H620 V567 H472 Z M385 217 H419 V253 H385 Z M565 209 H635 V291 H565 Z M813 251 H840 V286 H813 Z",
+      "priority": 50
+    },
+    {
+      "id": "callosum_0",
+      "concept": "callosum",
+      "path": "M765 80 H875 V121 H765 Z M817 144 H841 V166 H817 Z",
+      "priority": 50
+    },
+    {
+      "id": "fornix_0",
+      "concept": "fornix",
+      "path": "M866 270 H954 V312 H866 Z M847 187 H868 V219 H847 Z",
+      "priority": 50
+    }
+  ],
+  "menu": [
+    {
+      "ru": "Комиссура плаща",
+      "concepts": [
+        "pallii"
+      ]
+    },
+    {
+      "ru": "Передняя комиссура",
+      "concepts": [
+        "anterior"
+      ]
+    },
+    {
+      "ru": "Мозолистое тело",
+      "concepts": [
+        "callosum"
+      ]
+    },
+    {
+      "ru": "Свод",
+      "concepts": [
+        "fornix"
+      ]
+    }
+  ],
+  "annotations": [],
+  "questions": []
+}

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Анатомия центральной нервной системы</title>
+<link rel="stylesheet" href="../styles.css"/></head>
+<body>
+<main id="lesson60">
+<header>
+<h1 id="title">Анатомия центральной нервной системы</h1>
+<div aria-label="Настройки иллюстрации" class="toolbar" data-lesson-number="60"><a href="../index.html#atlas">К атласу</a>
+<label hidden="" id="module-picker">Иллюстрация <select id="module-select"></select></label>
+<label>Режим <select id="mode"><option value="study">Изучение</option><option value="recall">Самопроверка</option><option value="test">Тестирование</option></select></label>
+<label id="annotation-label"><input checked id="annotation-toggle" type="checkbox"/>Показать обозначения</label>
+<div aria-label="Масштаб" class="zoom">
+<button aria-label="Уменьшить" id="minus" type="button">−</button>
+<output id="scale">100%</output>
+<button aria-label="Увеличить" id="plus" type="button">+</button>
+<button aria-label="Вернуть исходный масштаб" id="fit" type="button">По размеру</button>
+</div>
+</div>
+</header>
+<div class="workspace" id="workspace">
+<div aria-label="Рисунок. Для перемещения увеличенного изображения используйте перетаскивание или клавиши со стрелками." class="viewport" id="viewport" role="region" tabindex="0">
+<div class="stage" id="stage">
+<div class="figure">
+<img alt="" id="original"/>
+<svg aria-label="Интерактивные анатомические области" id="map" xmlns="http://www.w3.org/2000/svg"><g id="color-layer" pointer-events="none" style="mix-blend-mode:multiply"></g><g id="anatomy"></g><g id="typeAreas"></g><g id="marks" pointer-events="none"></g><g id="annotations"></g></svg>
+</div>
+</div>
+</div>
+<div aria-controls="panel" aria-label="Ширина панели ответов" aria-orientation="vertical" aria-valuemax="45" aria-valuemin="22" aria-valuenow="30" class="separator" id="separator" role="separator" tabindex="0"></div>
+<aside aria-label="Панель иллюстрации" class="panel" id="panel">
+<div class="panel-header"><button class="panel-reset" id="reset" type="button">Сбросить выделение</button><button aria-controls="panel-content" aria-expanded="true" id="panel-toggle" type="button">Свернуть</button></div>
+<div class="panel-content" id="panel-content" tabindex="0">
+<section aria-label="Задание теста" class="assessment" hidden="" id="assessment">
+<p aria-live="polite" id="prompt"></p><output class="score" id="score"></output>
+<button hidden="" id="next" type="button">Следующее задание</button>
+<button disabled="" id="retry" type="button">Повторить ошибки</button>
+<button hidden="" id="restart" type="button">Начать заново</button>
+</section>
+<div class="actions" id="theory-controls"><button aria-pressed="false" id="theory-toggle" type="button">Теория по иллюстрации</button></div><section hidden="" id="theory"><h2>Теория по иллюстрации</h2><p id="theory-text"></p></section><section aria-label="Информация о выбранной области" class="card" id="structure-card">
+<h2 aria-live="polite" id="heading">Выберите область рисунка</h2>
+<p hidden="" id="latin"></p><p hidden="" id="description"></p><p hidden="" id="note"></p>
+<div class="actions" hidden="" id="actions">
+<button hidden="" id="reveal" type="button">Проверить название</button>
+<div class="actions" id="related"></div>
+</div>
+</section><nav aria-label="Понятия темы" hidden="" id="topic-menu"></nav>
+<p class="status" id="status" role="status"></p>
+</div>
+</aside>
+</div>
+</main>
+<script id="catalog" type="application/json">[{"id": "60_neocortex", "number": "60", "title": "Клеточное строение новой коры", "image": "../illustrations/60_neocortex/image.webp", "data": {"formatVersion": 1, "id": "60_neocortex", "title": "Клеточное строение новой коры", "image": {"file": "image.webp", "width": 761, "height": 1063, "alt": "Клеточное строение новой коры", "viewBox": [0, 0, 761, 1063]}, "concepts": {"n1": {"ru": "I · Молекулярный слой", "la": "Lamina molecularis", "description": "Функция: Интеграция сигналов в поверхностных дендритах и горизонтальных связях.\nКак различить: Мало тел нейронов; преобладают горизонтальные волокна и дендриты."}, "n2": {"ru": "II · Наружный гранулярный слой", "la": "Lamina granularis externa", "description": "Функция: Локальная обработка сигналов и связи между нейронами коры.\nКак различить: Плотно расположенные мелкие нейроны, в том числе небольшие пирамидные клетки."}, "n3": {"ru": "III · Наружный пирамидный слой", "la": "Lamina pyramidalis externa", "description": "Функция: Передача информации между участками коры, в том числе между полушариями.\nКак различить: Пирамидные нейроны, размеры которых обычно увеличиваются в глубину слоя."}, "n4": {"ru": "IV · Внутренний гранулярный слой", "la": "Lamina granularis interna", "description": "Функция: Приём сигналов из таламуса, особенно в сенсорной коре.\nКак различить: Плотная полоса мелких гранулярных нейронов."}, "n5": {"ru": "V · Внутренний пирамидный слой", "la": "Lamina pyramidalis interna", "description": "Функция: Передача сигналов к подкорковым структурам, стволу и спинному мозгу.\nКак различить: Крупные пирамидные нейроны; в двигательной коре встречаются гигантские клетки Беца."}, "n6": {"ru": "VI · Полиморфный слой", "la": "Lamina multiformis", "description": "Функция: Обратные связи с таламусом и регуляция поступающей в кору информации.\nКак различить: Нейроны разнообразной формы, в том числе веретеновидные; переход к белому веществу."}}, "areas": [{"id": "n1", "concept": "n1", "path": "M11 77H751V204H11Z"}, {"id": "n2", "concept": "n2", "path": "M11 204H751V388H11Z"}, {"id": "n3", "concept": "n3", "path": "M11 388H751V558H11Z"}, {"id": "n4", "concept": "n4", "path": "M11 558H751V633H11Z"}, {"id": "n5", "concept": "n5", "path": "M11 633H751V872H11Z"}, {"id": "n6", "concept": "n6", "path": "M11 872H751V1051H11Z"}], "menu": [{"ru": "I · Молекулярный слой", "concepts": ["n1"], "area": "n1"}, {"ru": "II · Наружный гранулярный слой", "concepts": ["n2"], "area": "n2"}, {"ru": "III · Наружный пирамидный слой", "concepts": ["n3"], "area": "n3"}, {"ru": "IV · Внутренний гранулярный слой", "concepts": ["n4"], "area": "n4"}, {"ru": "V · Внутренний пирамидный слой", "concepts": ["n5"], "area": "n5"}, {"ru": "VI · Полиморфный слой", "concepts": ["n6"], "area": "n6"}], "annotations": [], "questions": [{"id": "n1", "prompt": "Найдите: I · Молекулярный слой", "accept": ["n1"]}, {"id": "n2", "prompt": "Найдите: II · Наружный гранулярный слой", "accept": ["n2"]}, {"id": "n3", "prompt": "Найдите: III · Наружный пирамидный слой", "accept": ["n3"]}, {"id": "n4", "prompt": "Найдите: IV · Внутренний гранулярный слой", "accept": ["n4"]}, {"id": "n5", "prompt": "Найдите: V · Внутренний пирамидный слой", "accept": ["n5"]}, {"id": "n6", "prompt": "Найдите: VI · Полиморфный слой", "accept": ["n6"]}]}}]</script><script src="../engine.js"></script><link rel="stylesheet" href="../lesson-ui.css"><link rel="stylesheet" href="../illustrations/60_neocortex/section.css"/><script src="../lesson-ui.js"></script><script src="../illustrations/60_neocortex/section.js"></script><link rel="stylesheet" href="../mobile-layout.css"></body></html>

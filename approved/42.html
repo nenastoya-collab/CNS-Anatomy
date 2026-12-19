@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Анатомия центральной нервной системы</title>
+<link rel="stylesheet" href="../styles.css"/></head>
+<body>
+<main id="lesson42">
+<header>
+<h1 id="title">Анатомия центральной нервной системы</h1>
+<div aria-label="Настройки иллюстрации" class="toolbar" data-lesson-number="42"><a href="../index.html#atlas">К атласу</a>
+<label hidden="" id="module-picker">Иллюстрация <select id="module-select"></select></label>
+<label>Режим <select id="mode"><option value="study">Изучение</option><option value="recall">Самопроверка</option><option value="test">Тестирование</option></select></label>
+<label id="annotation-label"><input checked id="annotation-toggle" type="checkbox"/>Показать обозначения</label>
+<div aria-label="Масштаб" class="zoom">
+<button aria-label="Уменьшить" id="minus" type="button">−</button>
+<output id="scale">100%</output>
+<button aria-label="Увеличить" id="plus" type="button">+</button>
+<button aria-label="Вернуть исходный масштаб" id="fit" type="button">По размеру</button>
+</div>
+</div>
+</header>
+<div class="workspace" id="workspace">
+<div aria-label="Рисунок. Для перемещения увеличенного изображения используйте перетаскивание или клавиши со стрелками." class="viewport" id="viewport" role="region" tabindex="0">
+<div class="stage" id="stage">
+<div class="figure">
+<img alt="" id="original"/>
+<svg aria-label="Интерактивные анатомические области" id="map" xmlns="http://www.w3.org/2000/svg"><g id="color-layer" pointer-events="none" style="mix-blend-mode:multiply"></g><g id="anatomy"></g><g id="typeAreas"></g><g id="marks" pointer-events="none"></g><g id="annotations"></g></svg>
+</div>
+</div>
+</div>
+<div aria-controls="panel" aria-label="Ширина панели ответов" aria-orientation="vertical" aria-valuemax="45" aria-valuemin="22" aria-valuenow="30" class="separator" id="separator" role="separator" tabindex="0"></div>
+<aside aria-label="Панель иллюстрации" class="panel" id="panel">
+<div class="panel-header"><button class="panel-reset" id="reset" type="button">Сбросить выделение</button><button aria-controls="panel-content" aria-expanded="true" id="panel-toggle" type="button">Свернуть</button></div>
+<div class="panel-content" id="panel-content" tabindex="0">
+<section aria-label="Задание теста" class="assessment" hidden="" id="assessment">
+<p aria-live="polite" id="prompt"></p><output class="score" id="score"></output>
+<button hidden="" id="next" type="button">Следующее задание</button>
+<button disabled="" id="retry" type="button">Повторить ошибки</button>
+<button hidden="" id="restart" type="button">Начать заново</button>
+</section>
+<div class="actions" id="theory-controls"><button aria-pressed="false" id="theory-toggle" type="button">Теория по иллюстрации</button></div><section hidden="" id="theory"><h2>Теория по иллюстрации</h2><p id="theory-text"></p></section><section aria-label="Информация о выбранной области" class="card" id="structure-card">
+<h2 aria-live="polite" id="heading">Выберите область рисунка</h2>
+<p hidden="" id="latin"></p><p hidden="" id="description"></p><p hidden="" id="note"></p>
+<div class="actions" hidden="" id="actions">
+<button hidden="" id="reveal" type="button">Проверить название</button>
+<div class="actions" id="related"></div>
+</div>
+</section><nav aria-label="Понятия темы" hidden="" id="topic-menu"></nav>
+<p class="status" id="status" role="status"></p>
+</div>
+</aside>
+</div>
+</main>
+<script id="catalog" type="application/json">[{"id": "42_cerebellar_principle", "number": "42", "title": "Принцип работы коры мозжечка", "image": "../illustrations/42_cerebellar_principle/image.svg", "data": {"formatVersion": 1, "id": "42_cerebellar_principle", "title": "Принцип работы коры мозжечка", "image": {"file": "image.svg", "width": 900, "height": 650, "viewBox": [0, 0, 900, 650], "alt": "Принцип работы коры мозжечка"}, "concepts": {"input": {"ru": "Входящий сигнал", "la": "", "description": "Связь: Информация поступает по афферентным путям к коре и глубоким ядрам мозжечка.\nФункция: Сообщает о состоянии тела или планируемом движении.", "association": ""}, "cortex": {"ru": "Кора мозжечка", "la": "Cortex cerebelli", "description": "Функция: Обрабатывает входящие сигналы; через локальные цепи регулирует активность клеток Пуркинье.", "association": "Cortex — кора."}, "purkinje": {"ru": "Клетки Пуркинье", "la": "", "description": "Связь: Клетки Пуркинье выделяют ГАМК в синапсах с глубокими ядрами.\nФункция: Снижают вероятность импульсов у нейронов ядер.", "association": ""}, "nuclei": {"ru": "Глубокие ядра мозжечка", "la": "Nuclei cerebelli", "description": "Связь: Получают возбуждающие сигналы и тормозные сигналы от клеток Пуркинье.\nФункция: Передают выходные сигналы двигательным центрам.", "association": "Nucleus — ядро."}, "movement": {"ru": "Регуляция движений", "la": "", "description": "Функция: Выходные сигналы ядер через двигательные центры помогают корректировать движения, а не напрямую сокращать мышцы.", "association": ""}, "disinhibition": {"ru": "Торможение торможения", "la": "", "description": "Механизм: Клетки Пуркинье посылают меньше импульсов и выделяют меньше ГАМК.\nРезультат: Ядра получают меньше тормозных сигналов и при неизменном возбуждении посылают больше импульсов.", "association": "Дизингибиция — снятие торможения."}}, "areas": [{"id": "input", "concept": "input", "path": "M200 52 H700 V117 H200 Z", "priority": 30}, {"id": "cortex", "concept": "cortex", "path": "M65 165 H435 V225 H65 Z", "priority": 30}, {"id": "purkinje", "concept": "purkinje", "path": "M65 260 H435 V325 H65 Z", "priority": 30}, {"id": "nuclei", "concept": "nuclei", "path": "M500 342 H850 V407 H500 Z", "priority": 30}, {"id": "movement", "concept": "movement", "path": "M500 448 H850 V506 H500 Z", "priority": 30}, {"id": "disinhibition", "concept": "disinhibition", "path": "M65 435 H435 V555 H65 Z", "priority": 30}], "menu": [{"ru": "Входящий сигнал", "concepts": ["input"], "area": "input"}, {"ru": "Кора мозжечка", "concepts": ["cortex"], "area": "cortex"}, {"ru": "Клетки Пуркинье", "concepts": ["purkinje"], "area": "purkinje"}, {"ru": "Глубокие ядра мозжечка", "concepts": ["nuclei"], "area": "nuclei"}, {"ru": "Регуляция движений", "concepts": ["movement"], "area": "movement"}, {"ru": "Торможение торможения", "concepts": ["disinhibition"], "area": "disinhibition"}], "questions": [{"id": "q_input", "prompt": "Найдите: Входящий сигнал", "accept": ["input"]}, {"id": "q_cortex", "prompt": "Найдите: Кора мозжечка", "accept": ["cortex"]}, {"id": "q_purkinje", "prompt": "Найдите: Клетки Пуркинье", "accept": ["purkinje"]}, {"id": "q_nuclei", "prompt": "Найдите: Глубокие ядра мозжечка", "accept": ["nuclei"]}, {"id": "q_movement", "prompt": "Найдите: Регуляция движений", "accept": ["movement"]}, {"id": "q_disinhibition", "prompt": "Найдите: Торможение торможения", "accept": ["disinhibition"]}]}}]</script><script src="../engine.js"></script><link rel="stylesheet" href="../lesson-ui.css"><link rel="stylesheet" href="../illustrations/42_cerebellar_principle/section.css"/><script src="../lesson-ui.js"></script><script src="../illustrations/42_cerebellar_principle/section.js"></script><link rel="stylesheet" href="../mobile-layout.css"></body></html>

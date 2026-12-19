@@ -1,0 +1,324 @@
+{
+  "formatVersion": 1,
+  "id": "44_cerebellar_section",
+  "title": "Внутреннее строение мозжечка. Сагиттальный разрез",
+  "image": {
+    "file": "image.webp",
+    "width": 1600,
+    "height": 1164,
+    "alt": "Внутреннее строение мозжечка. Сагиттальный разрез"
+  },
+  "concepts": {
+    "hemi": {
+      "ru": "1 · Полушарие мозжечка",
+      "la": "Hemispherium cerebelli",
+      "description": "Расположение: По сторонам червя.\nФункция: Координация движений.",
+      "association": "Hemi — половина; sphaera — шар."
+    },
+    "arbor": {
+      "ru": "2 · Червь. Древо жизни",
+      "la": "Vermis cerebelli; Arbor vitae cerebelli",
+      "description": "Строение: В разрезе червя белое вещество образует ветвящийся рисунок.\nФункция: Волокна связывают кору, ядра и другие отделы мозга.",
+      "association": "Arbor — дерево; vita — жизнь; vermis — червь."
+    },
+    "velum": {
+      "ru": "3 · Передний мозговой парус",
+      "la": "Velum medullare superius",
+      "description": "Расположение: Между верхними ножками мозжечка.\nСтроение: Часть крыши IV желудочка.",
+      "association": "Velum — парус."
+    },
+    "tectum": {
+      "ru": "4 · Пластинка четверохолмия",
+      "la": "Lamina quadrigemina",
+      "description": "Расположение: Крыша среднего мозга.\nФункция: Участие в зрительных и слуховых ориентировочных реакциях.",
+      "association": "Quadri — четыре; lamina — пластинка."
+    },
+    "aqueduct": {
+      "ru": "5 · Водопровод мозга",
+      "la": "Aqueductus mesencephali",
+      "description": "Связь: III желудочек → IV желудочек.\nФункция: Проведение спинномозговой жидкости.",
+      "association": "Aqua — вода; ductus — канал."
+    },
+    "crus": {
+      "ru": "6 · Ножка мозга",
+      "la": "Pedunculus cerebri",
+      "description": "Расположение: Средний мозг.\nФункция: Проведение сигналов между корой и нижележащими отделами.",
+      "association": "Pedunculus — ножка."
+    },
+    "pons": {
+      "ru": "7 · Мост",
+      "la": "Pons",
+      "description": "Расположение: Между средним и продолговатым мозгом.\nФункция: Передача информации в мозжечок через ядра моста.",
+      "association": "Pons — мост."
+    },
+    "ventricle": {
+      "ru": "8 · IV желудочек",
+      "la": "Ventriculus quartus",
+      "description": "Расположение: Между мозжечком и стволом мозга.\nФункция: Содержит спинномозговую жидкость.",
+      "association": "Quartus — четвёртый."
+    },
+    "medulla": {
+      "ru": "9 · Продолговатый мозг",
+      "la": "Medulla oblongata",
+      "description": "Расположение: Ниже моста.\nФункция: Проведение сигналов и регуляция жизненно важных функций.",
+      "association": "Oblongata — продолговатая."
+    },
+    "plexus": {
+      "ru": "Сосудистое сплетение",
+      "la": "Plexus choroideus",
+      "description": "Расположение: В области крыши IV желудочка.\nФункция: Образование спинномозговой жидкости.",
+      "association": "Plexus — сплетение."
+    },
+    "fastigium": {
+      "ru": "Шатёр",
+      "la": "Fastigium",
+      "description": "Расположение: Вершина крыши IV желудочка, обращённая к мозжечку.",
+      "association": "Fastigium — вершина, шатёр."
+    }
+  },
+  "areas": [
+    {
+      "id": "hemi",
+      "concept": "hemi",
+      "path": "M152 728 H180 V767 H152 Z",
+      "priority": 50
+    },
+    {
+      "id": "arbor",
+      "concept": "arbor",
+      "path": "M241 153 H275 V193 H241 Z",
+      "priority": 50
+    },
+    {
+      "id": "velum",
+      "concept": "velum",
+      "path": "M893 36 H927 V75 H893 Z",
+      "priority": 50
+    },
+    {
+      "id": "tectum",
+      "concept": "tectum",
+      "path": "M960 45 H993 V84 H960 Z",
+      "priority": 50
+    },
+    {
+      "id": "aqueduct",
+      "concept": "aqueduct",
+      "path": "M1280 120 H1312 V159 H1280 Z",
+      "priority": 50
+    },
+    {
+      "id": "crus",
+      "concept": "crus",
+      "path": "M1369 164 H1403 V203 H1369 Z",
+      "priority": 50
+    },
+    {
+      "id": "pons",
+      "concept": "pons",
+      "path": "M1364 621 H1397 V661 H1364 Z",
+      "priority": 50
+    },
+    {
+      "id": "ventricle",
+      "concept": "ventricle",
+      "path": "M1280 740 H1312 V781 H1280 Z",
+      "priority": 50
+    },
+    {
+      "id": "medulla",
+      "concept": "medulla",
+      "path": "M1024 959 H1059 V999 H1024 Z",
+      "priority": 50
+    },
+    {
+      "id": "plexus",
+      "concept": "plexus",
+      "path": "M1319 835 H1545 V896 H1319 Z",
+      "priority": 50
+    },
+    {
+      "id": "fastigium",
+      "concept": "fastigium",
+      "path": "M1319 911 H1441 V952 H1319 Z",
+      "priority": 50
+    }
+  ],
+  "menu": [
+    {
+      "ru": "Мозжечок",
+      "concepts": [],
+      "children": [
+        {
+          "ru": "1 · Полушарие мозжечка",
+          "concepts": [
+            "hemi"
+          ],
+          "area": "hemi"
+        },
+        {
+          "ru": "2 · Червь. Древо жизни",
+          "concepts": [
+            "arbor"
+          ],
+          "area": "arbor"
+        },
+        {
+          "ru": "3 · Передний мозговой парус",
+          "concepts": [
+            "velum"
+          ],
+          "area": "velum"
+        }
+      ]
+    },
+    {
+      "ru": "Ствол мозга",
+      "concepts": [],
+      "children": [
+        {
+          "ru": "4 · Пластинка четверохолмия",
+          "concepts": [
+            "tectum"
+          ],
+          "area": "tectum"
+        },
+        {
+          "ru": "6 · Ножка мозга",
+          "concepts": [
+            "crus"
+          ],
+          "area": "crus"
+        },
+        {
+          "ru": "7 · Мост",
+          "concepts": [
+            "pons"
+          ],
+          "area": "pons"
+        },
+        {
+          "ru": "9 · Продолговатый мозг",
+          "concepts": [
+            "medulla"
+          ],
+          "area": "medulla"
+        }
+      ]
+    },
+    {
+      "ru": "Желудочковая система",
+      "concepts": [],
+      "children": [
+        {
+          "ru": "5 · Водопровод мозга",
+          "concepts": [
+            "aqueduct"
+          ],
+          "area": "aqueduct"
+        },
+        {
+          "ru": "8 · IV желудочек",
+          "concepts": [
+            "ventricle"
+          ],
+          "area": "ventricle"
+        },
+        {
+          "ru": "Сосудистое сплетение",
+          "concepts": [
+            "plexus"
+          ],
+          "area": "plexus"
+        },
+        {
+          "ru": "Шатёр",
+          "concepts": [
+            "fastigium"
+          ],
+          "area": "fastigium"
+        }
+      ]
+    }
+  ],
+  "annotations": [],
+  "questions": [
+    {
+      "id": "q_hemi",
+      "prompt": "Найдите: Полушарие мозжечка",
+      "accept": [
+        "hemi"
+      ]
+    },
+    {
+      "id": "q_arbor",
+      "prompt": "Найдите: Червь. Древо жизни",
+      "accept": [
+        "arbor"
+      ]
+    },
+    {
+      "id": "q_velum",
+      "prompt": "Найдите: Передний мозговой парус",
+      "accept": [
+        "velum"
+      ]
+    },
+    {
+      "id": "q_tectum",
+      "prompt": "Найдите: Пластинка четверохолмия",
+      "accept": [
+        "tectum"
+      ]
+    },
+    {
+      "id": "q_aqueduct",
+      "prompt": "Найдите: Водопровод мозга",
+      "accept": [
+        "aqueduct"
+      ]
+    },
+    {
+      "id": "q_crus",
+      "prompt": "Найдите: Ножка мозга",
+      "accept": [
+        "crus"
+      ]
+    },
+    {
+      "id": "q_pons",
+      "prompt": "Найдите: Мост",
+      "accept": [
+        "pons"
+      ]
+    },
+    {
+      "id": "q_ventricle",
+      "prompt": "Найдите: IV желудочек",
+      "accept": [
+        "ventricle"
+      ]
+    },
+    {
+      "id": "q_medulla",
+      "prompt": "Найдите: Продолговатый мозг",
+      "accept": [
+        "medulla"
+      ]
+    },
+    {
+      "id": "q_plexus",
+      "prompt": "Найдите: Сосудистое сплетение",
+      "accept": [
+        "plexus"
+      ]
+    },
+    {
+      "id": "q_fastigium",
+      "prompt": "Найдите: Шатёр",
+      "accept": [
+        "fastigium"
+      ]
+    }
+  ]
+}

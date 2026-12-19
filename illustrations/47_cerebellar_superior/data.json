@@ -1,0 +1,286 @@
+{
+  "formatVersion": 1,
+  "id": "47_cerebellar_superior",
+  "title": "Верхняя поверхность мозжечка",
+  "image": {
+    "file": "image.webp",
+    "width": 1600,
+    "height": 1164,
+    "alt": "Верхняя поверхность мозжечка"
+  },
+  "concepts": {
+    "hemi": {
+      "ru": "Полушарие мозжечка",
+      "la": "Hemispherium cerebelli",
+      "description": "Парная боковая часть мозжечка.",
+      "association": "Hemispherium — полушарие."
+    },
+    "vermis": {
+      "ru": "Червь мозжечка",
+      "la": "Vermis cerebelli",
+      "description": "Срединная часть, соединяющая полушария.",
+      "association": "Vermis — червь."
+    },
+    "culmen": {
+      "ru": "Вершина червя",
+      "la": "Culmen",
+      "description": "Долька верхнего червя.",
+      "association": "Culmen — вершина."
+    },
+    "ant": {
+      "ru": "Передняя доля мозжечка",
+      "la": "Lobus cerebelli anterior",
+      "description": "Расположена кпереди от первичной щели.",
+      "association": "Anterior — передний."
+    },
+    "quadant": {
+      "ru": "Передняя четырёхугольная долька",
+      "la": "Lobulus quadrangularis anterior",
+      "description": "Долька полушария передней доли.",
+      "association": "Quadrangularis — четырёхугольный."
+    },
+    "post": {
+      "ru": "Задняя доля мозжечка",
+      "la": "Lobus cerebelli posterior",
+      "description": "Расположена позади первичной щели.",
+      "association": "Posterior — задний."
+    },
+    "quadpost": {
+      "ru": "Задняя четырёхугольная долька (простая)",
+      "la": "Lobulus quadrangularis inferior (simplex)",
+      "description": "Долька полушария задней доли.",
+      "association": "Simplex — простой; inferior — нижний."
+    },
+    "semi": {
+      "ru": "Верхняя полулунная долька",
+      "la": "Lobulus semilunaris superior",
+      "description": "Долька полушария задней доли.",
+      "association": "Semilunaris — полулунный."
+    },
+    "prima": {
+      "ru": "Первичная щель",
+      "la": "Fissura prima",
+      "description": "Разделяет переднюю и заднюю доли мозжечка.",
+      "association": "Prima — первая."
+    },
+    "horiz": {
+      "ru": "Горизонтальная щель",
+      "la": "Fissura horizontalis",
+      "description": "Проходит вдоль края полушарий, отделяя верхнюю поверхность от нижней.",
+      "association": "Horizontalis — горизонтальный."
+    }
+  },
+  "areas": [
+    {
+      "id": "hemi",
+      "concept": "hemi",
+      "path": "M1178 980 H1556 V1072 H1178 Z",
+      "priority": 50
+    },
+    {
+      "id": "vermis",
+      "concept": "vermis",
+      "path": "M650 811 H867 V933 H650 Z",
+      "priority": 50
+    },
+    {
+      "id": "culmen",
+      "concept": "culmen",
+      "path": "M894 222 H1109 V294 H894 Z",
+      "priority": 50
+    },
+    {
+      "id": "ant",
+      "concept": "ant",
+      "path": "M1233 258 H1564 V328 H1233 Z",
+      "priority": 50
+    },
+    {
+      "id": "quadant",
+      "concept": "quadant",
+      "path": "M306 244 H782 V323 H306 Z",
+      "priority": 50
+    },
+    {
+      "id": "post",
+      "concept": "post",
+      "path": "M1250 761 H1572 V823 H1250 Z",
+      "priority": 50
+    },
+    {
+      "id": "quadpost",
+      "concept": "quadpost",
+      "path": "M42 337 H598 V424 H42 Z",
+      "priority": 50
+    },
+    {
+      "id": "semi",
+      "concept": "semi",
+      "path": "M117 432 H540 V521 H117 Z",
+      "priority": 50
+    },
+    {
+      "id": "prima",
+      "concept": "prima",
+      "path": "M317 588 H543 V669 H317 Z",
+      "priority": 50
+    },
+    {
+      "id": "horiz",
+      "concept": "horiz",
+      "path": "M1289 350 H1556 V428 H1289 Z",
+      "priority": 50
+    }
+  ],
+  "menu": [
+    {
+      "ru": "Полушарие мозжечка",
+      "concepts": [
+        "hemi"
+      ],
+      "area": "hemi"
+    },
+    {
+      "ru": "Червь мозжечка",
+      "concepts": [
+        "vermis"
+      ],
+      "area": "vermis",
+      "children": [
+        {
+          "ru": "Вершина червя",
+          "concepts": [
+            "culmen"
+          ],
+          "area": "culmen"
+        }
+      ]
+    },
+    {
+      "ru": "Передняя доля мозжечка",
+      "concepts": [
+        "ant"
+      ],
+      "area": "ant",
+      "children": [
+        {
+          "ru": "Передняя четырёхугольная долька",
+          "concepts": [
+            "quadant"
+          ],
+          "area": "quadant"
+        }
+      ]
+    },
+    {
+      "ru": "Задняя доля мозжечка",
+      "concepts": [
+        "post"
+      ],
+      "area": "post",
+      "children": [
+        {
+          "ru": "Задняя четырёхугольная долька (простая)",
+          "concepts": [
+            "quadpost"
+          ],
+          "area": "quadpost"
+        },
+        {
+          "ru": "Верхняя полулунная долька",
+          "concepts": [
+            "semi"
+          ],
+          "area": "semi"
+        }
+      ]
+    },
+    {
+      "ru": "Первичная щель",
+      "concepts": [
+        "prima"
+      ],
+      "area": "prima"
+    },
+    {
+      "ru": "Горизонтальная щель",
+      "concepts": [
+        "horiz"
+      ],
+      "area": "horiz"
+    }
+  ],
+  "annotations": [],
+  "questions": [
+    {
+      "id": "q_hemi",
+      "prompt": "Найдите: Полушарие мозжечка",
+      "accept": [
+        "hemi"
+      ]
+    },
+    {
+      "id": "q_vermis",
+      "prompt": "Найдите: Червь мозжечка",
+      "accept": [
+        "vermis"
+      ]
+    },
+    {
+      "id": "q_culmen",
+      "prompt": "Найдите: Вершина червя",
+      "accept": [
+        "culmen"
+      ]
+    },
+    {
+      "id": "q_ant",
+      "prompt": "Найдите: Передняя доля мозжечка",
+      "accept": [
+        "ant"
+      ]
+    },
+    {
+      "id": "q_quadant",
+      "prompt": "Найдите: Передняя четырёхугольная долька",
+      "accept": [
+        "quadant"
+      ]
+    },
+    {
+      "id": "q_post",
+      "prompt": "Найдите: Задняя доля мозжечка",
+      "accept": [
+        "post"
+      ]
+    },
+    {
+      "id": "q_quadpost",
+      "prompt": "Найдите: Задняя четырёхугольная долька (простая)",
+      "accept": [
+        "quadpost"
+      ]
+    },
+    {
+      "id": "q_semi",
+      "prompt": "Найдите: Верхняя полулунная долька",
+      "accept": [
+        "semi"
+      ]
+    },
+    {
+      "id": "q_prima",
+      "prompt": "Найдите: Первичная щель",
+      "accept": [
+        "prima"
+      ]
+    },
+    {
+      "id": "q_horiz",
+      "prompt": "Найдите: Горизонтальная щель",
+      "accept": [
+        "horiz"
+      ]
+    }
+  ]
+}

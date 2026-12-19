@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Анатомия центральной нервной системы</title>
+<link rel="stylesheet" href="../styles.css"/></head>
+<body>
+<main id="lesson53">
+<header>
+<h1 id="title">Анатомия центральной нервной системы</h1>
+<div aria-label="Настройки иллюстрации" class="toolbar" data-lesson-number="53"><a href="../index.html#atlas">К атласу</a>
+<label hidden="" id="module-picker">Иллюстрация <select id="module-select"></select></label>
+<label>Режим <select id="mode"><option value="study">Изучение</option><option value="recall">Самопроверка</option><option value="test">Тестирование</option></select></label>
+<label id="annotation-label"><input checked id="annotation-toggle" type="checkbox"/>Показать обозначения</label>
+<div aria-label="Масштаб" class="zoom">
+<button aria-label="Уменьшить" id="minus" type="button">−</button>
+<output id="scale">100%</output>
+<button aria-label="Увеличить" id="plus" type="button">+</button>
+<button aria-label="Вернуть исходный масштаб" id="fit" type="button">По размеру</button>
+</div>
+</div>
+</header>
+<div class="workspace" id="workspace">
+<div aria-label="Рисунок. Для перемещения увеличенного изображения используйте перетаскивание или клавиши со стрелками." class="viewport" id="viewport" role="region" tabindex="0">
+<div class="stage" id="stage">
+<div class="figure">
+<img alt="" id="original"/>
+<svg aria-label="Интерактивные анатомические области" id="map" xmlns="http://www.w3.org/2000/svg"><g id="color-layer" pointer-events="none" style="mix-blend-mode:multiply"></g><g id="anatomy"></g><g id="typeAreas"></g><g id="marks" pointer-events="none"></g><g id="annotations"></g></svg>
+</div>
+</div>
+</div>
+<div aria-controls="panel" aria-label="Ширина панели ответов" aria-orientation="vertical" aria-valuemax="45" aria-valuemin="22" aria-valuenow="30" class="separator" id="separator" role="separator" tabindex="0"></div>
+<aside aria-label="Панель иллюстрации" class="panel" id="panel">
+<div class="panel-header"><button class="panel-reset" id="reset" type="button">Сбросить выделение</button><button aria-controls="panel-content" aria-expanded="true" id="panel-toggle" type="button">Свернуть</button></div>
+<div class="panel-content" id="panel-content" tabindex="0">
+<section aria-label="Задание теста" class="assessment" hidden="" id="assessment">
+<p aria-live="polite" id="prompt"></p><output class="score" id="score"></output>
+<button hidden="" id="next" type="button">Следующее задание</button>
+<button disabled="" id="retry" type="button">Повторить ошибки</button>
+<button hidden="" id="restart" type="button">Начать заново</button>
+</section>
+<div class="actions" id="theory-controls"><button aria-pressed="false" id="theory-toggle" type="button">Теория по иллюстрации</button></div><section hidden="" id="theory"><h2>Теория по иллюстрации</h2><p id="theory-text"></p></section><section aria-label="Информация о выбранной области" class="card" id="structure-card">
+<h2 aria-live="polite" id="heading">Выберите область рисунка</h2>
+<p hidden="" id="latin"></p><p hidden="" id="description"></p><p hidden="" id="note"></p>
+<div class="actions" hidden="" id="actions">
+<button hidden="" id="reveal" type="button">Проверить название</button>
+<div class="actions" id="related"></div>
+</div>
+</section><nav aria-label="Понятия темы" hidden="" id="topic-menu"></nav>
+<p class="status" id="status" role="status"></p>
+</div>
+</aside>
+</div>
+</main>
+<script id="catalog" type="application/json">[{"id": "53_telencephalon_phylogeny", "number": "53", "title": "Филогенез конечного мозга", "image": "../illustrations/53_telencephalon_phylogeny/image.webp", "data": {"formatVersion": 1, "id": "53_telencephalon_phylogeny", "title": "Филогенез конечного мозга", "image": {"file": "image.webp", "width": 1880, "height": 2010, "viewBox": [0, 0, 1880, 2010], "alt": "Филогенез конечного мозга"}, "concepts": {"paleo": {"ru": "1 · Древний плащ", "la": "Paleopallium", "description": "Древняя кора связана с обонянием; у млекопитающих включает грушевидную долю.", "association": "Paleo — древний; pallium — плащ."}, "vent": {"ru": "2 · Боковой желудочек", "la": "Ventriculus lateralis", "description": "Полость полушария, содержащая спинномозговую жидкость.", "association": "Lateralis — боковой."}, "arch": {"ru": "3 · Старый плащ", "la": "Archipallium", "description": "У млекопитающих и человека представлен гиппокампом. Связан с памятью и пространственной ориентацией.", "association": "Archi — старый, первоначальный."}, "striatum": {"ru": "4 · Полосатое тело", "la": "Striatum", "description": "У млекопитающих и человека образует базальные подкорковые ядра, участвующие в регуляции движений.", "association": "Striatum — полосатое."}, "neo": {"ru": "5 · Новый плащ", "la": "Neopallium", "description": "Новая кора особенно развита у млекопитающих; участвует в интеграции информации и сложном поведении.", "association": "Neo — новый."}, "callosum": {"ru": "6 · Мозолистое тело", "la": "Corpus callosum", "description": "Соединяет кору двух полушарий у плацентарных млекопитающих.", "association": "Corpus — тело."}, "anterior": {"ru": "7 · Передняя комиссура", "la": "Commissura anterior", "description": "Связывает структуры двух полушарий, в том числе области, связанные с обонянием.", "association": "Anterior — передний."}, "olf": {"ru": "8 · Обонятельная борозда", "la": "Sulcus olfactorius", "description": "Борозда нижней поверхности лобной доли, связанная с расположением обонятельной луковицы и тракта.", "association": "Olfactorius — обонятельный."}}, "areas": [{"id": "paleo_0", "concept": "paleo", "path": "M 154 352 Q 160 228 284 152 Q 368 80 400 146 Q 448 224 436 448 L 436 602 Q 426 714 358 702 Q 252 678 188 560 Q 142 466 154 352 Z M 220 350 Q 206 440 234 516 Q 270 598 350 614 Q 390 622 388 510 L 384 230 Q 370 144 310 204 Q 246 270 220 350 Z M 764 392 Q 752 282 828 210 Q 904 130 962 134 Q 990 138 958 196 Q 936 234 890 258 Q 836 292 834 390 Z M 1356 354 Q 1380 270 1432 230 Q 1464 222 1444 264 Q 1384 358 1386 450 Q 1390 564 1492 668 Q 1548 718 1632 720 Q 1680 734 1648 762 Q 1572 788 1488 732 Q 1360 638 1340 498 Q 1330 420 1356 354 Z M 94 1360 Q 108 1322 124 1360 Q 122 1498 198 1590 Q 278 1682 406 1658 Q 440 1652 422 1686 Q 380 1736 288 1702 Q 178 1664 124 1566 Q 84 1488 94 1360 Z M 636 1488 Q 654 1456 676 1476 Q 658 1570 742 1638 Q 852 1716 1010 1684 Q 1046 1676 1032 1706 Q 1008 1760 904 1758 Q 768 1756 684 1680 Q 618 1620 636 1488 Z M 1474 1702 Q 1538 1708 1578 1684 Q 1610 1660 1624 1636 Q 1646 1630 1640 1678 Q 1624 1734 1558 1754 Q 1508 1766 1474 1750 Z", "priority": 50}, {"id": "vent_0", "concept": "vent", "path": "M286 394 H322 V438 H286 Z M898 394 H934 V438 H898 Z M1558 238 H1594 V282 H1558 Z M336 1168 H372 V1212 H336 Z M1576 1380 H1612 V1424 H1576 Z", "priority": 50}, {"id": "arch_0", "concept": "arch", "path": "M984 256 H1020 V300 H984 Z M1570 140 H1606 V184 H1570 Z M452 1016 H488 V1060 H452 Z M1074 1300 H1110 V1344 H1074 Z M1682 1094 H1718 V1138 H1682 Z", "priority": 50}, {"id": "striatum_0", "concept": "striatum", "path": "M816 518 H852 V562 H816 Z M1478 420 H1514 V464 H1478 Z M260 1272 H296 V1316 H260 Z M892 1458 H928 V1502 H892 Z M1390 1488 H1426 V1532 H1390 Z", "priority": 50}, {"id": "neo_0", "concept": "neo", "path": "M84 1158 H120 V1202 H84 Z M970 1078 H1006 V1122 H970 Z M1492 1078 H1528 V1122 H1492 Z", "priority": 50}, {"id": "callosum_0", "concept": "callosum", "path": "M1752 1330 H1788 V1374 H1752 Z", "priority": 50}, {"id": "anterior_0", "concept": "anterior", "path": "M1696 1554 H1732 V1598 H1696 Z", "priority": 50}, {"id": "olf_0", "concept": "olf", "path": "M1560 1836 H1596 V1880 H1560 Z", "priority": 50}], "menu": [{"ru": "1 · Древний плащ", "concepts": ["paleo"]}, {"ru": "2 · Боковой желудочек", "concepts": ["vent"]}, {"ru": "3 · Старый плащ", "concepts": ["arch"]}, {"ru": "4 · Полосатое тело", "concepts": ["striatum"]}, {"ru": "5 · Новый плащ", "concepts": ["neo"]}, {"ru": "6 · Мозолистое тело", "concepts": ["callosum"]}, {"ru": "7 · Передняя комиссура", "concepts": ["anterior"]}, {"ru": "8 · Обонятельная борозда", "concepts": ["olf"]}], "annotations": [], "questions": []}}]</script><script src="../engine.js"></script><link rel="stylesheet" href="../lesson-ui.css"><link rel="stylesheet" href="../illustrations/53_telencephalon_phylogeny/section.css"/><script src="../lesson-ui.js"></script><script src="../illustrations/53_telencephalon_phylogeny/section.js"></script><link rel="stylesheet" href="../mobile-layout.css"></body></html>

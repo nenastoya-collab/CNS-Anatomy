@@ -1,0 +1,83 @@
+/* Illustration 37: keep the standard fixed information card above the topic buttons. */
+#lesson63 { --card-space:150px; }
+#lesson63 #structure-card {
+  display:block !important;
+  box-sizing:border-box;
+  height:218px;
+  min-height:218px !important;
+  max-height:218px;
+  flex:0 0 218px;
+  overflow:visible;
+  margin:0 0 .55rem;
+}
+#lesson63 #structure-card h2 { margin:0 0 .2rem; font-size:1.02rem; line-height:1.2; }
+#lesson63 #structure-card #latin { display:block; margin:.18rem 0 .32rem; font-size:1.08rem; line-height:1.22; color:#07549d; font-weight:750; }
+#lesson63 #structure-card #description { display:block; margin:.2rem 0; font-size:.82rem; line-height:1.25; white-space:pre-line; }
+#lesson63 #structure-card .card-latin-associations {
+  display:block; margin-top:.32rem; padding:.26rem .42rem;
+  border:1px solid #b7d6ea; border-radius:.35rem; background:#e8f5ff;
+}
+
+#lesson63 #marks .focus-veil {display:block;fill:#fff;opacity:.76;pointer-events:none;}
+#lesson63 #original {opacity:1!important;filter:none!important}
+
+#lesson63 #description .card-line {display:block;margin:.35rem 0;}
+#lesson63 #description .card-line:not(.card-latin-associations)>strong {display:block;margin-bottom:.12rem;}
+
+/* Stable card slot, sized to the longest entry at the current width. */
+#lesson63 .panel-content #structure-card:not([hidden]) {
+  height:var(--card-space, 150px) !important;
+  min-height:var(--card-space, 150px) !important;
+  max-height:var(--card-space, 150px) !important;
+  flex:0 0 var(--card-space, 150px) !important;
+  overflow:visible !important;
+  overflow-wrap:anywhere;
+  margin-bottom:.65rem !important;
+}
+#lesson63 #structure-card[hidden] {display:none !important;}
+#lesson63 .panel-content #structure-card.card-measure:not([hidden]) {
+  position:absolute !important; visibility:hidden !important; pointer-events:none;
+  height:auto !important; min-height:0 !important; max-height:none !important;
+  flex:none !important; overflow:visible !important;
+}
+
+
+
+
+
+
+#lesson63 #workspace {--panel:30%;}
+#lesson63 #color-layer {display:none!important;}
+#lesson63 #anatomy .hit {fill:transparent!important;stroke:transparent!important;}
+#lesson63 #description .card-line:not(.card-latin-associations)>strong {display:inline;margin:0;}
+#lesson63 #description .card-line {margin:.28rem 0;}
+
+
+
+
+#lesson63 #topic-menu:not([hidden]) {display:grid;grid-template-columns:1fr;grid-auto-rows:max-content;gap:4px;align-content:start;flex:0 0 auto;}
+#lesson63 #topic-menu button {box-sizing:border-box;width:100%;height:var(--button-height,26px)!important;min-height:26px!important;margin:0!important;padding:.18rem .36rem!important;font-size:.78rem!important;line-height:1.2!important;border:1px solid #aab9c7!important;border-radius:4px!important;color:#24374a!important;text-align:left;background:color-mix(in srgb,var(--topic-color,#fff) 36%,white)!important;font-weight:650;}
+#lesson63 #topic-menu button[aria-pressed=true]{outline:1px solid #d00000;outline-offset:-1px;border-color:#d00000!important;}
+#lesson63 #marks .highlight{fill:transparent!important;stroke:#d00000!important;stroke-width:2px!important;vector-effect:non-scaling-stroke;}
+/* Fit the complete lesson in the available frame, without panel scrolling. */
+#lesson63 {height:100dvh!important; min-height:0!important; padding:6px; gap:4px; grid-template-rows:auto minmax(0,1fr)!important;}
+#lesson63 #workspace {--panel:34%; height:100%; min-height:0; align-items:stretch; grid-template-rows:minmax(0,1fr)!important;}
+#lesson63 #viewport {height:100%; min-height:0; align-self:stretch; padding:6px;}
+#lesson63 #panel {height:100%!important; min-height:0; align-self:stretch; grid-template-rows:auto minmax(0,1fr)!important;}
+#lesson63 #panel-content {padding:4px 6px!important; overflow:visible!important; min-height:0;}
+#lesson63 #topic-menu {margin:0!important;}
+#lesson63 #structure-card:not(.card-measure) {margin-bottom:8px!important;}
+#lesson63 .toolbar {padding:4px 6px; gap:4px;}
+#lesson63 .toolbar button,#lesson63 .toolbar select {min-height:28px; padding:2px 6px;}
+#lesson63 #assessment {padding:2px 0; margin:0 0 4px; gap:4px;}
+html.lesson-in-theory #lesson63 header h1 {display:none;}
+#lesson63 #structure-card {padding:5px 8px!important;}
+#lesson63 #structure-card .actions:has(#reveal[hidden]):has(#related:empty) {display:none!important;}
+#lesson63 #structure-card #description {margin:2px 0;}
+#lesson63 #structure-card .card-latin-associations {margin-top:3px;padding:3px 5px;}
+#lesson63 #structure-card #latin {margin:2px 0 3px;}
+#lesson63 #structure-card .card-line {margin:2px 0;}
+#lesson63 {padding:3px;gap:3px;}
+#lesson63 .panel-header {padding:2px 5px!important;}
+#lesson63 .panel-header button {min-height:26px!important;padding:2px 6px!important;}
+#lesson63 #panel-content {padding:3px 6px!important;}

@@ -473,7 +473,7 @@ function renderMenu(){
  dimOthers();
  }); const entry = item.concepts.length === 1 ? concepts[item.concepts[0]] : null;
  if (entry?.menuType) b.dataset.topicType = entry.menuType;
- if (entry?.menuColor) b.style.setProperty('--topic-color', entry.menuColor);
+ if (entry?.menuColor || (data.id === '38_cerebellum' && item.menuColor)) b.style.setProperty('--topic-color', (data.id === '38_cerebellum' && item.menuColor) || entry.menuColor);
  b.dataset.concepts=JSON.stringify(item.concepts); b.setAttribute('aria-pressed','false');parent.append(b);if(item.children){const sub=document.createElement('div');sub.className='topic-sub';parent.append(sub);add(item.children,sub);}}}
  add(data.menu||[],host);
 }
@@ -519,7 +519,7 @@ function linkTerms(){
   if(!el||el.querySelector('.term-link,.card-line')||!el.textContent)continue;
   const str=el.textContent;
   const rows=str.split(/\r?\n/);
-  const labeled=/^(На рисунке|Функция|Что делает|Связи|Куда передаёт|Латынь и ассоциации|Ассоциация):\s*(.*)$/i;
+  const labeled=data?.id === "38_cerebellum" ? /^(Развитие|Связь|Функции|Анатомические образования|На рисунке|Функция|Что делает|Связи|Куда передаёт|Латынь и ассоциации|Ассоциация):\s*(.*)$/i : /^(На рисунке|Функция|Что делает|Связи|Куда передаёт|Латынь и ассоциации|Ассоциация):\s*(.*)$/i;
   if(id!=='description'||!rows.some(row=>labeled.test(row))){
    linkText(el,str);
    continue;

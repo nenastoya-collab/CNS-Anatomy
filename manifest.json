@@ -233,6 +233,202 @@
       "title": "Дорсальная поверхность ствола мозга. Ромбовидная ямка",
       "data": "illustrations/37_dorsal_brainstem/data.json",
       "approved": "approved/37.html"
+    },
+    {
+      "id": "38_cerebellum",
+      "number": "38",
+      "title": "Мозжечок. Общая характеристика и филогенетические отделы",
+      "data": "illustrations/38_cerebellum/data.json",
+      "approved": "approved/38.html"
+    },
+    {
+      "id": "39_cerebellar_white_matter",
+      "number": "39",
+      "title": "Белое вещество мозжечка. Ножки и проводящие пути",
+      "data": "illustrations/39_cerebellar_white_matter/data.json",
+      "approved": "approved/39.html"
+    },
+    {
+      "id": "40_cerebellar_connections",
+      "number": "40",
+      "title": "Связь мозжечка со стволовой частью мозга",
+      "data": "illustrations/40_cerebellar_connections/data.json",
+      "approved": "approved/40.html"
+    },
+    {
+      "id": "41_cerebellar_cortex",
+      "number": "41",
+      "title": "Кора мозжечка",
+      "data": "illustrations/41_cerebellar_cortex/data.json",
+      "approved": "approved/41.html"
+    },
+    {
+      "id": "42_cerebellar_principle",
+      "number": "42",
+      "title": "Принцип работы коры мозжечка",
+      "data": "illustrations/42_cerebellar_principle/data.json",
+      "approved": "approved/42.html"
+    },
+    {
+      "id": "43_cerebellar_nuclei",
+      "number": "43",
+      "title": "Ядра мозжечка",
+      "data": "illustrations/43_cerebellar_nuclei/data.json",
+      "approved": "approved/43.html"
+    },
+    {
+      "id": "44_cerebellar_section",
+      "number": "44",
+      "title": "Внутреннее строение мозжечка. Сагиттальный разрез",
+      "data": "illustrations/44_cerebellar_section/data.json",
+      "approved": "approved/44.html"
+    },
+    {
+      "id": "45_cerebellar_inferior",
+      "number": "45",
+      "title": "Нижняя поверхность мозжечка",
+      "data": "illustrations/45_cerebellar_inferior/data.json",
+      "approved": "approved/45.html"
+    },
+    {
+      "id": "46_cerebellar_anterior",
+      "number": "46",
+      "title": "Передняя поверхность мозжечка",
+      "data": "illustrations/46_cerebellar_anterior/data.json",
+      "approved": "approved/46.html"
+    },
+    {
+      "id": "47_cerebellar_superior",
+      "number": "47",
+      "title": "Верхняя поверхность мозжечка",
+      "data": "illustrations/47_cerebellar_superior/data.json",
+      "approved": "approved/47.html"
+    },
+    {
+      "id": "48_thalamencephalon",
+      "number": "48",
+      "title": "Таламический мозг. Таламус, эпиталамус и метаталамус",
+      "data": "illustrations/48_thalamencephalon/data.json",
+      "approved": "approved/48.html"
+    },
+    {
+      "id": "49_hypothalamus",
+      "number": "49",
+      "title": "Гипоталамус. Ядра и анатомические образования",
+      "data": "illustrations/49_hypothalamus/data.json",
+      "approved": "approved/49.html"
+    },
+    {
+      "id": "50_hypophysis",
+      "number": "50",
+      "title": "Гипоталамо-гипофизарная система",
+      "data": "illustrations/50_hypophysis/data.json",
+      "approved": "approved/50.html"
+    },
+    {
+      "id": "51_telencephalon",
+      "number": "51",
+      "title": "Общее строение конечного мозга",
+      "data": "illustrations/51_telencephalon/data.json",
+      "approved": "approved/51.html"
+    },
+    {
+      "id": "52_commissures",
+      "number": "52",
+      "title": "Эволюция мозговых комиссур",
+      "data": "illustrations/52_commissures/data.json",
+      "approved": "approved/52.html"
+    },
+    {
+      "id": "53_telencephalon_phylogeny",
+      "number": "53",
+      "title": "Филогенез конечного мозга",
+      "data": "illustrations/53_telencephalon_phylogeny/data.json",
+      "approved": "approved/53.html"
+    },
+    {
+      "id": "54_inferior_surface",
+      "number": "54",
+      "title": "Нижняя поверхность конечного мозга",
+      "data": "illustrations/54_inferior_surface/data.json",
+      "approved": "approved/54.html"
+    },
+    {
+      "id": "55_paleocortex",
+      "number": "55",
+      "title": "Древняя кора. Обонятельный мозг",
+      "data": "illustrations/55_paleocortex/data.json",
+      "approved": "approved/55.html"
+    },
+    {
+      "id": "56_hippocampus",
+      "number": "56",
+      "title": "Гиппокамп. Строение и функции",
+      "data": "illustrations/56_hippocampus/data.json",
+      "approved": "approved/56.html"
+    },
+    {
+      "id": "57_hippocampus_fornix",
+      "number": "57",
+      "title": "Гиппокамп и свод",
+      "data": "illustrations/57_hippocampus_fornix/data.json",
+      "approved": "approved/57.html"
+    },
+    {
+      "id": "58_hippocampus_topography",
+      "number": "58",
+      "title": "Топография гиппокампа",
+      "data": "illustrations/58_hippocampus_topography/data.json",
+      "approved": "approved/58.html"
+    },
+    {
+      "id": "59_papez",
+      "number": "59",
+      "title": "Круг Пейпца",
+      "data": "illustrations/59_papez/data.json",
+      "approved": "approved/59.html"
+    },
+    {
+      "id": "60_neocortex",
+      "number": "60",
+      "title": "Клеточное строение новой коры",
+      "data": "illustrations/60_neocortex/data.json",
+      "approved": "approved/60.html"
+    },
+    {
+      "id": "61_medial_surface",
+      "number": "61",
+      "title": "Медиальная поверхность правого полушария",
+      "data": "illustrations/61_medial_surface/data.json",
+      "approved": "approved/61.html"
+    },
+    {
+      "id": "62_lateral_surface",
+      "number": "62",
+      "title": "Латеральная поверхность конечного мозга",
+      "data": "illustrations/62_lateral_surface/data.json",
+      "approved": "approved/62.html"
+    },
+    {
+      "id": "63_first_signal",
+      "number": "63",
+      "title": "Первая сигнальная система (S I)",
+      "data": "illustrations/63_first_signal/data.json",
+      "approved": "approved/63.html"
+    },
+    {
+      "id": "64_second_signal",
+      "number": "64",
+      "title": "Вторая сигнальная система (S II)",
+      "data": "illustrations/64_second_signal/data.json",
+      "approved": "approved/64.html"
+    },
+    {
+      "id": "65_basal_nuclei",
+      "number": "65",
+      "title": "Базальные ядра. Топография",
+      "data": "illustrations/65_basal_nuclei/data.json",
+      "approved": "approved/65.html"
     }
   ]
 }

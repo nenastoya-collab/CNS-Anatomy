@@ -1,0 +1,188 @@
+{
+  "formatVersion": 1,
+  "id": "51_telencephalon",
+  "title": "Общее строение конечного мозга",
+  "image": {
+    "file": "image.webp",
+    "width": 640,
+    "height": 300,
+    "alt": "Общее строение конечного мозга"
+  },
+  "concepts": {
+    "pallium": {
+      "ru": "Плащ",
+      "la": "Pallium",
+      "description": "Сенсорная часть; производные образуют кору.",
+      "association": "Pallium — плащ."
+    },
+    "striatum": {
+      "ru": "Полосатое тело",
+      "la": "Striatum",
+      "description": "Двигательная часть; производные относятся к подкорковым образованиям.",
+      "association": "Stria — полоска."
+    },
+    "archi": {
+      "ru": "Древний плащ",
+      "la": "Archipallium",
+      "description": "На схеме обозначен медиальный участок плаща.",
+      "association": "Archi — древний."
+    },
+    "paleo": {
+      "ru": "Старый плащ",
+      "la": "Paleopallium",
+      "description": "На схеме обозначен латеральный участок плаща.",
+      "association": "Paleo — старый."
+    },
+    "paleostr": {
+      "ru": "Древнее полосатое тело",
+      "la": "Paleostriatum",
+      "description": "В классификации курса — бледный шар.",
+      "association": "Striatum — полосатое тело."
+    },
+    "sept": {
+      "ru": "Медиальная часть",
+      "la": "Pars septalis",
+      "description": "Перегородочная часть конечного мозга.",
+      "association": "Septum — перегородка."
+    }
+  },
+  "areas": [
+    {
+      "id": "pallium",
+      "concept": "pallium",
+      "path": "M81 160 Q82 50 160 51 Q157 135 136 160 Z M176 51 Q250 50 256 160 L202 160 Q179 133 176 51 Z",
+      "priority": 50
+    },
+    {
+      "id": "striatum",
+      "concept": "striatum",
+      "path": "M81 161 L136 161 Q158 188 156 245 L182 245 Q181 187 202 161 L256 161 Q250 269 168 268 Q88 275 81 161 Z",
+      "priority": 50
+    },
+    {
+      "id": "archi",
+      "concept": "archi",
+      "path": "M436 37 Q484 28 487 80 Q491 149 463 150 Q424 149 428 83 Z M545 37 Q495 28 493 80 Q489 149 517 153 Q556 149 555 83 Z",
+      "priority": 50
+    },
+    {
+      "id": "paleo",
+      "concept": "paleo",
+      "path": "M436 37 Q343 48 351 196 Q380 177 412 172 Q424 150 403 129 Q405 107 428 89 Z M545 37 Q634 48 627 196 Q598 177 568 172 Q556 150 579 129 Q577 107 555 89 Z",
+      "priority": 50
+    },
+    {
+      "id": "paleostr",
+      "concept": "paleostr",
+      "path": "M351 198 Q380 178 412 173 Q428 175 437 189 Q424 229 442 271 Q377 282 351 198 Z M627 198 Q598 178 568 173 Q552 175 544 189 Q557 229 539 271 Q603 282 627 198 Z",
+      "priority": 50
+    },
+    {
+      "id": "sept",
+      "concept": "sept",
+      "path": "M437 189 Q472 148 483 191 Q490 210 496 191 Q510 148 544 189 Q557 229 539 271 Q508 275 498 247 Q490 229 479 247 Q468 275 442 271 Q424 229 437 189 Z",
+      "priority": 50
+    }
+  ],
+  "menu": [
+    {
+      "ru": "Схема А",
+      "concepts": [],
+      "children": [
+        {
+          "ru": "Плащ",
+          "concepts": [
+            "pallium"
+          ],
+          "area": "pallium"
+        },
+        {
+          "ru": "Полосатое тело",
+          "concepts": [
+            "striatum"
+          ],
+          "area": "striatum"
+        }
+      ]
+    },
+    {
+      "ru": "Схема Б",
+      "concepts": [],
+      "children": [
+        {
+          "ru": "Древний плащ",
+          "concepts": [
+            "archi"
+          ],
+          "area": "archi"
+        },
+        {
+          "ru": "Старый плащ",
+          "concepts": [
+            "paleo"
+          ],
+          "area": "paleo"
+        },
+        {
+          "ru": "Древнее полосатое тело",
+          "concepts": [
+            "paleostr"
+          ],
+          "area": "paleostr"
+        },
+        {
+          "ru": "Медиальная часть",
+          "concepts": [
+            "sept"
+          ],
+          "area": "sept"
+        }
+      ]
+    }
+  ],
+  "annotations": [],
+  "questions": [
+    {
+      "id": "q_pallium",
+      "prompt": "Найдите: Плащ",
+      "accept": [
+        "pallium"
+      ]
+    },
+    {
+      "id": "q_striatum",
+      "prompt": "Найдите: Полосатое тело",
+      "accept": [
+        "striatum"
+      ]
+    },
+    {
+      "id": "q_archi",
+      "prompt": "Найдите: Древний плащ",
+      "accept": [
+        "archi"
+      ]
+    },
+    {
+      "id": "q_paleo",
+      "prompt": "Найдите: Старый плащ",
+      "accept": [
+        "paleo"
+      ]
+    },
+    {
+      "id": "q_paleostr",
+      "prompt": "Найдите: Древнее полосатое тело",
+      "accept": [
+        "paleostr"
+      ]
+    },
+    {
+      "id": "q_sept",
+      "prompt": "Найдите: Медиальная часть",
+      "accept": [
+        "sept"
+      ]
+    }
+  ]
+}

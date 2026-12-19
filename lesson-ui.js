@@ -279,32 +279,3 @@
   if (!fixed) new MutationObserver(updateNavigation).observe(heading, {childList:true, characterData:true, subtree:true});
 })();
 
-;(() => {
- const menu=document.querySelector('#topic-menu,#menu'); if(!menu)return;
- let pending=false, lastWidth=-1;
- function measure(){pending=false;if(!menu.getClientRects().length)return;
- const rows=[...menu.querySelectorAll('button,h3')].filter(e=>e.getClientRects().length);if(!rows.length)return;
- for(const e of rows){e.style.setProperty('height','auto','important');e.style.setProperty('min-height','26px','important');e.style.setProperty('max-height','none','important');}
- const h=Math.max(26,...rows.map(e=>Math.ceil(Math.max(e.getBoundingClientRect().height,e.scrollHeight+2))));
- for(const e of rows){e.style.setProperty('height',h+'px','important');e.style.setProperty('min-height',h+'px','important');e.style.setProperty('max-height',h+'px','important');}
- }
- function schedule(){if(!pending){pending=true;requestAnimationFrame(measure);}}
- new ResizeObserver(()=>{const w=menu.getBoundingClientRect().width;if(w!==lastWidth){lastWidth=w;schedule();}}).observe(menu);
- new MutationObserver(schedule).observe(menu,{childList:true,subtree:true,characterData:true});
- window.addEventListener('resize',schedule);document.fonts?.ready.then(schedule);schedule();
-})();
-
-;(() => {
- const menu=document.querySelector('#topic-menu,#menu'); if(!menu)return;
- let pending=false, lastWidth=-1;
- function measure(){pending=false;if(!menu.getClientRects().length)return;
- const rows=[...menu.querySelectorAll('button,h3')].filter(e=>e.getClientRects().length);if(!rows.length)return;
- for(const e of rows){e.style.setProperty('height','auto','important');e.style.setProperty('min-height','26px','important');e.style.setProperty('max-height','none','important');}
- const h=Math.max(26,...rows.map(e=>Math.ceil(Math.max(e.getBoundingClientRect().height,e.scrollHeight+2))));
- for(const e of rows){e.style.setProperty('height',h+'px','important');e.style.setProperty('min-height',h+'px','important');e.style.setProperty('max-height',h+'px','important');}
- }
- function schedule(){if(!pending){pending=true;requestAnimationFrame(measure);}}
- new ResizeObserver(()=>{const w=menu.getBoundingClientRect().width;if(w!==lastWidth){lastWidth=w;schedule();}}).observe(menu);
- new MutationObserver(schedule).observe(menu,{childList:true,subtree:true,characterData:true});
- window.addEventListener('resize',schedule);document.fonts?.ready.then(schedule);schedule();
-})();

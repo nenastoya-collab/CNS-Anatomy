@@ -47,3 +47,16 @@ html.lesson-in-theory body main #structure-card {max-height:none!important;overf
  .theory-navigation select {max-width:100%;}
  #quiz button {min-height:44px;}
 }
+
+/* The outer lesson owns scrolling. Override legacy fixed-height module rules. */
+html.lesson-in-theory body main[id], html.lesson-in-theory body main[data-illustration] {height:auto!important;min-height:0!important;max-height:none!important;grid-template-rows:auto auto!important;overflow:visible!important;}
+html.lesson-in-theory body main[id] #workspace, html.lesson-in-theory body main[data-illustration] #workspace {height:auto!important;min-height:0!important;max-height:none!important;grid-template-rows:auto!important;align-items:start!important;overflow:visible!important;}
+html.lesson-in-theory body main[id] :is(#panel,#panel-content,.panel,.nerve-panel,.panel-content,#topic-menu,#menu), html.lesson-in-theory body main[data-illustration] :is(#panel,#panel-content,.panel,.nerve-panel,.panel-content,#topic-menu,#menu) {height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;align-self:start!important;grid-template-rows:auto!important;}
+@media (max-width:1100px), (pointer:coarse), (max-height:500px) {
+ html.lesson-in-theory body main[id] #structure-card, html.lesson-in-theory body main[data-illustration] #structure-card {height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;}
+ html.lesson-in-theory body main[id] :is(#topic-menu,#menu) button, html.lesson-in-theory body main[data-illustration] :is(#topic-menu,#menu) button {height:auto!important;min-height:44px!important;max-height:none!important;white-space:normal!important;overflow-wrap:anywhere!important;}
+ html.lesson-in-theory body main[id] :is(#topic-menu,#menu) h3 {height:auto!important;max-height:none!important;}
+}
+@media (max-width:600px) and (orientation:portrait) {
+ html.lesson-in-theory body main[id] #workspace, html.lesson-in-theory body main[data-illustration] #workspace {grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto!important;}
+}

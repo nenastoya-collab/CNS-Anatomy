@@ -224,26 +224,44 @@
 
 
   const illustration = illustrationUrl(page);
-  frame.src = illustration + (illustration.includes('?') ? '&' : '?') + 'lesson=1';
   frame.title = 'Иллюстрация № ' + page.key + ' · ' + page.title;
-  // Keep the illustration in the lesson, with the outer page owning scrolling.
-  let resizeObserver;
+  let resizeObserver, mutationObserver, pending = 0;
   function fitPractice() {
+    if (pending) return;
+    pending = requestAnimationFrame(() => {
+      pending = 0;
+      const doc = frame.contentDocument;
+      if (!doc?.body) return;
+      const main = doc.querySelector('main') || doc.body;
+      const win = doc.defaultView;
+      let bottom = main.getBoundingClientRect().bottom + win.scrollY;
+      for (const el of main.querySelectorAll('button, h3, #structure-card, #panel-content, .panel-content, .basal-legend, #workspace, #viewport')) {
+        if (!el.getClientRects().length || win.getComputedStyle(el).visibility === 'hidden') continue;
+        bottom = Math.max(bottom, el.getBoundingClientRect().bottom + win.scrollY);
+      }
+      const height = Math.ceil(bottom) + 12;
+      if (height > 0 && Math.abs(frame.clientHeight - height) > 1) frame.style.height = height + 'px';
+    });
+  }
+  frame.addEventListener('load', () => {
+    resizeObserver?.disconnect(); mutationObserver?.disconnect();
     const doc = frame.contentDocument;
     if (!doc?.body) return;
     const main = doc.querySelector('main') || doc.body;
-    const height = Math.ceil(Math.max(main.getBoundingClientRect().bottom + doc.defaultView.scrollY, doc.body.getBoundingClientRect().bottom + doc.defaultView.scrollY)) + 4;
-    if (height > 0 && Math.abs(frame.clientHeight - height) > 5) frame.style.height = height + 'px';
-  }
-  frame.addEventListener('load', () => {
-    resizeObserver?.disconnect();
-    const doc = frame.contentDocument;
-    if (!doc?.body) return;
-    resizeObserver = new ResizeObserver(fitPractice);
-    resizeObserver.observe(doc.querySelector('main') || doc.body);
+    if (typeof ResizeObserver !== 'undefined') {
+      resizeObserver = new ResizeObserver(fitPractice);
+      resizeObserver.observe(main);
+      for (const el of main.querySelectorAll('#workspace, #panel, #panel-content, #topic-menu, #structure-card, .panel-content')) resizeObserver.observe(el);
+    }
+    mutationObserver = new MutationObserver(fitPractice);
+    mutationObserver.observe(main, {subtree:true, childList:true, attributes:true, characterData:true});
+    doc.addEventListener('load', fitPractice, true);
+    doc.fonts?.ready.then(fitPractice);
     fitPractice();
   });
   window.addEventListener('resize', fitPractice);
+  window.addEventListener('orientationchange', fitPractice);
+  frame.src = illustration + (illustration.includes('?') ? '&' : '?') + 'lesson=1&v=65-fit2';
 
   const quiz = get('quiz');
   for (const question of data?.quiz || []) {
